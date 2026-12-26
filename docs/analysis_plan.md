@@ -351,3 +351,134 @@ for rather than claiming the effect is established.
 known carries its date and its status in the paper that reports it. A validity
 check says so and needs no further defence; a hypothesis test says so and is
 labelled exploratory unless it was committed in advance.
+
+### Addendum 7 — the composition result is wrong as published, and is recomputed under a specification fixed here (2026-12-26, UTC)
+
+**Status: post hoc, and written knowing the published result is wrong.** This is
+not a pre-registration. §2.3's formula, its output in
+`reports/r2/verdict_lock.json`, and the "41% is composition" claim built on it
+were all known, and known to be defective, before this was written. What is
+fixed in advance is the replacement: the specification and the reporting rule
+below are committed before any number they define has been computed.
+
+**The defect.** `r2/decomposition.py` computes `within = Σ w0·Δψ` and
+`between = Σ Δw·ψ0`, and defines the aggregate as their sum. Both terms use
+base-period values, so the interaction `Σ Δw·Δψ` is dropped, and the change the
+two terms are said to decompose was never measured. Re-derived from the locked
+artifact alone, fee boundary:
+
+| Quantity | Value |
+|---|---|
+| within, as published | +0.0399 |
+| between, as published | +0.0278 |
+| "aggregate", as published | +0.0677 |
+| omitted interaction | −0.0842 |
+| change in the weighted slope, computed as after minus before | −0.0165 |
+
+The published total has the wrong sign, and "41%" is not a share of any measured
+change. The within term is not robust to the choice of weights either: with
+weights renormalised it is +0.040 on 2024 weights and −0.052 on post-window
+weights. (At the publication boundary the omitted interaction is +0.0322, and
+the published −0.0033 becomes +0.0289.)
+
+Four further problems in the same calculation:
+
+1. 15.2% of post-window contract weight has no category fit: `fit_all_categories`
+   skips a null category, while `category_weights_from_panel` files it under
+   "unknown". The post-window weights therefore sum to 0.848.
+2. The post-window weights cover 14 months; the fee term covers only the step
+   from 2025-05-01 to 2025-09-08.
+3. The weights count contracts; the regressions weight rows.
+4. Commodities enters with Δψ = −0.92. Thin categories had no rule.
+
+`test_decompose_aggregate_is_always_within_plus_between` passes by construction
+and could not have caught any of this.
+
+**What is superseded, and what is not.** The decomposition in §2.3 is superseded
+for reporting. `verdict_lock.json` and `r2/decomposition.py` are left as they
+are: they are the record of what was run. δ̄_fee and δ̄_pub (§2.1) and the verdicts
+bound to them never used the between term or the aggregate, so this defect does
+not reach them; the weight-sensitivity of the within term does bear on how δ̄_fee
+may be described, and is recorded here for that reason.
+
+#### Specification
+
+**Samples.** PRE: in-scope Yes rows with market close in 2021-01-01 → 2025-04-30.
+POST: 2025-05-01 → 2026-06-30. UTC, the same windows the R1/R2 scopes already
+use. One construction on both sides: volume in contracts, prices carried
+forward. Source: `data/pooled_panel.parquet`, the panel `kmt r2` was fitted on
+(n must equal the locked 124,732 + 1,205,713).
+
+**A — measure the total.** Pooled Mincer–Zarnowitz slope, `(Y−P) = α + ψP + ε` in
+cents, fitted separately on all PRE rows and all POST rows. `A = ψ_post − ψ_pre`.
+
+**B — hold the mix fixed, both ways.** Rows are reweighted so that a sample's
+category shares equal the other period's. Shares are **row** shares, over the
+categories present in both periods; every row of category c gets weight
+`share_other(c) / share_own(c)`; the slope is the weighted least squares slope.
+
+- `C1 = ψ_post − ψ_post(PRE mix)`, `W1 = ψ_post(PRE mix) − ψ_pre`
+- `C2 = ψ_pre(POST mix) − ψ_pre`, `W2 = ψ_post − ψ_pre(POST mix)`
+- midpoints: `C = (C1+C2)/2`, `W = (W1+W2)/2`
+
+All slopes in B are on common categories, so each pair sums exactly to
+`A_common = ψ_post(common) − ψ_pre(common)`. Categories that exist in only one
+period get their own lines: `E_post = ψ_post(all) − ψ_post(common)` and
+`E_pre = ψ_pre(all) − ψ_pre(common)`, with `A = A_common + E_post − E_pre`.
+
+Rows with no category are one category, "(unmapped)", in both periods. If it is
+present in only one period it falls into that period's own line like any other.
+
+**C — uncertainty.** Event-cluster bootstrap, 999 draws, seed 20261226. The unit
+is the event (`event_ticker`, falling back to the ticker), drawn with replacement
+from the pooled list of PRE and POST events, so an event with markets on both
+sides of the boundary is drawn whole. Category shares and the set of common
+categories are recomputed in every draw. Intervals are 2.5–97.5 percentiles. The
+analytic event-clustered interval for A is reported beside it as a check.
+
+**D — reporting rule.** A percentage share is quoted **only if** the 95% bootstrap
+interval for A excludes zero **and** C1 and C2 have the same sign. If allowed, the
+share is midpoint C over A_common, with E_post reported as a share of A
+separately. Otherwise the components are reported and the share is stated to be
+not identified. The primary specification decides; no sensitivity can license a
+percentage the primary refuses.
+
+**E — sensitivities**, each with the same bootstrap:
+
+1. Calendar 2024 as PRE.
+2. Categories with fewer than 50 event clusters in either period dropped from
+   both samples. A category absent from one period has zero clusters there, so
+   this also drops the one-period categories.
+3. The unmapped markets. First describe them. Then map them mechanically, in this
+   order: Kalshi's own category for the series in
+   `data/series_fee_catalog.json`; failing that, the category of other markets in
+   the same series in `markets`; failing that, they stay "(unmapped)". No price,
+   outcome or slope is consulted.
+4. Stale closing prices. The brief for this addendum cites Shah (2026, SSRN
+   7658058) for the last trade on a game market often being made after the winner
+   is known; that reference was **not** located in a search on 2026-12-26 and must
+   be checked before it is cited anywhere. The check does not depend on it:
+   - (a) lookback day 0 removed from both samples;
+   - (b) one price per contract: the last trade at or before `close_time − 24h`,
+     taken from the tape. This is **not** lookback day 1, which is anchored on the
+     time of the last trade rather than on the close. Contracts with no trade by
+     that instant are absent.
+
+**Sports, reported separately** under the full panel, without day 0, and at 24
+hours before close: ψ in PRE, in 2025-05-01 → 2025-09-07 and from 2025-09-08 on
+(the locked regression's own split). Because "May to September" can also be read
+as calendar months, the split at 2025-10-01 is reported next to it.
+
+**F — tests.** A synthetic two-category panel in which both weights and slopes
+change, with the total computed independently of the components; the old formula
+must fail it. Each pair's identity must hold to 1e-10.
+
+**A limitation stated in advance.** W is not pure behaviour. Category shares are
+the only thing held fixed, so W also absorbs changes inside a category: its price
+distribution, its horizon mix, its series. And ψ here is a pooled slope without
+category intercepts, so C includes differences in category price levels as well as
+in category slopes.
+
+**Outputs.** `reports/r2/decomposition_v2.json` and
+`reports/r2/decomposition_v2.md`, from a new module. The paper, the README and the
+SSRN text are not edited by this work.
