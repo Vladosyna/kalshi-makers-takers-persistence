@@ -1,6 +1,23 @@
 {
   "specification": "docs/analysis_plan.md Addendum 8 and its note of 2026-12-26",
   "status": "post hoc; specification pushed before parts A to C were computed",
+  "computed_ts": "2026-12-26T07:25:30+00:00",
+  "part_computed_ts": {
+    "prices": "2026-12-26T06:49:01+00:00",
+    "did_stored": "2026-12-26T06:58:03+00:00",
+    "did_repaired": "2026-12-26T06:59:14+00:00",
+    "event_stored": "2026-12-26T07:19:09+00:00",
+    "event_repaired": "2026-12-26T07:19:50+00:00",
+    "margin": "2026-12-26T07:25:30+00:00",
+    "lock_checks": "2026-12-26T07:20:38+00:00",
+    "b1": "2026-12-26T06:55:21+00:00",
+    "same_contracts": "2026-12-26T06:55:19+00:00",
+    "did_no_day0": "2026-12-26T07:20:14+00:00",
+    "did_open_24h": "2026-12-26T07:06:13+00:00",
+    "day0": "2026-12-26T06:49:15+00:00",
+    "categories": "2026-12-26T06:49:21+00:00",
+    "metadata": "2026-12-26T06:57:31+00:00"
+  },
   "prices": {
     "contracts": 424646,
     "no_open_time": 0,

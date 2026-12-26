@@ -27,6 +27,7 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
+from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
@@ -424,8 +425,13 @@ def report() -> None:
     from second_pass_report import render  # only needed here; a part must not depend on it
 
     parts = {n: json.loads((WORK / f"{n}.json").read_text(encoding="utf-8")) for n in PARTS}
+    # When each part was computed, not when the report was rendered: a part file is
+    # written once, at the end of its run.
+    finished = {n: datetime.fromtimestamp((WORK / f"{n}.json").stat().st_mtime, UTC).isoformat(timespec="seconds")
+                for n in PARTS}
     merged = {"specification": "docs/analysis_plan.md Addendum 8 and its note of 2026-12-26",
-              "status": "post hoc; specification pushed before parts A to C were computed", **parts}
+              "status": "post hoc; specification pushed before parts A to C were computed",
+              "computed_ts": max(finished.values()), "part_computed_ts": finished, **parts}
     (REPORTS / "second_pass.json").write_text(json.dumps(merged, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     old = {n: stored(f"{n}.json") for n in ("verdict_lock", "event_study", "escalation_run", "decomposition_v2")}
     (REPORTS / "second_pass.md").write_text(render(merged, old), encoding="utf-8")
