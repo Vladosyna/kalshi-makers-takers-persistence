@@ -654,3 +654,148 @@ the Addendum 7 specifications; it is new only for B1.
 
 B2 coverage: the bulk endpoint answers for archived markets, so all in-scope contracts are fetched
 and no sample is drawn.
+
+### Addendum 9 — third and last pass: a scheduled clock, and a price without bounce (2026-12-26, UTC)
+
+**Status: post hoc, and the last analysis pass.** Whatever it returns, no further specification
+is added before the paper is rewritten. Everything in `reports/r2/second_pass.json` was known
+when this was written. What is fixed here, before any number in parts A to D exists, is the
+specification and the reading rules. Results go to `reports/r2/third_pass.json` and `.md`. The
+locked files, the paper, the README and the SSRN text are not changed.
+
+**What is already known, so that nobody reads it as a prediction.**
+
+| Prices | ψ_PRE | ψ_POST | Sports PRE | Sports POST |
+|---|---|---|---|---|
+| All (primary) | +0.0254 | +0.0017 | +0.074 | +0.002 |
+| Without day 0 (E4a) | +0.0214 | −0.0242 | +0.104 | −0.040 |
+| 24h before close (E4b) | +0.0108 | −0.0373 | +0.056 | −0.034 |
+| 24h after open (B1) | −0.0278 | −0.0523 | +0.039 | −0.047 |
+| 72h after open | −0.0103 | −0.0481 | +0.070 | −0.038 |
+
+- **S1 below will be close to E4b.** The median contract closes 8.0 hours before
+  `expected_expiration_time` in PRE and 0.8 hours before it in POST, so 24 hours before the
+  scheduled time is often nearly 24 hours before the close.
+- **S1 and S2 differ by the contracts that closed early**: 8.4% in PRE and 12.1% in POST, with YES
+  rates of 42.9% and 31.1% against 25.1% and 39.1% for the rest.
+- **The clean-controls fee estimate** is +0.0020 [−0.0103, +0.0143] on all prices, and includes zero
+  without day 0 and at 24h after open.
+- **The event study** on the repaired panel: joint post-treatment p = 0.0065, against 0.021 before the
+  repair. The mean of the ten post-treatment coefficients is −0.0303; the mean of the pre-treatment
+  ones, with the omitted month counted as zero, is −0.0302. Only the standard error of their
+  difference is unknown.
+- **δ̄_pub** on the repaired panel is −0.0351 [−0.0694, −0.0008]. By lookback day it is positive at
+  days 2, 3 and 4 and negative at the others, so its value without day 0 is partly known.
+
+**What the scheduled field is.** pm-calibration (github.com/PDiTO/pm-calibration, 2026) reports that
+Kalshi's `expected_expiration_time` is unreliable as a schedule: "sometimes the deadline plus a
+settlement buffer", and for games the start plus three hours. Part A is therefore a clock set by
+Kalshi's published schedule, not by the event. We hold only the field's last value; a postponed
+game may have had an earlier one.
+
+#### A — a clock set by the schedule
+
+`t_S = expected_expiration_time − 24h`. Price: the last trade at or before `t_S`, for contracts with
+`open_time ≤ t_S`. Repaired panel; same bootstrap as before (999 event draws, seed 20261226); the
+same quantities as B1 of Addendum 8, plus the Sports windows.
+
+**First check: is the field rewritten when a market closes early?** The share of early-closed
+contracts whose field equals `close_time` within one minute. Addendum 8's definition of "closed
+early" cannot be used here, because it is a gap of more than 24 hours between those same two
+fields and would return zero by construction. Two definitions that do not touch the field:
+
+- the close falls on a second other than :00, so an event and not a timetable closed the market
+  (known from the second pass: 0.1% on all contracts together);
+- the close is more than 24 hours before `latest_expiration_time`.
+
+If either share is above 5% in either period, the report says so and treats part A as another
+clock set by the close.
+
+- **S1**: contracts still open at `t_S`. This drops contracts partly because of their outcome.
+- **S2**: all contracts, with the last trade before the close for those already closed. This
+  includes prices set after the outcome.
+
+Reported: how many contracts separate the two, and their YES rate. **A sign is read from part A
+only if the S1 and S2 point estimates have the same sign**, and it is called distinguishable from
+zero only if both intervals exclude zero.
+
+#### B — is the negative slope noise?
+
+A last trade sits at the bid or the ask. Error of that kind in P makes ψ negative with no bias in
+beliefs: ψ falls by the share of Var(P) that is error. With prices spread by 25 to 30 cents, an
+error of 4 to 7 cents is enough to produce −0.024 to −0.052.
+
+**B1, a two-sided price.** For each contract, the average of the YES price of the last trade with a
+YES taker and of the last with a NO taker (`taker_outcome_side`), each at or before the clock.
+Clocks: 24h after open, and S1. On the contracts that have both sides:
+
+- ψ from the last trade, ψ from the two-sided price, and the paired difference (two-sided minus last
+  trade) with an event-bootstrap interval, by period, pooled and for Sports. Both prices are
+  computed on the same event draws;
+- Var(P) for both prices, the mean gap between the two sides (YES-taker price minus NO-taker price),
+  and the median age of each trade at the clock.
+
+This price removes the bounce. It does not remove staleness: one of its two trades is always the
+older one.
+
+**B2, quotes, on a sample.** 5,000 contracts per period from those that have a last trade 24 hours
+after open, allocated to categories in proportion (largest remainder), seed 20261226. The price is
+the bid–ask midpoint from the public hourly candlesticks: the last candle ending between the open
+and `open + 24h` that carries both a bid and an ask. At no more than 5 requests a second this takes
+about 40 minutes, well inside the 10-hour limit. Same table as B1, with the median spread, and the
+share of last trades at or above the ask and at or below the bid.
+
+- Main set: a bid of at least 1c and an ask of at most 99c. Kalshi writes a missing bid as 0 and a
+  missing ask as 100, and the midpoint of a one-sided book is not a price. Beside it: all quotes, and
+  quotes with a spread of at most 10c. Neither carries a reading rule.
+- Precision, stated in advance: by the interval widths of B1 the level of ψ on 5,000 contracts will
+  be known to about ±0.035. The sample can settle the paired difference; it can hardly settle the
+  sign of the level.
+
+The motive is pm-calibration's report that 52% of its Kalshi last-trade rows were at or above the
+standing ask. Those rows are markets with no tight quote, not all markets.
+
+#### C — the fee
+
+1. The clean-controls fit on S1.
+2. The event study on the repaired panel: mean of the post-treatment slope coefficients minus the mean
+   of the pre-treatment ones, the omitted month −1 counted as zero, with a standard error from the
+   full covariance matrix. The joint test compares each month with month −1 alone, and month −1 is a
+   high one.
+
+#### D — the publication contrast
+
+δ̄_pub with its interval and label on the repaired data, on three clocks: without day 0, 24h after
+open, and S1. The estimator, the frozen 2024 weights and the independence assumption are those of the
+locked run. The label compares δ̄_pub with −ψ̄_R1, so ψ̄_R1 is recomputed on the same prices; where it
+is not positive there is no favorite–longshot bias to persist or vanish, and no label is given.
+
+#### Reading rules
+
+1. Every sentence about ψ names its clock and its price. "Kalshi prices show a favorite–longshot
+   bias" without a clock is not written.
+2. **"The negative slope is noise"** only if ψ from the two-sided price has an interval that contains
+   zero or lies above it, **and** the paired difference is positive with an interval excluding zero.
+   **"The negative slope is not noise"** only if ψ from the two-sided price is still negative with an
+   interval excluding zero. Otherwise it is not resolved. Read per period and clock, and only where ψ
+   from the last trade is itself negative with an interval excluding zero on the same contracts. The
+   rule is bound to the two-sided price; if the quotes disagree with it, that is stated.
+3. **"The slope in Sports fell after May 2025"** only if the change is negative with an interval
+   excluding zero on S1 and with the two-sided price at 24h after open. It already holds in the
+   primary specification, E4a and B1 at 24h. Because of part A's own rule, the change must also be
+   negative on S2.
+4. **Fee**: "no detectable effect" stands if the interval on S1 contains zero. The bounds are quoted
+   with it.
+5. **Publication**: both labels are reported, "indeterminate" before the repair and "vanished" after.
+   The escalation trigger in §5 now fires on δ̄_pub by its letter. **We do not act on it unless part D
+   confirms it**, because the interval excludes zero by 0.0008, it is counted from the close, and it
+   fails §2.6's horizon check. It becomes a finding only if the interval lies below zero on all three
+   clocks in part D.
+6. No composition percentage.
+
+**A limit that nothing in this pass addresses.** The study keeps contracts with at least $1,000 of
+volume over their whole life, and that volume is measured after the price. pm-calibration reports that
+a $10,000 lifetime floor alone lowers its logistic slope on Kalshi from 1.06 to 0.72, which is the
+direction of a negative ψ. So "not noise" under rule 2 does not mean the slope is in beliefs: selection
+on later volume is a third account. It is stated in the report as a limitation and not tested, because
+this is the last pass.
