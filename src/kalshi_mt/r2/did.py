@@ -327,6 +327,15 @@ class EventStudyResult:
     n_treated_series: int
     n_cohorts: int
     clean_controls: bool
+    # Mean post-treatment coefficient minus mean pre-treatment one, k = -1 counted
+    # as the zero it is by construction (Addendum 9, C). The joint tests compare
+    # every month with k = -1 alone, so an unusual reference month moves them. Here
+    # it is one pre-treatment month among several, and which month is omitted does
+    # not change the answer.
+    mean_pre: float
+    mean_post: float
+    mean_contrast: float
+    mean_contrast_se: float
 
 
 def _ordinal_month(close_epoch: np.ndarray) -> np.ndarray:
@@ -466,7 +475,21 @@ def fit_event_study(
         return float(w.statistic), len(ks), float(w.pvalue)
 
     chi2, df, pval = _joint([j for j in kept_ks if j < EVENT_REFERENCE])
-    post_chi2, post_df, post_p = _joint([j for j in kept_ks if j > EVENT_REFERENCE])
+    post_ks = [j for j in kept_ks if j > EVENT_REFERENCE]
+    pre_ks = [j for j in kept_ks if j < EVENT_REFERENCE]
+    post_chi2, post_df, post_p = _joint(post_ks)
+
+    contrast, mean_pre, mean_post, contrast_se = (float("nan"),) * 4
+    if post_ks and pre_ks:
+        r = np.zeros(x.shape[1])
+        for j in post_ks:
+            r[slope_idx[j]] = 1.0 / len(post_ks)
+        for j in pre_ks:
+            r[slope_idx[j]] = -1.0 / (len(pre_ks) + 1)  # + 1: the reference month, zero
+        mean_post = sum(coefs[j] for j in post_ks) / len(post_ks)
+        mean_pre = sum(coefs[j] for j in pre_ks) / (len(pre_ks) + 1)
+        contrast = float(r @ fit.params)
+        contrast_se = float(np.sqrt(r @ fit.cov_params() @ r))
 
     return EventStudyResult(
         coefficients=coefs, std_errors=ses, ci_lo=lo, ci_hi=hi,
@@ -477,4 +500,6 @@ def fit_event_study(
         n_treated_series=len(first_treated),
         n_cohorts=len(set(first_treated.values())),
         clean_controls=clean_controls,
+        mean_pre=mean_pre, mean_post=mean_post,
+        mean_contrast=contrast, mean_contrast_se=contrast_se,
     )

@@ -106,3 +106,25 @@ def test_not_identified_returns_none_rather_than_a_null():
     panel = _panel()
     panel = panel.with_columns(pl.lit(False).alias("_now"), pl.lit(0.0).alias("_ever"))
     assert fit_event_study(panel, {}, leads=4, lags=4) is None
+
+
+def test_mean_contrast_recovers_the_effect():
+    r = fit_event_study(_panel(effect=0.06), {}, leads=4, lags=4)
+    assert r.mean_contrast == pytest.approx(r.mean_post - r.mean_pre, abs=1e-12)
+    assert r.mean_contrast == pytest.approx(0.06, abs=0.02)
+    assert 0 < r.mean_contrast_se < 0.02
+
+
+def test_an_odd_reference_month_moves_the_joint_test_but_hardly_the_mean_contrast():
+    """Addendum 9, C. No effect at all, but month -1 has a high slope. Every month is
+    measured from it, so the joint post test rejects; the contrast only gives that
+    month its share, one of four pre-treatment months."""
+    panel = _panel().with_columns(
+        (12 + pl.col("series_ticker").str.slice(2).cast(pl.Int64) % 3).alias("cohort"),
+        pl.col("ticker").str.split("-").list.get(1).cast(pl.Int64).alias("m"))
+    odd = (pl.col("_ever") == 1.0) & (pl.col("m") == pl.col("cohort") - 1)
+    panel = panel.with_columns(pl.when(odd).then(pl.col("y") + 0.1 * pl.col("p")).otherwise("y").alias("y"))
+    r = fit_event_study(panel, {}, leads=4, lags=4)
+    assert r.posttrend_p < 0.01
+    assert r.mean_post == pytest.approx(-0.1, abs=0.03)
+    assert r.mean_contrast == pytest.approx(-0.1 / 4, abs=0.015)

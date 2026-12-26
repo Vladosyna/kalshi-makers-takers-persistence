@@ -172,6 +172,9 @@ pushed before parts A to C were computed. Post hoc: the Addendum 7 results were 
 slope on contracts that did not close early shows (Result, B2), what a price before the scheduled start could do for this
 study (B3, Shah), and the event-study test, which is now in Result as well as in part A.
 
+**Superseded in part by [`third_pass.md`](third_pass.md).** Two statements below no longer hold: that the fee result stands on every
+clock, and that ψ is lower in POST than in PRE on every clock. The negative POST slope at B1 turns out to be noise in last trades.
+
 ψ is the slope of (Y−P) on P: positive means favorite–longshot bias. PRE is up to April 2025, POST is May 2025 to
 June 2026. Brackets are 95% intervals.
 

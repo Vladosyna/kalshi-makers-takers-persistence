@@ -108,6 +108,26 @@ def test_last_trades_breaks_ties_like_the_panel_and_skips_null_refs(tmp_path):
     assert last_trades(store, refs).select("ticker", "ref", "price").rows() == [("A", "x", 0.60), ("B", "y", 0.10)]
 
 
+def test_last_trades_by_taker_side_equals_the_asof_join_on_that_side_alone(tmp_path, tape):
+    store, tickers, _ = tape
+    at = 1749340800
+    refs = pl.DataFrame({"ticker": list(tickers), "any": at, "y": at, "n": at})
+    got = {(t, ref): (p, e) for t, ref, p, e in last_trades(store, refs, sides={"y": "yes", "n": "no"}).iter_rows()}
+    everything = store.read_all()
+    want = {}
+    for ref, side in (("any", None), ("y", "yes"), ("n", "no")):
+        part = TradeStore(tmp_path / f"only_{ref}")
+        rows = everything if side is None else everything.filter(pl.col("taker_outcome_side") == side)
+        part.append(rows.select(list(TRADE_SCHEMA)).to_dicts())
+        want |= {(t, ref): (v[0], v[1]) for (t, _), v in
+                 part.last_trade_at_or_before([(t, 0, at) for t in tickers]).items()}
+    assert got == want
+    # The unrestricted last trade is always one of the two.
+    assert all(got[t, "any"][1] == max(got[t, s][1] for s in ("y", "n") if (t, s) in got) for t in tickers)
+    with pytest.raises(ValueError):
+        last_trades(store, refs, sides={"y": "ask"})
+
+
 def _row(ticker, event, series, category, close=1752000000):
     return dict(zip(PANEL_SCHEMA, [ticker, event, series, 0, category, close, "yes", 1.0, 0.5,
                                    "tape", 1.0, "yes"], strict=True))
