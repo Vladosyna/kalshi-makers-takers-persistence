@@ -615,3 +615,42 @@ specification, E1, E2, E3, E4a, E4b and B1. The first six are quoted from
 Price: Measuring Favorite-Longshot Bias on Kalshi", 14 October 2026, SSRN 7658058, full text at
 Zenodo record 23383771. How it treats early closing, and which prices it recommends, is noted
 in the report.
+
+#### Addendum 8, note of 2026-12-26 (before items 2 and 3 were computed)
+
+Added on request after Addendum 8 was pushed and before any of its parts had produced an
+estimate. **Known when written:** everything in `decomposition_v2.json`, which includes the
+category slopes in both periods, ψ_POST at the PRE mix, and ψ on day 0 alone (+0.0311 PRE,
++0.0251 POST) and on days 1–10 (+0.0214, −0.0242). Item 1 therefore restates known numbers for
+the Addendum 7 specifications; it is new only for B1.
+
+1. **Part D also reports the level**, not only the change: ψ_POST on rows reweighted to the PRE
+   mix (`psi_post_premix`) with its interval, for every specification and for B1 at 24 and 72
+   hours. "Did not change" is weaker than it sounds: the primary W1 interval,
+   [−0.0152, +0.0142], also allows a fall of more than half of ψ_PRE.
+
+2. **What day 0 measures.** If the outcome is known and the price stands at 1c or 99c, (Y−P) is
+   −1c at P = 1 and +1c at P = 99, so ψ = 2/98 = **+0.0204** with no bias in anybody's beliefs.
+   For day-0 prices, by period: the share at ≤2c or ≥98c; the share of those that agree with the
+   outcome; ψ on those prices alone; and ψ on prices from 5c to 95c. Fixed reading: the
+   mechanical account explains +0.0251 if ψ on the extreme prices is within 0.005 of +0.0204
+   **and** ψ at 5–95c is not positive with an interval excluding zero. If the second fails, day 0
+   also carries ordinary bias and the account is partial.
+
+3. **Change in ψ by category**, for the six categories with at least 300 events in both periods
+   (Sports, Entertainment, Climate and Weather, Politics, Economics, Financials), with
+   event-bootstrap intervals (999 draws, seed 20261226), in the primary specification, E4a and B1
+   at 24 hours. **Descriptive**: six categories by three specifications, no correction for
+   multiple comparisons, no reading rule attached.
+
+4. **E1 intervals not to be quoted.** Calendar 2024 holds one Sports event. It is absent from
+   e⁻¹ ≈ 37% of bootstrap draws, and in those Sports leaves the common set. The E1 intervals for
+   ψ_POST(common), E_post, A_common, C1, C2, W2, C_mid and W_mid mix two different definitions and
+   are withdrawn. W1 and ψ_POST(PRE mix) are almost unaffected, because Sports has almost no weight
+   at the 2024 mix. `decomposition_v2.md` is corrected accordingly, with a dated note.
+
+5. **"The market as a whole is unbiased" is not to be written.** ψ_POST near zero is the sum of a
+   positive slope on day 0 and a negative one on days 1–10.
+
+B2 coverage: the bulk endpoint answers for archived markets, so all in-scope contracts are fetched
+and no sample is drawn.
