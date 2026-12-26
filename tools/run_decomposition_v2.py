@@ -298,9 +298,12 @@ def render(r: dict) -> str:
         s = r["specs"][name]
         x = s["estimates"]
         cells = " | ".join(num(x[k]["point"]) for k in ("C1", "W1", "C2", "W2"))
+        # Addendum 8's note, item 4: E1's midpoint intervals mix two definitions.
+        mids = ["withdrawn"] * 2 if name == "e1_pre_is_2024" else [
+            f"{num(x[k]['point'])} {ci(x[k])}" for k in ("C_mid", "W_mid")]
         sens.append(
             f"| {label} | {s['n_pre']:,} / {s['n_post']:,} | {num(x['A']['point'])} {ci(x['A'])} | {cells} | "
-            f"{num(x['C_mid']['point'])} {ci(x['C_mid'])} | {num(x['W_mid']['point'])} {ci(x['W_mid'])} | "
+            f"{' | '.join(mids)} | "
             f"{'yes' if s['rule_d']['percentage_allowed'] else 'no'} |"
         )
 
@@ -330,6 +333,9 @@ def render(r: dict) -> str:
 Specification: [`docs/analysis_plan.md`](../../docs/analysis_plan.md), Addendum 7. Post hoc: the
 published result was already known to be wrong. The specification and the reporting rule were committed
 before any number below was computed. Full output: [`decomposition_v2.json`](decomposition_v2.json).
+
+**Read with [`second_pass.md`](second_pass.md)** (note of 2026-12-26). It repairs the missing series, and shows that the
+sign of ψ depends on when the price is taken in both periods, which limits what results 3 and 4 below can support.
 
 ψ is the Mincer–Zarnowitz slope of (Y−P) on P. Positive means favorite–longshot bias, negative means the
 reverse. PRE is 2021-01 → 2025-04, POST is 2025-05 → 2026-06. Brackets are 95% event-bootstrap intervals
@@ -389,7 +395,9 @@ not the effect of the maker fee.
 {chr(10).join(sens)}
 
 - **E1: ignore C2 and W2.** Calendar 2024 has {sports_2024['rows_pre']} Sports rows from
-  {sports_2024['clusters_pre']} event, and the POST mix gives them more than half the weight. Only A, C1 and W1 are usable, so rule D says nothing here.
+  {sports_2024['clusters_pre']} event, and the POST mix gives them more than half the weight. Only A and W1 are usable, so rule D says nothing here.
+  *Corrected 2026-12-26:* that event is absent from 37% of bootstrap draws, which changes the set of common categories, so the
+  E1 intervals for ψ_POST(common), E_post, A_common, C1, C2, W2 and both midpoints are withdrawn (Addendum 8).
 - **E2** drops {', '.join(r['e2_dropped_categories'])}.
 - **E4b** keeps {e24['n_pre'] + e24['n_post']:,} contracts; the rest had no trade by 24 hours before close, and
   more of them are missing in POST than in PRE. The PRE slope there is {est('e4b_24h_before_close', 'psi_pre')}:

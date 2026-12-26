@@ -4,6 +4,9 @@ Specification: [`docs/analysis_plan.md`](../../docs/analysis_plan.md), Addendum 
 published result was already known to be wrong. The specification and the reporting rule were committed
 before any number below was computed. Full output: [`decomposition_v2.json`](decomposition_v2.json).
 
+**Read with [`second_pass.md`](second_pass.md)** (note of 2026-12-26). It repairs the missing series, and shows that the
+sign of ψ depends on when the price is taken in both periods, which limits what results 3 and 4 below can support.
+
 ψ is the Mincer–Zarnowitz slope of (Y−P) on P. Positive means favorite–longshot bias, negative means the
 reverse. PRE is 2021-01 → 2025-04, POST is 2025-05 → 2026-06. Brackets are 95% event-bootstrap intervals
 (999 draws, seed 20261226).
@@ -80,14 +83,16 @@ not the effect of the maker fee.
 | Specification | Rows PRE / POST | A | C1 | W1 | C2 | W2 | C midpoint | W midpoint | % allowed |
 |---|---|---|---|---|---|---|---|---|---|
 | **Primary** | 124,732 / 1,205,713 | −0.0237 [−0.0362, −0.0104] | −0.0201 | +0.0000 | +0.0246 | −0.0447 | +0.0022 [−0.0087, +0.0133] | −0.0224 [−0.0367, −0.0077] | no |
-| E1. PRE is calendar 2024 | 39,090 / 1,205,713 | −0.0369 [−0.0534, −0.0208] | −0.0168 | −0.0141 | +0.0142 | −0.0451 | −0.0013 [−0.0119, +0.0075] | −0.0296 [−0.0406, −0.0039] | no |
+| E1. PRE is calendar 2024 | 39,090 / 1,205,713 | −0.0369 [−0.0534, −0.0208] | −0.0168 | −0.0141 | +0.0142 | −0.0451 | withdrawn | withdrawn | no |
 | E2. Categories under 50 events dropped | 118,384 / 921,932 | −0.0159 [−0.0277, −0.0026] | −0.0175 | +0.0016 | +0.0297 | −0.0456 | +0.0061 [−0.0057, +0.0178] | −0.0220 [−0.0376, −0.0071] | no |
 | E3. Unmapped markets mapped | 124,732 / 1,205,713 | −0.0237 [−0.0362, −0.0104] | −0.0184 | −0.0022 | +0.0249 | −0.0455 | +0.0033 [−0.0086, +0.0151] | −0.0238 [−0.0392, −0.0092] | no |
 | E4a. Without lookback day 0 | 91,510 / 814,289 | −0.0457 [−0.0630, −0.0276] | −0.0402 | +0.0026 | +0.0343 | −0.0718 | −0.0030 [−0.0194, +0.0124] | −0.0346 [−0.0545, −0.0116] | no |
 | E4b. One price, 24h before close | 27,721 / 266,479 | −0.0481 [−0.0615, −0.0348] | −0.0454 | +0.0186 | +0.0165 | −0.0434 | −0.0145 [−0.0324, +0.0020] | −0.0124 [−0.0339, +0.0105] | no |
 
 - **E1: ignore C2 and W2.** Calendar 2024 has 2 Sports rows from
-  1 event, and the POST mix gives them more than half the weight. Only A, C1 and W1 are usable, so rule D says nothing here.
+  1 event, and the POST mix gives them more than half the weight. Only A and W1 are usable, so rule D says nothing here.
+  *Corrected 2026-12-26:* that event is absent from 37% of bootstrap draws, which changes the set of common categories, so the
+  E1 intervals for ψ_POST(common), E_post, A_common, C1, C2, W2 and both midpoints are withdrawn (Addendum 8).
 - **E2** drops (unmapped), Companies, Crypto, Education, Exotics, Health, Mentions, Social, Transportation, World.
 - **E4b** keeps 294,200 contracts; the rest had no trade by 24 hours before close, and
   more of them are missing in POST than in PRE. The PRE slope there is +0.0108 [−0.0009, +0.0226]:
