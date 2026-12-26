@@ -799,3 +799,23 @@ a $10,000 lifetime floor alone lowers its logistic slope on Kalshi from 1.06 to 
 direction of a negative ψ. So "not noise" under rule 2 does not mean the slope is in beliefs: selection
 on later volume is a third account. It is stated in the report as a limitation and not tested, because
 this is the last pass.
+
+#### Addendum 9, note of 2026-12-26 (after parts A, B1, C and D; before the quotes were analyzed)
+
+**The two-sided price has a flaw that Addendum 9 missed.** It averages an older price and a newer
+one. If both are calibrated, their average is not: with a price change of variance s between them,
+ψ of the average is (s/4) / Var(average), which is positive with no bias in either price. So where
+ψ from the last trade is pushed down by the bounce, ψ from the two-sided price is pushed up by the
+averaging. The size is bounded by data already in part B1: if the whole gap between the two sides
+were movement and none of it spread, the push would be at most +0.040 PRE and +0.038 POST at 24
+hours after open, and +0.037 and +0.024 on S1. The estimates known when this was written are +0.0195,
++0.0267, +0.0206 and +0.0247. **Each lies below its bound, or within 0.001 of it on S1 in POST, so
+the positive sign of ψ from the two-sided price is not evidence of a favorite–longshot bias.** The
+bound has been added to the output.
+
+Rule 2 is applied as written and its outcome reported, with this flaw beside it. The quoted midpoint
+of part B2 has neither problem: its bid and ask are from the same moment. So the clause in rule 2 on
+quotes that disagree is made checkable: on the sampled contracts that have both prices, ψ from the
+two-sided price is compared with ψ from the midpoint, on the same draws. No quote had been analyzed
+when this was written; the download was still running. This adds no new estimate of the bias and no
+new rule.
