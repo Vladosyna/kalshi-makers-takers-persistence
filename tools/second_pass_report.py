@@ -168,6 +168,10 @@ Specification: [`docs/analysis_plan.md`](../../docs/analysis_plan.md), Addendum 
 pushed before parts A to C were computed. Post hoc: the Addendum 7 results were known. Full output:
 [`second_pass.json`](second_pass.json). `verdict_lock.json`, the paper, the README and the SSRN text are unchanged.
 
+**Corrected 2026-12-26**, after this report was first pushed (fb0c8da). No number changed. Three statements did: what the
+slope on contracts that did not close early shows (Result, B2), what a price before the scheduled start could do for this
+study (B3, Shah), and the event-study test, which is now in Result as well as in part A.
+
 ψ is the slope of (Y−P) on P: positive means favorite–longshot bias. PRE is up to April 2025, POST is May 2025 to
 June 2026. Brackets are 95% intervals.
 
@@ -175,7 +179,9 @@ June 2026. Brackets are 95% intervals.
 
 **The fee result stands.** With the lost series repaired, the clean-controls estimate is **{d(clean1)}**, against
 {d(clean0)} before. It is also indistinguishable from zero without day 0 ({d(no0)}) and at 24 hours after
-open ({d(at24)}).
+open ({d(at24)}). The same repair moves the event study's joint post-treatment test the other way, from
+p = {ev0['posttrend_p']:.3f} to p = {ev1['posttrend_p']:.4f}. That test compares every month with month −1 alone; what it means is taken up in
+[Addendum 9](../../docs/analysis_plan.md), part C.
 
 **"The bias persisted in the mix studied before May 2025" may not be written.** It fails at B1, the one check that was
 still open. At 24 hours after open there is no favorite–longshot bias to persist: ψ_PRE is {d(b1['psi_pre'])}. The
@@ -188,9 +194,10 @@ last trade, it is {num(same['open_24h']['pre']['psi'], 3)} and {num(same['day_0'
 allowed by the letter of rule 2 (pooled POST and both Sports windows are negative at B1), but PRE passes the same test. It
 describes the clock, not a change in May 2025, and I would not write it as one.
 
-**Early closing does not explain the negative slopes counted from the close.** The negative POST slope without day 0 is stronger on contracts that did not close
-early, {d(post_psi['not_closed_early']['without_day_0'], 'psi')}, than on those that did,
-{d(post_psi['closed_early']['without_day_0'], 'psi')}. The reservation is in part B2: that split itself depends on the outcome.
+**Early closing does not explain the negative slopes, and the evidence for that is B1.** Its clock ignores the close, and the
+slope is negative there too. *Corrected:* this paragraph used to rest on the slope of contracts that did not close early,
+{d(post_psi['not_closed_early']['without_day_0'], 'psi')} in POST. That is not evidence, because Addendum 8 itself says that set is selected on the
+outcome. Only {post_psi['could_not_close_early']['contracts']} POST contracts could not close early, so the clean set cannot decide it either.
 
 **The repair changes one locked verdict.** δ̄_publication goes from {d(pub0, 'delta_bar')} ({pub0['verdict']}) to
 {d(pub1, 'delta_bar')} (**{pub1['verdict']}**). See part A: by the letter of §5 this triggers escalation, and it is fragile.
@@ -311,7 +318,8 @@ earlier if `can_close_early` is true".
 **Not answerable from this field.** `occurrence_datetime` exists only for contracts closing in 2026 ({occ['with_field']:,}, or
 {pct(occ['share_with_field'])} of POST). It equals the expected expiration in {pct(occ['share_field_equals_expected'], 0)} of them, and
 {pct(occ_s['share_field_equals_expected'], 0)} in Sports. Shah finds it exactly 180 minutes after the scheduled start in 600 of 600
-MLB markets. It is a scheduled time, not the moment the outcome was known. For the record, {pct(occ['share_day0_traded_after'])}
+MLB markets. It is a scheduled time, not the moment the outcome was known, and it looks like a scheduled end rather than a
+start: the median market closes {abs(occ['median_hours_close_after_field']) * 60:.0f} minutes before it. For the record, {pct(occ['share_day0_traded_after'])}
 of day-0 prices were traded after it ({pct(occ_s['share_day0_traded_after'])} in Sports).
 
 ## Day 0: how much is mechanical
@@ -370,9 +378,9 @@ Darsh Shah, "Why the Last Trade Is the Wrong Price", 14 October 2026, SSRN 76580
   back up to 48 hours; for 15-minute Bitcoin markets, a fixed minute inside the window. It also suggests quotes at a fixed time.
 - **What it finds there:** no bias distinguishable from zero (810 MLB games, 4,000 Bitcoin windows). It says this does not
   contradict Bürgi, Deng and Whelan, whose bias is in the tails, where it has almost no data.
-- **For us:** it supports the day-0 result, and points to a clock this pass did not try. A price shortly before the scheduled
-  start is fixed in advance and free of the outcome, and it is later in the market's life than B1. How many of our contracts
-  have such a price is not known: Shah got one for about a third of the markets asked about.
+- **For us:** it supports the day-0 result. *Corrected:* this bullet used to propose Shah's clock, a price shortly before the
+  scheduled start, as the next check. It cannot serve a before/after comparison. `occurrence_datetime` is present for no PRE
+  contract and {pct(occ['share_with_field'], 0)} of POST, and it looks like a scheduled end. Addendum 9 uses `expected_expiration_time` instead.
 
 ## Checks
 
