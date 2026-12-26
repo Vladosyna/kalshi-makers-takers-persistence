@@ -1,0 +1,2383 @@
+{
+  "specification": "docs/analysis_plan.md Addendum 7",
+  "status": "post hoc; specification committed before these numbers were computed",
+  "computed_ts": "2026-12-26T06:32:10+00:00",
+  "bootstrap": {
+    "draws": 999,
+    "seed": 20261226,
+    "unit": "event",
+    "interval": "percentile 2.5-97.5"
+  },
+  "e2_dropped_categories": [
+    "(unmapped)",
+    "Companies",
+    "Crypto",
+    "Education",
+    "Exotics",
+    "Health",
+    "Mentions",
+    "Social",
+    "Transportation",
+    "World"
+  ],
+  "unmapped": {
+    "contracts": 59369,
+    "rows": 154941,
+    "share_of_post_contracts": 0.15167439911706998,
+    "share_of_post_rows": 0.12850570575252984,
+    "in_pre": 0,
+    "missing_series_ticker": 59369,
+    "still_unmapped": 0,
+    "by_category": [
+      {
+        "category_mapped": "Exotics",
+        "contracts": 26266,
+        "rows": 45469,
+        "events": 15873
+      },
+      {
+        "category_mapped": "Sports",
+        "contracts": 25316,
+        "rows": 75629,
+        "events": 5658
+      },
+      {
+        "category_mapped": "Mentions",
+        "contracts": 3311,
+        "rows": 10489,
+        "events": 139
+      },
+      {
+        "category_mapped": "Commodities",
+        "contracts": 1098,
+        "rows": 3547,
+        "events": 82
+      },
+      {
+        "category_mapped": "Entertainment",
+        "contracts": 1045,
+        "rows": 7342,
+        "events": 200
+      },
+      {
+        "category_mapped": "Elections",
+        "contracts": 617,
+        "rows": 4779,
+        "events": 177
+      },
+      {
+        "category_mapped": "Crypto",
+        "contracts": 552,
+        "rows": 1263,
+        "events": 114
+      },
+      {
+        "category_mapped": "Financials",
+        "contracts": 515,
+        "rows": 1263,
+        "events": 72
+      },
+      {
+        "category_mapped": "Politics",
+        "contracts": 282,
+        "rows": 2099,
+        "events": 87
+      },
+      {
+        "category_mapped": "Economics",
+        "contracts": 166,
+        "rows": 1506,
+        "events": 41
+      },
+      {
+        "category_mapped": "Climate and Weather",
+        "contracts": 104,
+        "rows": 836,
+        "events": 44
+      },
+      {
+        "category_mapped": "Science and Technology",
+        "contracts": 97,
+        "rows": 719,
+        "events": 19
+      }
+    ],
+    "by_series": [
+      {
+        "prefix": "KXMVESPORTSMULTIGAMEEXTENDED",
+        "contracts": 23120,
+        "rows": 39666,
+        "events": 13880
+      },
+      {
+        "prefix": "KXMVECROSSCATEGORY",
+        "contracts": 3136,
+        "rows": 5787,
+        "events": 1988
+      },
+      {
+        "prefix": "KXNCAAMBTOTAL",
+        "contracts": 2298,
+        "rows": 2430,
+        "events": 514
+      },
+      {
+        "prefix": "KXWCMENTION",
+        "contracts": 2114,
+        "rows": 5390,
+        "events": 76
+      },
+      {
+        "prefix": "KXWCSCORE",
+        "contracts": 1884,
+        "rows": 3348,
+        "events": 75
+      },
+      {
+        "prefix": "KXWTASETWINNER",
+        "contracts": 948,
+        "rows": 1155,
+        "events": 531
+      },
+      {
+        "prefix": "KXWCGOAL",
+        "contracts": 749,
+        "rows": 1477,
+        "events": 75
+      },
+      {
+        "prefix": "KXWNBASPREAD",
+        "contracts": 736,
+        "rows": 1164,
+        "events": 94
+      },
+      {
+        "prefix": "KXWC1HSCORE",
+        "contracts": 679,
+        "rows": 1171,
+        "events": 57
+      },
+      {
+        "prefix": "KXWTAMATCH",
+        "contracts": 666,
+        "rows": 1498,
+        "events": 333
+      },
+      {
+        "prefix": "KXWNBATOTAL",
+        "contracts": 589,
+        "rows": 919,
+        "events": 94
+      },
+      {
+        "prefix": "KXPGATOUR",
+        "contracts": 587,
+        "rows": 3135,
+        "events": 6
+      },
+      {
+        "prefix": "KXWCTEAMTOTAL",
+        "contracts": 561,
+        "rows": 2350,
+        "events": 75
+      },
+      {
+        "prefix": "KXPGAR1LEAD",
+        "contracts": 539,
+        "rows": 1230,
+        "events": 6
+      },
+      {
+        "prefix": "KXT20MATCH",
+        "contracts": 494,
+        "rows": 775,
+        "events": 256
+      }
+    ],
+    "by_close_month": [
+      {
+        "month": "2025-12",
+        "contracts": 760
+      },
+      {
+        "month": "2026-01",
+        "contracts": 1538
+      },
+      {
+        "month": "2026-04",
+        "contracts": 9
+      },
+      {
+        "month": "2026-05",
+        "contracts": 10566
+      },
+      {
+        "month": "2026-06",
+        "contracts": 46496
+      }
+    ]
+  },
+  "by_lookback_not_in_spec": {
+    "day_0": {
+      "pre": {
+        "n": 33222,
+        "psi": 0.031078700314689473,
+        "se": 0.0015068543378965202
+      },
+      "post": {
+        "n": 391424,
+        "psi": 0.025083711308325023,
+        "se": 0.0002179202218826639
+      }
+    },
+    "days_1_to_10": {
+      "pre": {
+        "n": 91510,
+        "psi": 0.021440573099243285,
+        "se": 0.008711689370417927
+      },
+      "post": {
+        "n": 814289,
+        "psi": -0.02422329009088695,
+        "se": 0.0030376963966313127
+      }
+    }
+  },
+  "specs": {
+    "primary": {
+      "n_pre": 124732,
+      "n_post": 1205713,
+      "events_pre": 10061,
+      "events_post": 109622,
+      "common_categories": [
+        "Climate and Weather",
+        "Commodities",
+        "Companies",
+        "Crypto",
+        "Economics",
+        "Elections",
+        "Entertainment",
+        "Financials",
+        "Health",
+        "Mentions",
+        "Politics",
+        "Science and Technology",
+        "Sports",
+        "Transportation",
+        "World"
+      ],
+      "post_only_categories": [
+        "(unmapped)",
+        "Education",
+        "Exotics",
+        "Social"
+      ],
+      "pre_only_categories": [],
+      "estimates": {
+        "psi_pre": {
+          "point": 0.02542793851131553,
+          "ci_lo": 0.01251705596011168,
+          "ci_hi": 0.03689905702032866
+        },
+        "psi_post": {
+          "point": 0.0016808489350525055,
+          "ci_lo": -0.001337002855837535,
+          "ci_hi": 0.004402094693699568
+        },
+        "A": {
+          "point": -0.023747089576263022,
+          "ci_lo": -0.036170814868979544,
+          "ci_hi": -0.010376851370039263
+        },
+        "psi_pre_common": {
+          "point": 0.02542793851131553,
+          "ci_lo": 0.01251705596011168,
+          "ci_hi": 0.03689905702032866
+        },
+        "psi_post_common": {
+          "point": 0.005303886632731921,
+          "ci_lo": 0.002196228832576111,
+          "ci_hi": 0.008289974887384342
+        },
+        "A_common": {
+          "point": -0.020124051878583606,
+          "ci_lo": -0.032480053847057905,
+          "ci_hi": -0.006792367440503757
+        },
+        "E_post": {
+          "point": -0.003623037697679416,
+          "ci_lo": -0.004638900084242649,
+          "ci_hi": -0.002627816440017972
+        },
+        "E_pre": {
+          "point": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "psi_post_premix": {
+          "point": 0.025452347308693783,
+          "ci_lo": 0.017152256221274403,
+          "ci_hi": 0.03293462193763819
+        },
+        "psi_pre_postmix": {
+          "point": 0.050050728325482,
+          "ci_lo": 0.028107256235914493,
+          "ci_hi": 0.07200317548507994
+        },
+        "C1": {
+          "point": -0.020148460675961863,
+          "ci_lo": -0.027002258174272795,
+          "ci_hi": -0.012844847912963078
+        },
+        "W1": {
+          "point": 2.440879737825377e-05,
+          "ci_lo": -0.015245216987719626,
+          "ci_hi": 0.014150191325502756
+        },
+        "C2": {
+          "point": 0.02462278981416647,
+          "ci_lo": 0.004313476129924452,
+          "ci_hi": 0.04582396553934264
+        },
+        "W2": {
+          "point": -0.044746841692750075,
+          "ci_lo": -0.06703833436701796,
+          "ci_hi": -0.023121434530237746
+        },
+        "C_mid": {
+          "point": 0.0022371645691023033,
+          "ci_lo": -0.008710819741301404,
+          "ci_hi": 0.013271895941428144
+        },
+        "W_mid": {
+          "point": -0.022361216447685912,
+          "ci_lo": -0.03673014413546027,
+          "ci_hi": -0.007740387270303158
+        }
+      },
+      "analytic_A": {
+        "A": -0.02374708957609782,
+        "se": 0.0061701032372637075,
+        "ci_lo": -0.035840491921134685,
+        "ci_hi": -0.011653687231060954
+      },
+      "rule_d": {
+        "a_interval_excludes_zero": true,
+        "c1_c2_same_sign": false,
+        "percentage_allowed": false,
+        "composition_share_of_A_common": null,
+        "post_only_share_of_A": null
+      },
+      "categories": [
+        {
+          "category": "Sports",
+          "rows_pre": 5350,
+          "rows_post": 615385,
+          "share_pre": 0.04289196036301831,
+          "share_post": 0.5103909470993512,
+          "clusters_pre": 354,
+          "clusters_post": 67900,
+          "psi_pre": 0.07431116376855455,
+          "psi_post": 0.0022490491659280707
+        },
+        {
+          "category": "(unmapped)",
+          "rows_pre": 0,
+          "rows_post": 154941,
+          "share_pre": 0.0,
+          "share_post": 0.12850570575252984,
+          "clusters_pre": 0,
+          "clusters_post": 22506,
+          "psi_pre": null,
+          "psi_post": -0.012494946580330938
+        },
+        {
+          "category": "Mentions",
+          "rows_pre": 2308,
+          "rows_post": 105248,
+          "share_pre": 0.018503671872494628,
+          "share_post": 0.08729108834357761,
+          "clusters_pre": 37,
+          "clusters_post": 1672,
+          "psi_pre": 0.03313680297348468,
+          "psi_post": 0.021767207230092546
+        },
+        {
+          "category": "Entertainment",
+          "rows_pre": 21258,
+          "rows_post": 94350,
+          "share_pre": 0.17042940063496137,
+          "share_post": 0.07825245311280545,
+          "clusters_pre": 1005,
+          "clusters_post": 2886,
+          "psi_pre": 0.010678725826913035,
+          "psi_post": -0.0008249338496791956
+        },
+        {
+          "category": "Climate and Weather",
+          "rows_pre": 29346,
+          "rows_post": 84353,
+          "share_pre": 0.23527242407722157,
+          "share_post": 0.06996109356040782,
+          "clusters_pre": 4673,
+          "clusters_post": 7947,
+          "psi_pre": 0.02405952129039454,
+          "psi_post": 0.02863530360771046
+        },
+        {
+          "category": "Politics",
+          "rows_pre": 15857,
+          "rows_post": 36551,
+          "share_pre": 0.1271285636404451,
+          "share_post": 0.030314842752794405,
+          "clusters_pre": 721,
+          "clusters_post": 1159,
+          "psi_pre": 0.02684269387165279,
+          "psi_post": 0.04573278072653984
+        },
+        {
+          "category": "Economics",
+          "rows_pre": 23119,
+          "rows_post": 30418,
+          "share_pre": 0.1853493890902094,
+          "share_post": 0.025228225954269382,
+          "clusters_pre": 959,
+          "clusters_post": 650,
+          "psi_pre": 0.026402196343602562,
+          "psi_post": 0.025590772684960725
+        },
+        {
+          "category": "Elections",
+          "rows_pre": 931,
+          "rows_post": 24926,
+          "share_pre": 0.007464002822050476,
+          "share_post": 0.02067324479374445,
+          "clusters_pre": 53,
+          "clusters_post": 728,
+          "psi_pre": 0.04131189390993906,
+          "psi_post": 0.020030495689534408
+        },
+        {
+          "category": "Commodities",
+          "rows_pre": 450,
+          "rows_post": 14415,
+          "share_pre": 0.0036077349838052786,
+          "share_post": 0.011955581469221946,
+          "clusters_pre": 82,
+          "clusters_post": 369,
+          "psi_pre": -0.07535315151932424,
+          "psi_post": 0.011558391946131187
+        },
+        {
+          "category": "Crypto",
+          "rows_pre": 658,
+          "rows_post": 13444,
+          "share_pre": 0.005275310265208607,
+          "share_post": 0.01115024885690044,
+          "clusters_pre": 48,
+          "clusters_post": 574,
+          "psi_pre": 0.1179647483236171,
+          "psi_post": -0.004525024679667376
+        },
+        {
+          "category": "Financials",
+          "rows_pre": 20298,
+          "rows_post": 11918,
+          "share_pre": 0.16273289933617677,
+          "share_post": 0.009884607696856548,
+          "clusters_pre": 1388,
+          "clusters_post": 500,
+          "psi_pre": 0.01988868061238147,
+          "psi_post": 0.054456334764355074
+        },
+        {
+          "category": "Science and Technology",
+          "rows_pre": 1775,
+          "rows_post": 9616,
+          "share_pre": 0.014230510213898599,
+          "share_post": 0.00797536395477199,
+          "clusters_pre": 73,
+          "clusters_post": 240,
+          "psi_pre": 0.03721174355757871,
+          "psi_post": 0.07436306153642305
+        },
+        {
+          "category": "Exotics",
+          "rows_pre": 0,
+          "rows_post": 7276,
+          "share_pre": 0.0,
+          "share_post": 0.006034603591401934,
+          "clusters_pre": 0,
+          "clusters_post": 2469,
+          "psi_pre": null,
+          "psi_post": 0.04083055023692921
+        },
+        {
+          "category": "World",
+          "rows_pre": 611,
+          "rows_post": 1064,
+          "share_pre": 0.0048985023891222786,
+          "share_post": 0.0008824653959939057,
+          "clusters_pre": 145,
+          "clusters_post": 47,
+          "psi_pre": 0.052302313799308074,
+          "psi_post": -0.022661135608024796
+        },
+        {
+          "category": "Companies",
+          "rows_pre": 131,
+          "rows_post": 862,
+          "share_pre": 0.0010502517397299811,
+          "share_post": 0.000714929672318371,
+          "clusters_pre": 10,
+          "clusters_post": 36,
+          "psi_pre": 0.20509120745064552,
+          "psi_post": 0.0434403395244171
+        },
+        {
+          "category": "Social",
+          "rows_pre": 0,
+          "rows_post": 411,
+          "share_pre": 0.0,
+          "share_post": 0.0003408771407457662,
+          "clusters_pre": 0,
+          "clusters_post": 34,
+          "psi_pre": null,
+          "psi_post": 0.04159822330395241
+        },
+        {
+          "category": "Health",
+          "rows_pre": 2223,
+          "rows_post": 396,
+          "share_pre": 0.017822210819998074,
+          "share_post": 0.00032843636918570174,
+          "clusters_pre": 405,
+          "clusters_post": 19,
+          "psi_pre": 0.025697284404952562,
+          "psi_post": 0.06337755404741952
+        },
+        {
+          "category": "Transportation",
+          "rows_pre": 417,
+          "rows_post": 128,
+          "share_pre": 0.003343167751659558,
+          "share_post": 0.00010616125064588339,
+          "clusters_pre": 108,
+          "clusters_post": 6,
+          "psi_pre": 0.12063153542630682,
+          "psi_post": 0.13084251630019958
+        },
+        {
+          "category": "Education",
+          "rows_pre": 0,
+          "rows_post": 11,
+          "share_pre": 0.0,
+          "share_post": 9.123232477380603e-06,
+          "clusters_pre": 0,
+          "clusters_post": 1,
+          "psi_pre": null,
+          "psi_post": null
+        }
+      ]
+    },
+    "e1_pre_is_2024": {
+      "n_pre": 39090,
+      "n_post": 1205713,
+      "events_pre": 2925,
+      "events_post": 109622,
+      "common_categories": [
+        "Climate and Weather",
+        "Commodities",
+        "Companies",
+        "Crypto",
+        "Economics",
+        "Elections",
+        "Entertainment",
+        "Financials",
+        "Health",
+        "Politics",
+        "Science and Technology",
+        "Sports",
+        "World"
+      ],
+      "post_only_categories": [
+        "(unmapped)",
+        "Education",
+        "Exotics",
+        "Mentions",
+        "Social",
+        "Transportation"
+      ],
+      "pre_only_categories": [],
+      "estimates": {
+        "psi_pre": {
+          "point": 0.03861677923072751,
+          "ci_lo": 0.021516164332343882,
+          "ci_hi": 0.054245378166621096
+        },
+        "psi_post": {
+          "point": 0.0016808489350525055,
+          "ci_lo": -0.0012043597462236496,
+          "ci_hi": 0.0044490362370957085
+        },
+        "A": {
+          "point": -0.036935930295675004,
+          "ci_lo": -0.053376178319672896,
+          "ci_hi": -0.0208258898593355
+        },
+        "psi_pre_common": {
+          "point": 0.03861677923072751,
+          "ci_lo": 0.021516164332343882,
+          "ci_hi": 0.054245378166621096
+        },
+        "psi_post_common": {
+          "point": 0.007761988021784338,
+          "ci_lo": 0.004777544230169363,
+          "ci_hi": 0.022491430718953678
+        },
+        "A_common": {
+          "point": -0.03085479120894317,
+          "ci_lo": -0.045161383954976965,
+          "ci_hi": -0.008346958552290878
+        },
+        "E_post": {
+          "point": -0.006081139086731833,
+          "ci_lo": -0.02098216156731279,
+          "ci_hi": -0.004546676433394042
+        },
+        "E_pre": {
+          "point": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "psi_post_premix": {
+          "point": 0.024540250551264253,
+          "ci_lo": 0.015489476031248993,
+          "ci_hi": 0.0321168009172929
+        },
+        "psi_pre_postmix": {
+          "point": 0.05283837155371699,
+          "ci_lo": 0.02144620271772212,
+          "ci_hi": 0.06148243928518688
+        },
+        "C1": {
+          "point": -0.016778262529479913,
+          "ci_lo": -0.023529942983439748,
+          "ci_hi": -0.0013877342925207243
+        },
+        "W1": {
+          "point": -0.014076528679463258,
+          "ci_lo": -0.031999260667512935,
+          "ci_hi": 0.003787307981720705
+        },
+        "C2": {
+          "point": 0.01422159232298948,
+          "ci_lo": -0.014381265361372776,
+          "ci_hi": 0.030070802806573656
+        },
+        "W2": {
+          "point": -0.045076383531932655,
+          "ci_lo": -0.053576928999894115,
+          "ci_hi": -0.0031535878711435815
+        },
+        "C_mid": {
+          "point": -0.0012783351032452164,
+          "ci_lo": -0.011925669308987773,
+          "ci_hi": 0.007485412564342483
+        },
+        "W_mid": {
+          "point": -0.02957645610569796,
+          "ci_lo": -0.04063547833597671,
+          "ci_hi": -0.0038645976155087473
+        }
+      },
+      "analytic_A": {
+        "A": -0.03693593029563256,
+        "se": 0.008461794780309149,
+        "ci_lo": -0.05352104806503849,
+        "ci_hi": -0.020350812526226628
+      },
+      "rule_d": {
+        "a_interval_excludes_zero": true,
+        "c1_c2_same_sign": false,
+        "percentage_allowed": false,
+        "composition_share_of_A_common": null,
+        "post_only_share_of_A": null
+      },
+      "categories": [
+        {
+          "category": "Sports",
+          "rows_pre": 2,
+          "rows_post": 615385,
+          "share_pre": 5.1163980557687386e-05,
+          "share_post": 0.5103909470993512,
+          "clusters_pre": 1,
+          "clusters_post": 67900,
+          "psi_pre": null,
+          "psi_post": 0.0022490491659280707
+        },
+        {
+          "category": "(unmapped)",
+          "rows_pre": 0,
+          "rows_post": 154941,
+          "share_pre": 0.0,
+          "share_post": 0.12850570575252984,
+          "clusters_pre": 0,
+          "clusters_post": 22506,
+          "psi_pre": null,
+          "psi_post": -0.012494946580330938
+        },
+        {
+          "category": "Mentions",
+          "rows_pre": 0,
+          "rows_post": 105248,
+          "share_pre": 0.0,
+          "share_post": 0.08729108834357761,
+          "clusters_pre": 0,
+          "clusters_post": 1672,
+          "psi_pre": null,
+          "psi_post": 0.021767207230092546
+        },
+        {
+          "category": "Entertainment",
+          "rows_pre": 8504,
+          "rows_post": 94350,
+          "share_pre": 0.21754924533128678,
+          "share_post": 0.07825245311280545,
+          "clusters_pre": 296,
+          "clusters_post": 2886,
+          "psi_pre": 0.024450207178317956,
+          "psi_post": -0.0008249338496791956
+        },
+        {
+          "category": "Climate and Weather",
+          "rows_pre": 11709,
+          "rows_post": 84353,
+          "share_pre": 0.2995395241749808,
+          "share_post": 0.06996109356040782,
+          "clusters_pre": 1508,
+          "clusters_post": 7947,
+          "psi_pre": 0.028288176334074416,
+          "psi_post": 0.02863530360771046
+        },
+        {
+          "category": "Politics",
+          "rows_pre": 2749,
+          "rows_post": 36551,
+          "share_pre": 0.07032489127654132,
+          "share_post": 0.030314842752794405,
+          "clusters_pre": 164,
+          "clusters_post": 1159,
+          "psi_pre": 0.11917263984308683,
+          "psi_post": 0.04573278072653984
+        },
+        {
+          "category": "Economics",
+          "rows_pre": 7366,
+          "rows_post": 30418,
+          "share_pre": 0.18843694039396264,
+          "share_post": 0.025228225954269382,
+          "clusters_pre": 261,
+          "clusters_post": 650,
+          "psi_pre": 0.02871433653190017,
+          "psi_post": 0.025590772684960725
+        },
+        {
+          "category": "Elections",
+          "rows_pre": 213,
+          "rows_post": 24926,
+          "share_pre": 0.005448963929393707,
+          "share_post": 0.02067324479374445,
+          "clusters_pre": 18,
+          "clusters_post": 728,
+          "psi_pre": 0.039776922209671876,
+          "psi_post": 0.020030495689534408
+        },
+        {
+          "category": "Commodities",
+          "rows_pre": 154,
+          "rows_post": 14415,
+          "share_pre": 0.003939626502941929,
+          "share_post": 0.011955581469221946,
+          "clusters_pre": 23,
+          "clusters_post": 369,
+          "psi_pre": -0.12435540952472886,
+          "psi_post": 0.011558391946131187
+        },
+        {
+          "category": "Crypto",
+          "rows_pre": 480,
+          "rows_post": 13444,
+          "share_pre": 0.012279355333844973,
+          "share_post": 0.01115024885690044,
+          "clusters_pre": 32,
+          "clusters_post": 574,
+          "psi_pre": 0.0870117604675386,
+          "psi_post": -0.004525024679667376
+        },
+        {
+          "category": "Financials",
+          "rows_pre": 7058,
+          "rows_post": 11918,
+          "share_pre": 0.18055768738807879,
+          "share_post": 0.009884607696856548,
+          "clusters_pre": 589,
+          "clusters_post": 500,
+          "psi_pre": 0.01598194264212388,
+          "psi_post": 0.054456334764355074
+        },
+        {
+          "category": "Science and Technology",
+          "rows_pre": 745,
+          "rows_post": 9616,
+          "share_pre": 0.019058582757738553,
+          "share_post": 0.00797536395477199,
+          "clusters_pre": 26,
+          "clusters_post": 240,
+          "psi_pre": 0.09131304050338385,
+          "psi_post": 0.07436306153642305
+        },
+        {
+          "category": "Exotics",
+          "rows_pre": 0,
+          "rows_post": 7276,
+          "share_pre": 0.0,
+          "share_post": 0.006034603591401934,
+          "clusters_pre": 0,
+          "clusters_post": 2469,
+          "psi_pre": null,
+          "psi_post": 0.04083055023692921
+        },
+        {
+          "category": "World",
+          "rows_pre": 22,
+          "rows_post": 1064,
+          "share_pre": 0.0005628037861345613,
+          "share_post": 0.0008824653959939057,
+          "clusters_pre": 2,
+          "clusters_post": 47,
+          "psi_pre": -1.0,
+          "psi_post": -0.022661135608024796
+        },
+        {
+          "category": "Companies",
+          "rows_pre": 55,
+          "rows_post": 862,
+          "share_pre": 0.0014070094653364032,
+          "share_post": 0.000714929672318371,
+          "clusters_pre": 3,
+          "clusters_post": 36,
+          "psi_pre": 0.008571894835390417,
+          "psi_post": 0.0434403395244171
+        },
+        {
+          "category": "Social",
+          "rows_pre": 0,
+          "rows_post": 411,
+          "share_pre": 0.0,
+          "share_post": 0.0003408771407457662,
+          "clusters_pre": 0,
+          "clusters_post": 34,
+          "psi_pre": null,
+          "psi_post": 0.04159822330395241
+        },
+        {
+          "category": "Health",
+          "rows_pre": 33,
+          "rows_post": 396,
+          "share_pre": 0.0008442056792018419,
+          "share_post": 0.00032843636918570174,
+          "clusters_pre": 2,
+          "clusters_post": 19,
+          "psi_pre": -1.0,
+          "psi_post": 0.06337755404741952
+        },
+        {
+          "category": "Transportation",
+          "rows_pre": 0,
+          "rows_post": 128,
+          "share_pre": 0.0,
+          "share_post": 0.00010616125064588339,
+          "clusters_pre": 0,
+          "clusters_post": 6,
+          "psi_pre": null,
+          "psi_post": 0.13084251630019958
+        },
+        {
+          "category": "Education",
+          "rows_pre": 0,
+          "rows_post": 11,
+          "share_pre": 0.0,
+          "share_post": 9.123232477380603e-06,
+          "clusters_pre": 0,
+          "clusters_post": 1,
+          "psi_pre": null,
+          "psi_post": null
+        }
+      ]
+    },
+    "e2_thin_categories_dropped": {
+      "n_pre": 118384,
+      "n_post": 921932,
+      "events_pre": 9308,
+      "events_post": 82379,
+      "common_categories": [
+        "Climate and Weather",
+        "Commodities",
+        "Economics",
+        "Elections",
+        "Entertainment",
+        "Financials",
+        "Politics",
+        "Science and Technology",
+        "Sports"
+      ],
+      "post_only_categories": [],
+      "pre_only_categories": [],
+      "estimates": {
+        "psi_pre": {
+          "point": 0.02376592634287775,
+          "ci_lo": 0.010679160468324489,
+          "ci_hi": 0.03486226107233309
+        },
+        "psi_post": {
+          "point": 0.007833216900766044,
+          "ci_lo": 0.004695318485625338,
+          "ci_hi": 0.010633430407633725
+        },
+        "A": {
+          "point": -0.015932709442111705,
+          "ci_lo": -0.027696263817425164,
+          "ci_hi": -0.0025704724709531084
+        },
+        "psi_pre_common": {
+          "point": 0.02376592634287775,
+          "ci_lo": 0.010679160468324489,
+          "ci_hi": 0.03486226107233309
+        },
+        "psi_post_common": {
+          "point": 0.007833216900766044,
+          "ci_lo": 0.004695318485625338,
+          "ci_hi": 0.010633430407633725
+        },
+        "A_common": {
+          "point": -0.015932709442111705,
+          "ci_lo": -0.027696263817425164,
+          "ci_hi": -0.0025704724709531084
+        },
+        "E_post": {
+          "point": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "E_pre": {
+          "point": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "psi_post_premix": {
+          "point": 0.025349946421309656,
+          "ci_lo": 0.016293337532361687,
+          "ci_hi": 0.033020841669565135
+        },
+        "psi_pre_postmix": {
+          "point": 0.05348001702530992,
+          "ci_lo": 0.03228860872687162,
+          "ci_hi": 0.07673815372167628
+        },
+        "C1": {
+          "point": -0.01751672952054361,
+          "ci_lo": -0.024805427788221028,
+          "ci_hi": -0.009320445578026684
+        },
+        "W1": {
+          "point": 0.0015840200784319053,
+          "ci_lo": -0.013053279082232952,
+          "ci_hi": 0.017000516704603386
+        },
+        "C2": {
+          "point": 0.02971409068243217,
+          "ci_lo": 0.007005084252293738,
+          "ci_hi": 0.05239467402639861
+        },
+        "W2": {
+          "point": -0.045646800124543876,
+          "ci_lo": -0.06890200697068535,
+          "ci_hi": -0.02419643406534646
+        },
+        "C_mid": {
+          "point": 0.006098680580944279,
+          "ci_lo": -0.005739004714070687,
+          "ci_hi": 0.01778180148225282
+        },
+        "W_mid": {
+          "point": -0.022031390023055986,
+          "ci_lo": -0.0376374097733252,
+          "ci_hi": -0.0071262089072447994
+        }
+      },
+      "analytic_A": {
+        "A": -0.015932709442115688,
+        "se": 0.00662123282714208,
+        "ci_lo": -0.028910325783314164,
+        "ci_hi": -0.002955093100917211
+      },
+      "rule_d": {
+        "a_interval_excludes_zero": true,
+        "c1_c2_same_sign": false,
+        "percentage_allowed": false,
+        "composition_share_of_A_common": null,
+        "post_only_share_of_A": null
+      },
+      "categories": [
+        {
+          "category": "Sports",
+          "rows_pre": 5350,
+          "rows_post": 615385,
+          "share_pre": 0.04519191782673334,
+          "share_post": 0.6674949996312093,
+          "clusters_pre": 354,
+          "clusters_post": 67900,
+          "psi_pre": 0.07431116376855455,
+          "psi_post": 0.0022490491659280707
+        },
+        {
+          "category": "Entertainment",
+          "rows_pre": 21258,
+          "rows_post": 94350,
+          "share_pre": 0.17956818488985,
+          "share_post": 0.10233943501256058,
+          "clusters_pre": 1005,
+          "clusters_post": 2886,
+          "psi_pre": 0.010678725826913035,
+          "psi_post": -0.0008249338496791956
+        },
+        {
+          "category": "Climate and Weather",
+          "rows_pre": 29346,
+          "rows_post": 84353,
+          "share_pre": 0.24788822813893768,
+          "share_post": 0.09149590208388471,
+          "clusters_pre": 4673,
+          "clusters_post": 7947,
+          "psi_pre": 0.02405952129039454,
+          "psi_post": 0.02863530360771046
+        },
+        {
+          "category": "Politics",
+          "rows_pre": 15857,
+          "rows_post": 36551,
+          "share_pre": 0.13394546560345993,
+          "share_post": 0.039646091034913636,
+          "clusters_pre": 721,
+          "clusters_post": 1159,
+          "psi_pre": 0.02684269387165279,
+          "psi_post": 0.04573278072653984
+        },
+        {
+          "category": "Economics",
+          "rows_pre": 23119,
+          "rows_post": 30418,
+          "share_pre": 0.19528821462359777,
+          "share_post": 0.03299375658942308,
+          "clusters_pre": 959,
+          "clusters_post": 650,
+          "psi_pre": 0.026402196343602562,
+          "psi_post": 0.025590772684960725
+        },
+        {
+          "category": "Elections",
+          "rows_pre": 931,
+          "rows_post": 24926,
+          "share_pre": 0.007864238410596027,
+          "share_post": 0.02703670118837398,
+          "clusters_pre": 53,
+          "clusters_post": 728,
+          "psi_pre": 0.04131189390993906,
+          "psi_post": 0.020030495689534408
+        },
+        {
+          "category": "Commodities",
+          "rows_pre": 450,
+          "rows_post": 14415,
+          "share_pre": 0.0038011893499121504,
+          "share_post": 0.015635643409709177,
+          "clusters_pre": 82,
+          "clusters_post": 369,
+          "psi_pre": -0.07535315151932424,
+          "psi_post": 0.011558391946131187
+        },
+        {
+          "category": "Financials",
+          "rows_pre": 20298,
+          "rows_post": 11918,
+          "share_pre": 0.17145898094337073,
+          "share_post": 0.012927200704607282,
+          "clusters_pre": 1388,
+          "clusters_post": 500,
+          "psi_pre": 0.01988868061238147,
+          "psi_post": 0.054456334764355074
+        },
+        {
+          "category": "Science and Technology",
+          "rows_pre": 1775,
+          "rows_post": 9616,
+          "share_pre": 0.01499358021354237,
+          "share_post": 0.01043027034531831,
+          "clusters_pre": 73,
+          "clusters_post": 240,
+          "psi_pre": 0.03721174355757871,
+          "psi_post": 0.07436306153642305
+        }
+      ]
+    },
+    "e3_unmapped_mapped": {
+      "n_pre": 124732,
+      "n_post": 1205713,
+      "events_pre": 10061,
+      "events_post": 109622,
+      "common_categories": [
+        "Climate and Weather",
+        "Commodities",
+        "Companies",
+        "Crypto",
+        "Economics",
+        "Elections",
+        "Entertainment",
+        "Financials",
+        "Health",
+        "Mentions",
+        "Politics",
+        "Science and Technology",
+        "Sports",
+        "Transportation",
+        "World"
+      ],
+      "post_only_categories": [
+        "Education",
+        "Exotics",
+        "Social"
+      ],
+      "pre_only_categories": [],
+      "estimates": {
+        "psi_pre": {
+          "point": 0.02542793851131553,
+          "ci_lo": 0.01251705596011168,
+          "ci_hi": 0.03689905702032866
+        },
+        "psi_post": {
+          "point": 0.0016808489350525321,
+          "ci_lo": -0.001337002855837523,
+          "ci_hi": 0.004402094693699606
+        },
+        "A": {
+          "point": -0.023747089576262998,
+          "ci_lo": -0.03617081486897953,
+          "ci_hi": -0.010376851370039257
+        },
+        "psi_pre_common": {
+          "point": 0.02542793851131553,
+          "ci_lo": 0.01251705596011168,
+          "ci_hi": 0.03689905702032866
+        },
+        "psi_post_common": {
+          "point": 0.004859421460733371,
+          "ci_lo": 0.001794313221188722,
+          "ci_hi": 0.007698176450964868
+        },
+        "A_common": {
+          "point": -0.020568517050582158,
+          "ci_lo": -0.03301103326077587,
+          "ci_hi": -0.007302813045425437
+        },
+        "E_post": {
+          "point": -0.0031785725256808384,
+          "ci_lo": -0.003551943679957286,
+          "ci_hi": -0.00278477820577877
+        },
+        "E_pre": {
+          "point": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "psi_post_premix": {
+          "point": 0.023224554460732575,
+          "ci_lo": 0.011565440664439661,
+          "ci_hi": 0.03268219993052508
+        },
+        "psi_pre_postmix": {
+          "point": 0.05032818991071978,
+          "ci_lo": 0.027999442367458365,
+          "ci_hi": 0.07253258687909828
+        },
+        "C1": {
+          "point": -0.018365132999999204,
+          "ci_lo": -0.026742335395345446,
+          "ci_hi": -0.007293781386006594
+        },
+        "W1": {
+          "point": -0.0022033840505829537,
+          "ci_lo": -0.018902865295566233,
+          "ci_hi": 0.012091716111417928
+        },
+        "C2": {
+          "point": 0.02490025139940425,
+          "ci_lo": 0.004191088316210562,
+          "ci_hi": 0.046436445887602824
+        },
+        "W2": {
+          "point": -0.04546876844998641,
+          "ci_lo": -0.06799758607308683,
+          "ci_hi": -0.02350280483000542
+        },
+        "C_mid": {
+          "point": 0.0032675591997025234,
+          "ci_lo": -0.008566947335119887,
+          "ci_hi": 0.015069265770163962
+        },
+        "W_mid": {
+          "point": -0.02383607625028468,
+          "ci_lo": -0.0391516418950367,
+          "ci_hi": -0.009151543637433928
+        }
+      },
+      "analytic_A": {
+        "A": -0.02374708957609782,
+        "se": 0.0061701032372637075,
+        "ci_lo": -0.035840491921134685,
+        "ci_hi": -0.011653687231060954
+      },
+      "rule_d": {
+        "a_interval_excludes_zero": true,
+        "c1_c2_same_sign": false,
+        "percentage_allowed": false,
+        "composition_share_of_A_common": null,
+        "post_only_share_of_A": null
+      },
+      "categories": [
+        {
+          "category": "Sports",
+          "rows_pre": 5350,
+          "rows_post": 691014,
+          "share_pre": 0.04289196036301831,
+          "share_post": 0.5731164879204255,
+          "clusters_pre": 354,
+          "clusters_post": 73499,
+          "psi_pre": 0.07431116376855455,
+          "psi_post": 0.001512989290380299
+        },
+        {
+          "category": "Mentions",
+          "rows_pre": 2308,
+          "rows_post": 115737,
+          "share_pre": 0.018503671872494628,
+          "share_post": 0.09599050520314537,
+          "clusters_pre": 37,
+          "clusters_post": 1808,
+          "psi_pre": 0.03313680297348468,
+          "psi_post": 0.02107207607803326
+        },
+        {
+          "category": "Entertainment",
+          "rows_pre": 21258,
+          "rows_post": 101692,
+          "share_pre": 0.17042940063496137,
+          "share_post": 0.08434179609907166,
+          "clusters_pre": 1005,
+          "clusters_post": 3081,
+          "psi_pre": 0.010678725826913035,
+          "psi_post": 0.0002497211117289775
+        },
+        {
+          "category": "Climate and Weather",
+          "rows_pre": 29346,
+          "rows_post": 85189,
+          "share_pre": 0.23527242407722157,
+          "share_post": 0.07065445922868875,
+          "clusters_pre": 4673,
+          "clusters_post": 7991,
+          "psi_pre": 0.02405952129039454,
+          "psi_post": 0.028303549757655182
+        },
+        {
+          "category": "Exotics",
+          "rows_pre": 0,
+          "rows_post": 52745,
+          "share_pre": 0.0,
+          "share_post": 0.04374589972903999,
+          "clusters_pre": 0,
+          "clusters_post": 18338,
+          "psi_pre": null,
+          "psi_post": 0.0023346172907307955
+        },
+        {
+          "category": "Politics",
+          "rows_pre": 15857,
+          "rows_post": 38650,
+          "share_pre": 0.1271285636404451,
+          "share_post": 0.032055721386432756,
+          "clusters_pre": 721,
+          "clusters_post": 1226,
+          "psi_pre": 0.02684269387165279,
+          "psi_post": 0.048570241058437574
+        },
+        {
+          "category": "Economics",
+          "rows_pre": 23119,
+          "rows_post": 31924,
+          "share_pre": 0.1853493890902094,
+          "share_post": 0.026477279418899855,
+          "clusters_pre": 959,
+          "clusters_post": 690,
+          "psi_pre": 0.026402196343602562,
+          "psi_post": 0.022938860464224713
+        },
+        {
+          "category": "Elections",
+          "rows_pre": 931,
+          "rows_post": 29705,
+          "share_pre": 0.007464002822050476,
+          "share_post": 0.024636874612780985,
+          "clusters_pre": 53,
+          "clusters_post": 885,
+          "psi_pre": 0.04131189390993906,
+          "psi_post": 0.02302041719026144
+        },
+        {
+          "category": "Commodities",
+          "rows_pre": 450,
+          "rows_post": 17962,
+          "share_pre": 0.0036077349838052786,
+          "share_post": 0.014897409250791855,
+          "clusters_pre": 82,
+          "clusters_post": 449,
+          "psi_pre": -0.07535315151932424,
+          "psi_post": 0.010176527257436502
+        },
+        {
+          "category": "Crypto",
+          "rows_pre": 658,
+          "rows_post": 14707,
+          "share_pre": 0.005275310265208607,
+          "share_post": 0.012197761822257867,
+          "clusters_pre": 48,
+          "clusters_post": 686,
+          "psi_pre": 0.1179647483236171,
+          "psi_post": -0.002033998628569865
+        },
+        {
+          "category": "Financials",
+          "rows_pre": 20298,
+          "rows_post": 13181,
+          "share_pre": 0.16273289933617677,
+          "share_post": 0.010932120662213976,
+          "clusters_pre": 1388,
+          "clusters_post": 567,
+          "psi_pre": 0.01988868061238147,
+          "psi_post": 0.040938381445695754
+        },
+        {
+          "category": "Science and Technology",
+          "rows_pre": 1775,
+          "rows_post": 10335,
+          "share_pre": 0.014230510213898599,
+          "share_post": 0.008571691604884413,
+          "clusters_pre": 73,
+          "clusters_post": 259,
+          "psi_pre": 0.03721174355757871,
+          "psi_post": 0.07479778809238387
+        },
+        {
+          "category": "World",
+          "rows_pre": 611,
+          "rows_post": 1064,
+          "share_pre": 0.0048985023891222786,
+          "share_post": 0.0008824653959939057,
+          "clusters_pre": 145,
+          "clusters_post": 47,
+          "psi_pre": 0.052302313799308074,
+          "psi_post": -0.022661135608024796
+        },
+        {
+          "category": "Companies",
+          "rows_pre": 131,
+          "rows_post": 862,
+          "share_pre": 0.0010502517397299811,
+          "share_post": 0.000714929672318371,
+          "clusters_pre": 10,
+          "clusters_post": 36,
+          "psi_pre": 0.20509120745064552,
+          "psi_post": 0.0434403395244171
+        },
+        {
+          "category": "Social",
+          "rows_pre": 0,
+          "rows_post": 411,
+          "share_pre": 0.0,
+          "share_post": 0.0003408771407457662,
+          "clusters_pre": 0,
+          "clusters_post": 34,
+          "psi_pre": null,
+          "psi_post": 0.04159822330395241
+        },
+        {
+          "category": "Health",
+          "rows_pre": 2223,
+          "rows_post": 396,
+          "share_pre": 0.017822210819998074,
+          "share_post": 0.00032843636918570174,
+          "clusters_pre": 405,
+          "clusters_post": 19,
+          "psi_pre": 0.025697284404952562,
+          "psi_post": 0.06337755404741952
+        },
+        {
+          "category": "Transportation",
+          "rows_pre": 417,
+          "rows_post": 128,
+          "share_pre": 0.003343167751659558,
+          "share_post": 0.00010616125064588339,
+          "clusters_pre": 108,
+          "clusters_post": 6,
+          "psi_pre": 0.12063153542630682,
+          "psi_post": 0.13084251630019958
+        },
+        {
+          "category": "Education",
+          "rows_pre": 0,
+          "rows_post": 11,
+          "share_pre": 0.0,
+          "share_post": 9.123232477380603e-06,
+          "clusters_pre": 0,
+          "clusters_post": 1,
+          "psi_pre": null,
+          "psi_post": null
+        }
+      ]
+    },
+    "e4a_no_lookback_day_0": {
+      "n_pre": 91510,
+      "n_post": 814289,
+      "events_pre": 8599,
+      "events_post": 75338,
+      "common_categories": [
+        "Climate and Weather",
+        "Commodities",
+        "Companies",
+        "Crypto",
+        "Economics",
+        "Elections",
+        "Entertainment",
+        "Financials",
+        "Health",
+        "Mentions",
+        "Politics",
+        "Science and Technology",
+        "Sports",
+        "Transportation",
+        "World"
+      ],
+      "post_only_categories": [
+        "(unmapped)",
+        "Education",
+        "Exotics",
+        "Social"
+      ],
+      "pre_only_categories": [],
+      "estimates": {
+        "psi_pre": {
+          "point": 0.02144057309924332,
+          "ci_lo": 0.0038636309539112454,
+          "ci_hi": 0.03727500155935397
+        },
+        "psi_post": {
+          "point": -0.024223290090862496,
+          "ci_lo": -0.029797109650988,
+          "ci_hi": -0.01853812881902799
+        },
+        "A": {
+          "point": -0.04566386319010582,
+          "ci_lo": -0.06297170282066229,
+          "ci_hi": -0.027614805116890725
+        },
+        "psi_pre_common": {
+          "point": 0.02144057309924332,
+          "ci_lo": 0.0038636309539112454,
+          "ci_hi": 0.03727500155935397
+        },
+        "psi_post_common": {
+          "point": -0.01613248047085076,
+          "ci_lo": -0.022186643407581315,
+          "ci_hi": -0.010270705805979248
+        },
+        "A_common": {
+          "point": -0.03757305357009408,
+          "ci_lo": -0.05432444731294869,
+          "ci_hi": -0.019369199663746305
+        },
+        "E_post": {
+          "point": -0.008090809620011737,
+          "ci_lo": -0.010216604416399436,
+          "ci_hi": -0.006084693416901948
+        },
+        "E_pre": {
+          "point": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "psi_post_premix": {
+          "point": 0.02408074087276707,
+          "ci_lo": 0.013366604194424704,
+          "ci_hi": 0.03426720514545645
+        },
+        "psi_pre_postmix": {
+          "point": 0.055696841441804514,
+          "ci_lo": 0.021876718412022177,
+          "ci_hi": 0.08360626788942002
+        },
+        "C1": {
+          "point": -0.04021322134361783,
+          "ci_lo": -0.04905314776767699,
+          "ci_hi": -0.029918642161401714
+        },
+        "W1": {
+          "point": 0.002640167773523751,
+          "ci_lo": -0.015948173225262065,
+          "ci_hi": 0.023655724582142632
+        },
+        "C2": {
+          "point": 0.034256268342561194,
+          "ci_lo": 0.002165399438711518,
+          "ci_hi": 0.06336835333518635
+        },
+        "W2": {
+          "point": -0.07182932191265527,
+          "ci_lo": -0.10100843818330155,
+          "ci_hi": -0.03887500381453871
+        },
+        "C_mid": {
+          "point": -0.0029784765005283174,
+          "ci_lo": -0.01943256252408754,
+          "ci_hi": 0.01240135874966217
+        },
+        "W_mid": {
+          "point": -0.03459457706956576,
+          "ci_lo": -0.054452601365630175,
+          "ci_hi": -0.011648776717888077
+        }
+      },
+      "analytic_A": {
+        "A": -0.045663863189977554,
+        "se": 0.009223796285647318,
+        "ci_lo": -0.06374250390984629,
+        "ci_hi": -0.027585222470108813
+      },
+      "rule_d": {
+        "a_interval_excludes_zero": true,
+        "c1_c2_same_sign": false,
+        "percentage_allowed": false,
+        "composition_share_of_A_common": null,
+        "post_only_share_of_A": null
+      },
+      "categories": [
+        {
+          "category": "Sports",
+          "rows_pre": 4173,
+          "rows_post": 385415,
+          "share_pre": 0.04560157359851382,
+          "share_post": 0.47331475680010415,
+          "clusters_pre": 321,
+          "clusters_post": 47273,
+          "psi_pre": 0.10358916785133175,
+          "psi_post": -0.03968074828869752
+        },
+        {
+          "category": "(unmapped)",
+          "rows_pre": 0,
+          "rows_post": 95572,
+          "share_pre": 0.0,
+          "share_post": 0.11736864921422246,
+          "clusters_pre": 0,
+          "clusters_post": 11306,
+          "psi_pre": null,
+          "psi_post": -0.0654498395806128
+        },
+        {
+          "category": "Entertainment",
+          "rows_pre": 18069,
+          "rows_post": 81834,
+          "share_pre": 0.1974538301824937,
+          "share_post": 0.10049748922065753,
+          "clusters_pre": 891,
+          "clusters_post": 2424,
+          "psi_pre": 0.005630224170289357,
+          "psi_post": -0.006003924914745849
+        },
+        {
+          "category": "Mentions",
+          "rows_pre": 1759,
+          "rows_post": 79976,
+          "share_pre": 0.019221942957053872,
+          "share_post": 0.09821574404173457,
+          "clusters_pre": 31,
+          "clusters_post": 1588,
+          "psi_pre": 0.037918798364381084,
+          "psi_post": 0.022789090491745424
+        },
+        {
+          "category": "Climate and Weather",
+          "rows_pre": 15084,
+          "rows_post": 45394,
+          "share_pre": 0.1648344443230248,
+          "share_post": 0.055746792600661434,
+          "clusters_pre": 4320,
+          "clusters_post": 7826,
+          "psi_pre": 0.01584684637532811,
+          "psi_post": 0.03930197372896079
+        },
+        {
+          "category": "Politics",
+          "rows_pre": 13803,
+          "rows_post": 32507,
+          "share_pre": 0.1508359742104688,
+          "share_post": 0.03992071610939114,
+          "clusters_pre": 714,
+          "clusters_post": 1150,
+          "psi_pre": 0.023148491567560277,
+          "psi_post": 0.04962200871349195
+        },
+        {
+          "category": "Economics",
+          "rows_pre": 20564,
+          "rows_post": 27040,
+          "share_pre": 0.22471860998797946,
+          "share_post": 0.033206883551171636,
+          "clusters_pre": 956,
+          "clusters_post": 646,
+          "psi_pre": 0.027116406980616684,
+          "psi_post": 0.026290486959265315
+        },
+        {
+          "category": "Elections",
+          "rows_pre": 841,
+          "rows_post": 22393,
+          "share_pre": 0.009190252431428259,
+          "share_post": 0.027500064473424055,
+          "clusters_pre": 53,
+          "clusters_post": 720,
+          "psi_pre": 0.04181033390707621,
+          "psi_post": 0.019680469412644497
+        },
+        {
+          "category": "Commodities",
+          "rows_pre": 283,
+          "rows_post": 10371,
+          "share_pre": 0.003092558190361709,
+          "share_post": 0.012736264397529624,
+          "clusters_pre": 50,
+          "clusters_post": 349,
+          "psi_pre": -0.10126435714685372,
+          "psi_post": -0.012172034128903823
+        },
+        {
+          "category": "Financials",
+          "rows_pre": 12188,
+          "rows_post": 9613,
+          "share_pre": 0.13318762976723855,
+          "share_post": 0.011805390960703141,
+          "clusters_pre": 664,
+          "clusters_post": 392,
+          "psi_pre": -0.012087062874807585,
+          "psi_post": 0.06006851884452676
+        },
+        {
+          "category": "Crypto",
+          "rows_pre": 534,
+          "rows_post": 9506,
+          "share_pre": 0.005835427822095946,
+          "share_post": 0.011673987982153756,
+          "clusters_pre": 25,
+          "clusters_post": 336,
+          "psi_pre": 0.18504831834072394,
+          "psi_post": -0.03760324859703544
+        },
+        {
+          "category": "Science and Technology",
+          "rows_pre": 1602,
+          "rows_post": 8571,
+          "share_pre": 0.017506283466287836,
+          "share_post": 0.010525747001371748,
+          "clusters_pre": 70,
+          "clusters_post": 240,
+          "psi_pre": 0.035743804465775054,
+          "psi_post": 0.07977311005899357
+        },
+        {
+          "category": "Exotics",
+          "rows_pre": 0,
+          "rows_post": 3538,
+          "share_pre": 0.0,
+          "share_post": 0.0043448947486703126,
+          "clusters_pre": 0,
+          "clusters_post": 1068,
+          "psi_pre": null,
+          "psi_post": 0.2877206836771028
+        },
+        {
+          "category": "World",
+          "rows_pre": 440,
+          "rows_post": 926,
+          "share_pre": 0.004808217681127745,
+          "share_post": 0.001137188393801218,
+          "clusters_pre": 103,
+          "clusters_post": 39,
+          "psi_pre": 0.055285359473223356,
+          "psi_post": -0.027444929854750662
+        },
+        {
+          "category": "Companies",
+          "rows_pre": 114,
+          "rows_post": 781,
+          "share_pre": 0.0012457654901103705,
+          "share_post": 0.0009591189368885003,
+          "clusters_pre": 10,
+          "clusters_post": 35,
+          "psi_pre": 0.3046215263985821,
+          "psi_post": 0.04024871579283394
+        },
+        {
+          "category": "Social",
+          "rows_pre": 0,
+          "rows_post": 366,
+          "share_pre": 0.0,
+          "share_post": 0.0004494718705521013,
+          "clusters_pre": 0,
+          "clusters_post": 34,
+          "psi_pre": null,
+          "psi_post": 0.04091883333814446
+        },
+        {
+          "category": "Health",
+          "rows_pre": 1749,
+          "rows_post": 360,
+          "share_pre": 0.019112665282482788,
+          "share_post": 0.00044210347923157506,
+          "clusters_pre": 324,
+          "clusters_post": 19,
+          "psi_pre": 0.019042292040909268,
+          "psi_post": 0.06936730862294446
+        },
+        {
+          "category": "Transportation",
+          "rows_pre": 307,
+          "rows_post": 116,
+          "share_pre": 0.0033548246093323135,
+          "share_post": 0.00014245556553017417,
+          "clusters_pre": 67,
+          "clusters_post": 6,
+          "psi_pre": 0.1716888493413711,
+          "psi_post": 0.1368989030792961
+        },
+        {
+          "category": "Education",
+          "rows_pre": 0,
+          "rows_post": 10,
+          "share_pre": 0.0,
+          "share_post": 1.2280652200877083e-05,
+          "clusters_pre": 0,
+          "clusters_post": 1,
+          "psi_pre": null,
+          "psi_post": null
+        }
+      ]
+    },
+    "e4b_24h_before_close": {
+      "n_pre": 27721,
+      "n_post": 266479,
+      "events_pre": 9021,
+      "events_post": 80758,
+      "common_categories": [
+        "Climate and Weather",
+        "Commodities",
+        "Companies",
+        "Crypto",
+        "Economics",
+        "Elections",
+        "Entertainment",
+        "Financials",
+        "Health",
+        "Mentions",
+        "Politics",
+        "Science and Technology",
+        "Sports",
+        "Transportation",
+        "World"
+      ],
+      "post_only_categories": [
+        "(unmapped)",
+        "Education",
+        "Exotics",
+        "Social"
+      ],
+      "pre_only_categories": [],
+      "estimates": {
+        "psi_pre": {
+          "point": 0.010837329887017877,
+          "ci_lo": -0.0009486801824325033,
+          "ci_hi": 0.022588495558886607
+        },
+        "psi_post": {
+          "point": -0.03728946852028213,
+          "ci_lo": -0.04274637162530088,
+          "ci_hi": -0.03202277004610877
+        },
+        "A": {
+          "point": -0.048126798407300005,
+          "ci_lo": -0.061506577254586275,
+          "ci_hi": -0.03481928766847378
+        },
+        "psi_pre_common": {
+          "point": 0.010837329887017877,
+          "ci_lo": -0.0009486801824325033,
+          "ci_hi": 0.022588495558886607
+        },
+        "psi_post_common": {
+          "point": -0.016042235821834405,
+          "ci_lo": -0.02125280269623707,
+          "ci_hi": -0.010659329551153233
+        },
+        "A_common": {
+          "point": -0.026879565708852284,
+          "ci_lo": -0.04022667162976734,
+          "ci_hi": -0.013617859412339372
+        },
+        "E_post": {
+          "point": -0.021247232698447725,
+          "ci_lo": -0.023578638895095306,
+          "ci_hi": -0.018962449621891288
+        },
+        "E_pre": {
+          "point": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "psi_post_premix": {
+          "point": 0.02939318326353099,
+          "ci_lo": 0.021427656794425924,
+          "ci_hi": 0.037266000779294234
+        },
+        "psi_pre_postmix": {
+          "point": 0.027320104184411918,
+          "ci_lo": -0.010680844871595091,
+          "ci_hi": 0.06093369658294168
+        },
+        "C1": {
+          "point": -0.04543541908536539,
+          "ci_lo": -0.05295146618975122,
+          "ci_hi": -0.0370815804198179
+        },
+        "W1": {
+          "point": 0.01855585337651311,
+          "ci_lo": 0.003763739263336566,
+          "ci_hi": 0.03224905850902563
+        },
+        "C2": {
+          "point": 0.01648277429739404,
+          "ci_lo": -0.018936080809463615,
+          "ci_hi": 0.047680433031963856
+        },
+        "W2": {
+          "point": -0.04336234000624632,
+          "ci_lo": -0.0781386267248706,
+          "ci_hi": -0.00517711896043863
+        },
+        "C_mid": {
+          "point": -0.014476322393985677,
+          "ci_lo": -0.03243552721190628,
+          "ci_hi": 0.001954105105010329
+        },
+        "W_mid": {
+          "point": -0.012403243314866606,
+          "ci_lo": -0.03390862773895296,
+          "ci_hi": 0.010478940757774438
+        }
+      },
+      "analytic_A": {
+        "A": -0.04812679840732789,
+        "se": 0.0065923315197373026,
+        "ci_lo": -0.061047768186013006,
+        "ci_hi": -0.03520582862864278
+      },
+      "rule_d": {
+        "a_interval_excludes_zero": true,
+        "c1_c2_same_sign": false,
+        "percentage_allowed": false,
+        "composition_share_of_A_common": null,
+        "post_only_share_of_A": null
+      },
+      "categories": [
+        {
+          "category": "Sports",
+          "rows_pre": 1033,
+          "rows_post": 133884,
+          "share_pre": 0.03726416795930883,
+          "share_post": 0.5024185770736156,
+          "clusters_pre": 332,
+          "clusters_post": 48183,
+          "psi_pre": 0.05593134272300018,
+          "psi_post": -0.034406226640331744
+        },
+        {
+          "category": "(unmapped)",
+          "rows_pre": 0,
+          "rows_post": 39104,
+          "share_pre": 0.0,
+          "share_post": 0.14674327057666833,
+          "clusters_pre": 0,
+          "clusters_post": 15177,
+          "psi_pre": null,
+          "psi_post": -0.09215203500925051
+        },
+        {
+          "category": "Climate and Weather",
+          "rows_pre": 13956,
+          "rows_post": 38533,
+          "share_pre": 0.5034450416651636,
+          "share_post": 0.14460051261074983,
+          "clusters_pre": 4598,
+          "clusters_post": 7869,
+          "psi_pre": -0.0025601541271754245,
+          "psi_post": 0.04421044212205819
+        },
+        {
+          "category": "Mentions",
+          "rows_pre": 470,
+          "rows_post": 22629,
+          "share_pre": 0.01695465531546481,
+          "share_post": 0.08491851140239944,
+          "clusters_pre": 31,
+          "clusters_post": 1626,
+          "psi_pre": -0.0014934410628398144,
+          "psi_post": 0.027119482439755732
+        },
+        {
+          "category": "Entertainment",
+          "rows_pre": 2823,
+          "rows_post": 11502,
+          "share_pre": 0.10183615309693013,
+          "share_post": 0.04316287587389626,
+          "clusters_pre": 903,
+          "clusters_post": 2505,
+          "psi_pre": -0.0010609322181881367,
+          "psi_post": 0.0017728790894891997
+        },
+        {
+          "category": "Politics",
+          "rows_pre": 2046,
+          "rows_post": 4004,
+          "share_pre": 0.07380686122434256,
+          "share_post": 0.015025574247876943,
+          "clusters_pre": 720,
+          "clusters_post": 1154,
+          "psi_pre": 0.020577408092966286,
+          "psi_post": 0.05223392014943677
+        },
+        {
+          "category": "Commodities",
+          "rows_pre": 101,
+          "rows_post": 3521,
+          "share_pre": 0.0036434472060892465,
+          "share_post": 0.013213048683010669,
+          "clusters_pre": 53,
+          "clusters_post": 351,
+          "psi_pre": -0.24656657759578013,
+          "psi_post": -0.04867770876656758
+        },
+        {
+          "category": "Economics",
+          "rows_pre": 2544,
+          "rows_post": 3356,
+          "share_pre": 0.09177158111179251,
+          "share_post": 0.012593862931037718,
+          "clusters_pre": 957,
+          "clusters_post": 648,
+          "psi_pre": 0.03285607761286028,
+          "psi_post": 0.03460375434656421
+        },
+        {
+          "category": "Elections",
+          "rows_pre": 90,
+          "rows_post": 2503,
+          "share_pre": 0.003246636124237942,
+          "share_post": 0.009392860225383614,
+          "clusters_pre": 53,
+          "clusters_post": 723,
+          "psi_pre": 0.03956746979751966,
+          "psi_post": 0.006883158663178818
+        },
+        {
+          "category": "Crypto",
+          "rows_pre": 80,
+          "rows_post": 2378,
+          "share_pre": 0.002885898777100393,
+          "share_post": 0.008923780110252591,
+          "clusters_pre": 25,
+          "clusters_post": 362,
+          "psi_pre": 0.14767089473002262,
+          "psi_post": -0.03274107727979846
+        },
+        {
+          "category": "Exotics",
+          "rows_pre": 0,
+          "rows_post": 2042,
+          "share_pre": 0.0,
+          "share_post": 0.007662892760780399,
+          "clusters_pre": 0,
+          "clusters_post": 1505,
+          "psi_pre": null,
+          "psi_post": 0.2157368728932399
+        },
+        {
+          "category": "Financials",
+          "rows_pre": 3722,
+          "rows_post": 1693,
+          "share_pre": 0.1342664406045958,
+          "share_post": 0.0063532210793345815,
+          "clusters_pre": 683,
+          "clusters_post": 393,
+          "psi_pre": -0.03965727517309571,
+          "psi_post": 0.06936820335452461
+        },
+        {
+          "category": "Science and Technology",
+          "rows_pre": 172,
+          "rows_post": 1044,
+          "share_pre": 0.0062046823707658455,
+          "share_post": 0.003917757121574308,
+          "clusters_pre": 72,
+          "clusters_post": 240,
+          "psi_pre": 0.023356210502322283,
+          "psi_post": 0.050883707828736614
+        },
+        {
+          "category": "World",
+          "rows_pre": 127,
+          "rows_post": 111,
+          "share_pre": 0.004581364308646874,
+          "share_post": 0.00041654314223634885,
+          "clusters_pre": 112,
+          "clusters_post": 40,
+          "psi_pre": -0.0678834152646074,
+          "psi_post": -0.045119571763944585
+        },
+        {
+          "category": "Companies",
+          "rows_pre": 17,
+          "rows_post": 81,
+          "share_pre": 0.0006132534901338336,
+          "share_post": 0.0003039639146049032,
+          "clusters_pre": 10,
+          "clusters_post": 36,
+          "psi_pre": 0.24408946818495758,
+          "psi_post": 0.10696726865451531
+        },
+        {
+          "category": "Social",
+          "rows_pre": 0,
+          "rows_post": 45,
+          "share_pre": 0.0,
+          "share_post": 0.00016886884144716845,
+          "clusters_pre": 0,
+          "clusters_post": 34,
+          "psi_pre": null,
+          "psi_post": 0.010362885290698952
+        },
+        {
+          "category": "Health",
+          "rows_pre": 435,
+          "rows_post": 36,
+          "share_pre": 0.01569207460048339,
+          "share_post": 0.00013509507315773476,
+          "clusters_pre": 369,
+          "clusters_post": 19,
+          "psi_pre": 0.007957970310346259,
+          "psi_post": 0.03179863795540802
+        },
+        {
+          "category": "Transportation",
+          "rows_pre": 105,
+          "rows_post": 12,
+          "share_pre": 0.003787742144944266,
+          "share_post": 4.503169105257825e-05,
+          "clusters_pre": 103,
+          "clusters_post": 6,
+          "psi_pre": 0.052692506208052686,
+          "psi_post": 0.09252912954078137
+        },
+        {
+          "category": "Education",
+          "rows_pre": 0,
+          "rows_post": 1,
+          "share_pre": 0.0,
+          "share_post": 3.7526409210481877e-06,
+          "clusters_pre": 0,
+          "clusters_post": 1,
+          "psi_pre": null,
+          "psi_post": null
+        }
+      ]
+    }
+  },
+  "sports": {
+    "full_panel": {
+      "pre": {
+        "n": 5350,
+        "events": 354,
+        "psi": 0.07431116376855414,
+        "se": 0.016873996404812106,
+        "ci_lo": 0.04123813081512241,
+        "ci_hi": 0.10738419672198586
+      },
+      "may_to_7sep_2025": {
+        "n": 25592,
+        "events": 2191,
+        "psi": 0.013252000519904966,
+        "se": 0.00925835230840624,
+        "ci_lo": -0.0048943700045712656,
+        "ci_hi": 0.0313983710443812
+      },
+      "from_8sep_2025": {
+        "n": 589793,
+        "events": 65721,
+        "psi": 0.0018057325517532204,
+        "se": 0.0017099171912353171,
+        "ci_lo": -0.001545705143068001,
+        "ci_hi": 0.005157170246574442
+      },
+      "may_to_sep_2025_calendar": {
+        "n": 41298,
+        "events": 3242,
+        "psi": 0.01970447755499118,
+        "se": 0.008278403302128564,
+        "ci_lo": 0.0034788070828191964,
+        "ci_hi": 0.03593014802716316
+      },
+      "from_oct_2025_calendar": {
+        "n": 574087,
+        "events": 64662,
+        "psi": 0.0011914838553918842,
+        "se": 0.0017125843158806206,
+        "ci_lo": -0.002165181403734132,
+        "ci_hi": 0.0045481491145179
+      },
+      "post": {
+        "n": 615385,
+        "events": 67900,
+        "psi": 0.002249049165924101,
+        "se": 0.0016832455282384613,
+        "ci_lo": -0.0010501120694232828,
+        "ci_hi": 0.005548210401271485
+      }
+    },
+    "no_lookback_day_0": {
+      "pre": {
+        "n": 4173,
+        "events": 321,
+        "psi": 0.10358916785133211,
+        "se": 0.027256584749074223,
+        "ci_lo": 0.05016626174314664,
+        "ci_hi": 0.15701207395951758
+      },
+      "may_to_7sep_2025": {
+        "n": 19389,
+        "events": 1968,
+        "psi": 0.006035915826094041,
+        "se": 0.016262090436212285,
+        "ci_lo": -0.025837781428882035,
+        "ci_hi": 0.03790961308107012
+      },
+      "from_8sep_2025": {
+        "n": 366026,
+        "events": 45315,
+        "psi": -0.04257413959010069,
+        "se": 0.005181603694547527,
+        "ci_lo": -0.05273008283141384,
+        "ci_hi": -0.03241819634878754
+      },
+      "may_to_sep_2025_calendar": {
+        "n": 31243,
+        "events": 2907,
+        "psi": 0.017428585315653916,
+        "se": 0.015235073913892108,
+        "ci_lo": -0.012432159555574616,
+        "ci_hi": 0.047289330186882444
+      },
+      "from_oct_2025_calendar": {
+        "n": 354172,
+        "events": 44369,
+        "psi": -0.0453831912297038,
+        "se": 0.0052571487316679065,
+        "ci_lo": -0.055687202743772896,
+        "ci_hi": -0.035079179715634706
+      },
+      "post": {
+        "n": 385415,
+        "events": 47273,
+        "psi": -0.03968074828870634,
+        "se": 0.00496460206204493,
+        "ci_lo": -0.0494113683303144,
+        "ci_hi": -0.029950128247098275
+      }
+    },
+    "24h_before_close": {
+      "pre": {
+        "n": 1033,
+        "events": 332,
+        "psi": 0.05593134272300019,
+        "se": 0.02830884428321631,
+        "ci_lo": 0.0004460079278962234,
+        "ci_hi": 0.11141667751810416
+      },
+      "may_to_7sep_2025": {
+        "n": 5523,
+        "events": 1985,
+        "psi": -0.035485246621251076,
+        "se": 0.016177310566524983,
+        "ci_lo": -0.06719277533164005,
+        "ci_hi": -0.003777717910862108
+      },
+      "from_8sep_2025": {
+        "n": 128361,
+        "events": 46209,
+        "psi": -0.03471579696401186,
+        "se": 0.0044820088805175495,
+        "ci_lo": -0.04350053436982625,
+        "ci_hi": -0.02593105955819746
+      },
+      "may_to_sep_2025_calendar": {
+        "n": 8426,
+        "events": 2938,
+        "psi": -0.014915756918587587,
+        "se": 0.014865538650615986,
+        "ci_lo": -0.044052212673794916,
+        "ci_hi": 0.014220698836619746
+      },
+      "from_oct_2025_calendar": {
+        "n": 125458,
+        "events": 45249,
+        "psi": -0.035873350682596825,
+        "se": 0.004527448428623536,
+        "ci_lo": -0.04474714960269895,
+        "ci_hi": -0.026999551762494696
+      },
+      "post": {
+        "n": 133884,
+        "events": 48183,
+        "psi": -0.0344062266403321,
+        "se": 0.004337090969785089,
+        "ci_lo": -0.04290692494111087,
+        "ci_hi": -0.025905528339553324
+      }
+    },
+    "full_panel_unmapped_mapped": {
+      "pre": {
+        "n": 5350,
+        "events": 354,
+        "psi": 0.07431116376855414,
+        "se": 0.016873996404812106,
+        "ci_lo": 0.04123813081512241,
+        "ci_hi": 0.10738419672198586
+      },
+      "may_to_7sep_2025": {
+        "n": 25592,
+        "events": 2191,
+        "psi": 0.013252000519904966,
+        "se": 0.00925835230840624,
+        "ci_lo": -0.0048943700045712656,
+        "ci_hi": 0.0313983710443812
+      },
+      "from_8sep_2025": {
+        "n": 665422,
+        "events": 71320,
+        "psi": 0.0010992154825325397,
+        "se": 0.001632247421485473,
+        "ci_lo": -0.0020999894635789873,
+        "ci_hi": 0.004298420428644067
+      },
+      "may_to_sep_2025_calendar": {
+        "n": 41298,
+        "events": 3242,
+        "psi": 0.01970447755499118,
+        "se": 0.008278403302128564,
+        "ci_lo": 0.0034788070828191964,
+        "ci_hi": 0.03593014802716316
+      },
+      "from_oct_2025_calendar": {
+        "n": 649716,
+        "events": 70261,
+        "psi": 0.0005142970249769094,
+        "se": 0.00163492857856468,
+        "ci_lo": -0.0026901629890098634,
+        "ci_hi": 0.003718757038963682
+      },
+      "post": {
+        "n": 691014,
+        "events": 73499,
+        "psi": 0.0015129892903812169,
+        "se": 0.001608787901628862,
+        "ci_lo": -0.0016402349968113528,
+        "ci_hi": 0.004666213577573786
+      }
+    },
+    "no_lookback_day_0_unmapped_mapped": {
+      "pre": {
+        "n": 4173,
+        "events": 321,
+        "psi": 0.10358916785133211,
+        "se": 0.027256584749074223,
+        "ci_lo": 0.05016626174314664,
+        "ci_hi": 0.15701207395951758
+      },
+      "may_to_7sep_2025": {
+        "n": 19389,
+        "events": 1968,
+        "psi": 0.006035915826094041,
+        "se": 0.016262090436212285,
+        "ci_lo": -0.025837781428882035,
+        "ci_hi": 0.03790961308107012
+      },
+      "from_8sep_2025": {
+        "n": 416339,
+        "events": 49130,
+        "psi": -0.04296992466409709,
+        "se": 0.004806115165623188,
+        "ci_lo": -0.052389910388718534,
+        "ci_hi": -0.033549938939475644
+      },
+      "may_to_sep_2025_calendar": {
+        "n": 31243,
+        "events": 2907,
+        "psi": 0.017428585315653916,
+        "se": 0.015235073913892108,
+        "ci_lo": -0.012432159555574616,
+        "ci_hi": 0.047289330186882444
+      },
+      "from_oct_2025_calendar": {
+        "n": 404485,
+        "events": 48184,
+        "psi": -0.04550953996783337,
+        "se": 0.004866526688969392,
+        "ci_lo": -0.05504793227821338,
+        "ci_hi": -0.035971147657453365
+      },
+      "post": {
+        "n": 435728,
+        "events": 51088,
+        "psi": -0.040415778847842115,
+        "se": 0.004630468323810815,
+        "ci_lo": -0.049491496762511314,
+        "ci_hi": -0.03134006093317292
+      }
+    }
+  }
+}
