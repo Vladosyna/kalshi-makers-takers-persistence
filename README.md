@@ -21,10 +21,10 @@ Three things make this more than a re-run of someone else's regression:
   captures of Kalshi's own published fee schedule show the maker fee was
   never an exchange-wide regime change but a **per-series surcharge**, revised
   five times, covering 8.0% → 14.4% of in-scope markets (61% → 66% of
-  *volume*). That turns R2's headline from an exchange-wide before/after
-  break into a **series-level difference-in-differences with treated and
-  control markets trading in the same months** — better identification, and
-  it absorbs the sports-composition shift as a side effect. The same sources
+  *volume*). Charged and never-charged series trade in the same months, which
+  allows a series-level difference-in-differences. Its answer is wide:
+  **+0.015 [−0.011, 0.040]**, so it does not show whether the fee changed the
+  bias ([`fee_baseline.md`](reports/r2/fee_baseline.md)). The same sources
   turn up two carve-outs BDW do not model: a 0.14 taker rate before
   2021-08-01, and a half rate for index markets covering 18.3% of R1.
 - **The composition confound is the design, not a footnote.** Sports launched
@@ -58,27 +58,36 @@ on, `polymarket-forecast-lab`.
 Two papers, both in [`reports/final/`](reports/final/), with every figure in
 them checked against the artifacts that produced it on every CI run.
 
-**[Paper A — *Composition Shift and the Measurement of Bias in a Growing
-Prediction Market*](reports/final/paper_a_composition.md)** ([LaTeX](reports/final/paper_a_composition.tex),
+**[Paper A — *Which Price, Which Mix? Measuring the Favorite–Longshot Bias in a
+Growing Prediction Market*](reports/final/paper_a_composition.md)**
+([PDF](reports/final/paper_a_composition.pdf),
+[anonymous version](reports/final/paper_a_composition_journal.pdf),
 [SSRN sheet](reports/final/ssrn_submission_a.md)). The extension, targeting the
 *International Journal of Forecasting*:
 
-- **41% of the aggregate change in the favorite–longshot slope at the 2025 fee
-  boundary is composition, not behaviour.** Sports went from 0.009% of the
-  in-scope sample in calendar 2024 to 58.8% after May 2025. A naive before/after
-  comparison reports that the bias *strengthened* under a fee designed to tax
-  it — a conclusion with no mechanism behind it, reached by not asking what the
-  sample was made of.
-- **The maker fee was never an exchange-wide regime change**, so a step dummy is
-  the wrong estimator. Properly identified as a series-level
-  difference-in-differences, the pre-specified estimate is a tight null:
-  **−0.0016 (0.0064)** on 98 treated series and 119,646 event clusters.
-- An event study added *after* that result was known — and labelled exploratory
-  wherever it appears — supports parallel trends (χ²(5) = 3.24, p = 0.66) and
-  suggests a transitory reduction three to four months after treatment.
-- **The exploitable margin survives**: the maker's advantage at prices ≥50c is
-  +2.40% gross after the boundary and never crosses zero across the plausible
-  fee band.
+- **The sign of the bias depends on when the price is read.** For contracts that
+  closed before May 2025 the slope is +0.025 [0.013, 0.037] on last trades counted
+  back from the close and −0.028 [−0.043, −0.014] a day after opening. On the same
+  26,444 contracts it is −0.028 a day after opening and +0.030 at the last trade.
+- **Part of that is measurement.** Near the close the price grid alone gives a slope
+  of +0.020. A day after opening, last trades sit at the bid or the ask; after May
+  2025 the negative slope goes away on quoted midpoints.
+- **No share of the change can be called composition.** Sports went from 4% to 57% of
+  prices. Valued at the later slopes the new mix lowered the overall slope, valued at
+  the earlier ones it raised it.
+- **The maker fee's effect is not pinned down**: +0.015 [−0.011, 0.040] on 98 charged
+  series, and the interval includes zero on all four clocks tried.
+
+> **Withdrawn.** The first version of Paper A (28 August 2026, SSRN 7364100) reported that
+> 41% of a rise in the bias was composition, and a "tight null" of −0.0016 (0.0064) for the
+> maker fee, with a transitory reduction after three to four months. The 41% came from a
+> total that was never measured. The fee estimate dropped the baseline and was not a
+> difference-in-differences. The event-study reading compared every month with one unusually
+> high month. What replaced them, and the order in which it was done:
+> [`analysis_plan.md`](docs/analysis_plan.md), Addenda 7 to 10, and the reports
+> [`decomposition_v2`](reports/r2/decomposition_v2.md), [`second_pass`](reports/r2/second_pass.md),
+> [`third_pass`](reports/r2/third_pass.md) and [`fee_baseline`](reports/r2/fee_baseline.md).
+> `verdict_lock.json` and the reports built on it keep the old numbers as a record.
 
 **[Paper B — the replication](reports/final/paper_b_replication.md).** BDW's
 central findings reproduce on independently collected data: all five by-year
@@ -93,8 +102,8 @@ filter cannot be reconstructed from any public field.
 outlets require the original to have appeared, and as of 2026-08-28 it is still
 a working paper. That status is re-checked before any submission.
 
-Both drafts were scored against an external seven-dimension rubric and the
-findings recorded: [Paper A](reports/final/review_rubric_a.md),
+Both drafts were scored against an external seven-dimension rubric in August
+2026: [Paper A, first version](reports/final/review_rubric_a.md),
 [Paper B](reports/final/review_rubric_b.md).
 
 ## Why this exists
@@ -180,18 +189,18 @@ fee-sensitivity ribbon with a pre-registered "fragile" rule).
 
 ## Project status
 
-**Complete.** Collection finished 2026-08-25; the analysis, both papers and
-their verification are done. What remains is submission, and one open action the
-replication commits to: contacting the original authors about the maker-return
-divergence.
+**Analysis closed 2026-12-26.** Collection finished 2026-08-25. Paper A has been
+rewritten after an error in its first version was found. What remains is
+submission, and one open action the replication commits to: contacting the
+original authors about the maker-return divergence.
 
 | | |
 |---|---|
 | Trade tape | **376,760,957 fills**, 62 monthly partitions, 12.4 GB |
 | R1 window (2021 → 2025-04) | 33,222 contracts, 10,061 events, 124,732 Yes prices |
 | R2 window (2025-05 → 2026-06) | 391,427 in-scope markets, all taped |
-| Tests | **450 passing**, no network required |
-| Manuscript checks | 73 figures, 7 invariants, 7 quotations, LaTeX structure |
+| Tests | **496 passing**, no network required |
+| Manuscript checks | Paper A: every table cell and every number in the text; Paper B: 24 figures; quotations; LaTeX structure; both PDFs |
 
 All ten phases of the engineering brief are implemented: step-zero access gate,
 two-pass fetch, R1 filters and count reconciliation, the sourced fee schedule,
@@ -208,7 +217,7 @@ Requirements: Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 ```bash
 git clone https://github.com/Vladosyna/kalshi-makers-takers-persistence && cd kalshi-makers-takers-persistence
 uv sync
-uv run pytest                # 450 tests, no network required
+uv run pytest                # 496 tests, no network required
 uv run ruff check .
 uv run kmt --help
 uv run kmt step-zero         # hard gate -- re-verify before any fresh fetch
@@ -272,9 +281,9 @@ careful human read, and each is named for what it caught.
 
 | Check | What it does | What it found |
 |---|---|---|
-| `tools/verify_paper_figures.py` | Reads each value from its artifact, formats it the way the paper should render it, and asserts that string is in the paper — 73 figures plus 7 cross-artifact invariants | A headline sample size (392,597) that **no artifact supported**, and an escalation verdict left `escalate: true` under a rule that had been superseded |
+| `tools/verify_paper_figures.py` | Paper A: rebuilds every table and every statement with a number from the artifacts, then requires each number left over to be on a list with a reason ([`paper_a_checks.py`](tools/paper_a_checks.py)). Paper B: 24 figures. Numbers taken from other people's work are counted as not checked | A headline sample size (392,597) that **no artifact supported**, and an escalation verdict left `escalate: true` under a rule that had been superseded. What it cannot find: an artifact that is itself wrong, which is how the 41% got through |
 | `tools/audit_source_quotes.py` | Every quoted fragment in both drafts must be a recorded quotation from [`docs/source_quotes.yaml`](docs/source_quotes.yaml); `--pdf` re-verifies those against the source | **Three passages presented as quotations that the replicated paper does not say** — paraphrases from this project's own notes that hardened into quotation marks |
-| `tools/lint_tex.py` | Structural checks on the LaTeX build: environments, braces, citations resolving to bibitems, refs to labels, escaping, table shapes, and that every figure in the Markdown reached the `.tex` | Its own first version, which used regexes whose backslash escaping silently matched nothing and reported a section that was sitting in the file |
+| `tools/lint_tex.py` | Both `.tex` files are what [`paper_tex.py`](tools/paper_tex.py) generates from the Markdown; environments, braces, citations, refs, escaping, table shapes; the journal version names neither author nor repository | Its own first version, which used regexes whose backslash escaping silently matched nothing and reported a section that was sitting in the file |
 | `tools/check_doc_links.py` | Every relative link in every Markdown file, resolved against **git's index** rather than the working directory, case included | A case-only mismatch invisible on Windows: git tracked `Claude.md` while the filesystem showed `CLAUDE.md`. Its own first version could not detect this and had to be fixed by [a test](tests/test_doc_links.py) |
 | `tests/test_r3_firewall.py` | Fails if any `r3` import appears outside `src/kalshi_mt/r3/` | — |
 
@@ -282,13 +291,14 @@ The direction matters. A hand-check starts from the paper and finds a source for
 each claim; it never notices a claim whose source was never there. These start
 from the artifact.
 
-`tools/build_paper_pdf.py` compiles the LaTeX and then checks the **rendered
-PDF** against the artifacts — the same artifact-first direction, one step
-further down the pipeline, because a compiler will happily build a document
-with a wrong number in it. Current build: 20 pages, no errors, no undefined
-references, all fonts vector, 22/22 figure and declaration checks. The
-submission PDF is committed at
-[`reports/final/paper_a_composition.pdf`](reports/final/paper_a_composition.pdf).
+The Markdown is the only text that is edited. `tools/build_paper_pdf.py`
+generates the LaTeX, compiles it and checks the **rendered PDFs**: every number
+in the Markdown has to be in the PDF as often as it stands in the text. It builds
+two versions, the preprint
+[`paper_a_composition.pdf`](reports/final/paper_a_composition.pdf) and
+[`paper_a_composition_journal.pdf`](reports/final/paper_a_composition_journal.pdf)
+for anonymous review. The figures are drawn from the result files by
+`tools/make_paper_figures.py`.
 
 ### Running the long fetches
 
@@ -508,7 +518,7 @@ configured to restart unattended overnight.
 ```
 src/kalshi_mt/      the package: fetch, store, r1, r2, r3, fees, control, report
 tools/              one-shot measurements, provenance builders, manuscript checks
-tests/              450 tests, no network
+tests/              496 tests, no network
 docs/
   analysis_plan.md          R2 equations, thresholds, verdict vocabulary, and six
                             dated addenda -- committed before any R2 estimate

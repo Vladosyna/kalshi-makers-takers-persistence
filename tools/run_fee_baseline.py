@@ -91,7 +91,9 @@ def printed_lists() -> dict:
     m = pl.DataFrame([tuple(r) for r in rows], orient="row", schema={
         "series_ticker": pl.String, "close_time_epoch": pl.Int64, "volume": pl.Float64})
     m = m.with_columns(pl.Series("charged", treated_flags(m, load_fee_schedule())[0] == 1.0))
-    out = {"filters": "volume and duration only", "markets_without_a_series": m["series_ticker"].null_count()}
+    catalog = json.loads((PROJECT_ROOT / "data" / "series_fee_catalog.json").read_text(encoding="utf-8"))
+    out = {"filters": "volume and duration only", "series_in_fee_catalog": len(catalog["series"]),
+           "markets_without_a_series": m["series_ticker"].null_count()}
     for name, (start, end) in windows.items():
         d = m.filter((pl.col("close_time_epoch") >= day(start)) & (pl.col("close_time_epoch") < day(end)))
         out[name] = {"closed_from": start, "closed_before": end, "markets": len(d),

@@ -12,9 +12,11 @@ a poor trade.
 
 What it establishes:
 
+  * both .tex files are what tools/paper_tex.py generates from the Markdown;
+  * the journal version names neither the author nor the repository;
   * environments open and close in order;
   * braces balance;
-  * every \\cite key resolves to a \\bibitem, and no \\bibitem is unused;
+  * every citation link resolves to a \\bibitem, and no \\bibitem is unused;
   * every \\ref resolves to a \\label;
   * `%`, `&`, `_`, `#` are escaped outside the places they are legal;
   * every tabular row has the column count its preamble declares;
@@ -31,11 +33,8 @@ Usage:
 from __future__ import annotations
 
 import re
-from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-TEX = PROJECT_ROOT / "reports" / "final" / "paper_a_composition.tex"
-MD = PROJECT_ROOT / "reports" / "final" / "paper_a_composition.md"
+import paper_tex
 
 
 def strip_comments(src: str) -> str:
@@ -83,10 +82,10 @@ def check_braces(src: str) -> list[str]:
 
 def check_citations(src: str) -> list[str]:
     cited = set()
-    for m in re.finditer(r"\\cite[tp]?\{([^}]+)\}", src):
-        cited.update(k.strip() for k in m.group(1).split(","))
+    for m in re.finditer(r"\\hyperlink\{cite\.([^}]+)\}", src):
+        cited.add(m.group(1))
     defined = set(re.findall(r"\\bibitem\[[^\]]*\]\{([^}]+)\}", src))
-    errs = [f"\\cite{{{k}}} has no \\bibitem" for k in sorted(cited - defined)]
+    errs = [f"citation {{{k}}} has no \\bibitem" for k in sorted(cited - defined)]
     errs += [f"\\bibitem{{{k}}} is never cited" for k in sorted(defined - cited)]
     return errs
 
@@ -113,6 +112,8 @@ def check_specials(src: str) -> list[str]:
                 i = m.start()
                 if i > 0 and line[i - 1] == "\\":
                     continue
+                if ch == "#" and re.match(r"\\new(command|columntype)", line):
+                    continue  # an argument in a macro definition
                 errs.append(f"line {lineno}: unescaped {name} -- {line.strip()[:60]}")
         if not in_tabular:
             for m in re.finditer(r"&", line):
@@ -124,11 +125,11 @@ def check_specials(src: str) -> list[str]:
 
 def check_tabular_columns(src: str) -> list[str]:
     errs = []
-    for m in re.finditer(r"\\begin\{tabular\}\{([^}]*)\}(.*?)\\end\{tabular\}", src, re.S):
+    for m in re.finditer(r"\\begin\{tabular\}\{((?:[^{}]|\{[^{}]*\})*)\}(.*?)\\end\{tabular\}", src, re.S):
         preamble, body = m.group(1), m.group(2)
-        ncol = len(re.findall(r"[lcr]|p\{[^}]*\}", preamble))
+        ncol = len(re.findall(r"[lcr]|[pL]\{[^}]*\}", preamble.replace("@{}", "")))
         for raw in body.split("\\\\"):
-            row = re.sub(r"\\(toprule|midrule|bottomrule|cmidrule\S*)", "", raw).strip()
+            row = re.sub(r"\\(toprule|midrule|bottomrule|cmidrule\S*|addlinespace\[\w+\])", "", raw).strip()
             if not row:
                 continue
             cells = len(re.findall(r"(?<!\\)&", row)) + 1
@@ -184,44 +185,46 @@ def check_required_sections(src: str) -> list[str]:
 
 
 def main() -> int:
-    if not TEX.exists():
-        print(f"no such file: {TEX}")
-        return 1
-    with open(TEX, encoding="utf-8") as f:
-        raw = f.read()
-    with open(MD, encoding="utf-8") as f:
-        md = f.read()
-    src = strip_comments(raw)
-
-    groups = [
-        ("environments balance", check_environments(src)),
-        ("braces balance", check_braces(src)),
-        ("citations resolve", check_citations(src)),
-        ("cross-references resolve", check_refs(src)),
-        ("specials escaped", check_specials(src)),
-        ("tabular column counts", check_tabular_columns(src)),
-        ("required declarations present", check_required_sections(src)),
-        ("figures survived the conversion", check_numbers_survived(raw, md)),
-    ]
-
-    bad = 0
-    for label, errs in groups:
-        print(f"  {'ok  ' if not errs else 'FAIL'} {label}"
-              + ("" if not errs else f" ({len(errs)})"))
-        for e in errs[:12]:
-            print(f"         {e}")
-        if len(errs) > 12:
-            print(f"         ... and {len(errs) - 12} more")
-        bad += len(errs)
+    md = paper_tex.MD.read_text(encoding="utf-8")
+    sources = {"preprint": md, "journal": paper_tex.anonymous(md)}
+    bad = len(stale := paper_tex.stale())
+    print(f"  {'ok  ' if not stale else 'FAIL'} both files match the Markdown")
+    for e in stale:
+        print(f"         {e}")
+    for version, path in paper_tex.TEX.items():
+        if not path.exists():
+            print(f"no such file: {path}")
+            return 1
+        raw = path.read_text(encoding="utf-8")
+        src = strip_comments(raw)
+        named = [w for w in paper_tex.IDENTIFYING if w.lower() in raw.lower()] if version == "journal" else []
+        print(f"\n{path.name}")
+        for label, errs in (
+            ("environments balance", check_environments(src)),
+            ("braces balance", check_braces(src)),
+            ("citations resolve", check_citations(src)),
+            ("cross-references resolve", check_refs(src)),
+            ("specials escaped", check_specials(src)),
+            ("tabular column counts", check_tabular_columns(src)),
+            ("required declarations present", check_required_sections(src)),
+            ("figures survived the conversion", check_numbers_survived(raw, sources[version])),
+            ("nothing identifies the author" if version == "journal" else "", [f"found {w!r}" for w in named]),
+        ):
+            if not label:
+                continue
+            print(f"  {'ok  ' if not errs else 'FAIL'} {label}" + ("" if not errs else f" ({len(errs)})"))
+            for e in errs[:12]:
+                print(f"         {e}")
+            if len(errs) > 12:
+                print(f"         ... and {len(errs) - 12} more")
+            bad += len(errs)
 
     print()
     if bad:
-        print(f"{bad} structural problem(s). NOTE: this is not a compile -- "
-              "no LaTeX toolchain is installed here.")
+        print(f"{bad} structural problem(s). NOTE: this is not a compile.")
         return 1
-    print("structurally clean. This is not a compile -- run "
-          "tools/build_paper_pdf.py for that, which also checks the rendered "
-          "PDF against the analysis artifacts.")
+    print("structurally clean. This is not a compile -- run tools/build_paper_pdf.py for that, "
+          "which also checks the rendered PDFs.")
     return 0
 
 

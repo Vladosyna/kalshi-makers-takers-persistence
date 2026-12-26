@@ -28,7 +28,8 @@ keywords:
   - prediction markets
   - favorite-longshot bias
   - replication
-  - difference-in-differences
+  - forecast evaluation
+  - calibration
   - composition effects
   - market microstructure
   - Kalshi
@@ -36,17 +37,19 @@ keywords:
 preferred-citation:
   type: unpublished
   title: >-
-    Composition Shift and the Measurement of Bias in a Growing Prediction
-    Market: Evidence from Kalshi, 2021-2026
+    Which Price, Which Mix? Measuring the Favorite-Longshot Bias in a Growing
+    Prediction Market: Evidence from Kalshi, 2021-2026
   authors:
     - family-names: Yurchyna
       given-names: Vladyslav
       affiliation: Independent Researcher
   year: 2026
   notes: >-
-    Working paper. Update this block with the DOI or outlet once it is posted or
-    accepted; the companion replication (paper_b_replication.md) is held until
-    the replicated study is published.
+    Working paper, December 2026. It replaces "Composition Shift and the
+    Measurement of Bias in a Growing Prediction Market" (SSRN 7364100, August
+    2026), whose main result is withdrawn. Update this block with the DOI or
+    outlet once it is accepted; the companion replication
+    (paper_b_replication.md) is held until the replicated study is published.
 
 references:
   - type: unpublished

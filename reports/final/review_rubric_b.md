@@ -1,5 +1,9 @@
 # Self-referee scorecard — Paper B
 
+> **Note, 2026-12-26.** Paper B is unchanged. What is said below about Paper A refers to its first
+> version, which has been replaced: its Section 4.4 no longer exists, and its result on
+> composition is withdrawn. Paper A's numbers are now checked in full by `tools/paper_a_checks.py`.
+
 **2026-08-27.** Paper B (`paper_b_replication.md`) scored against the same
 external rubric used for Paper A — the final quality gate of
 `lishix520/academic-paper-skills`. Seven dimensions, 10 points each, pass at

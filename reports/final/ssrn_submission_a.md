@@ -1,27 +1,36 @@
 # SSRN submission sheet — Paper A
 
-**2026-08-27.** Everything SSRN's submission form asks for, in the order it asks.
-The paper itself is `paper_a_composition.md`; this file is not part of it.
+**2026-12-26, for the revised version.** Everything SSRN's form asks for, in the
+order it asks. The paper itself is `paper_a_composition.md`; this file is not part
+of it. The first version was posted as SSRN 7364100 on 29 August 2026 under the
+title "Composition Shift and the Measurement of Bias in a Growing Prediction
+Market". Its main result is withdrawn, and the new PDF says so on its first page.
+The sheet for that version is in the git history (c15e020).
 
 ## Title
 
-Composition Shift and the Measurement of Bias in a Growing Prediction Market:
-Evidence from Kalshi, 2021–2026
+Which Price, Which Mix? Measuring the Favorite–Longshot Bias in a Growing
+Prediction Market: Evidence from Kalshi, 2021–2026
 
 ## Author
 
 Vladyslav Yurchyna — Independent Researcher — vlad.yurchina@outlook.com
 
-## Abstract (plain text, 365 words)
+## Abstract (plain text, 236 words, same as the manuscript)
 
-Prediction markets are now studied intensively enough that their own growth has become a measurement problem. We show this concretely on Kalshi, using 376.8 million fills through June 2026. Between the 2024 calendar year and the post-May-2025 window, sports contracts went from 0.009% of the in-scope sample to 58.8% — a category that barely existed becoming the majority of observations in fourteen months. Decomposing the aggregate change in the Mincer–Zarnowitz slope at that boundary, 41% of it is composition rather than any change in how the market prices risk. A before/after comparison of aggregate bias across early 2025 — the natural design, and one already being applied to this venue — largely measures the arrival of an asset class. Having established that, we ask the persistence question properly. Two events make Kalshi a candidate natural experiment: a maker fee in 2025 and the public documentation of its pricing biases in September 2025. We reconstruct the fee schedule from sixteen dated captures of Kalshi's own published document and find it is not the exchange-wide regime change the literature assumes: a per-series surcharge covering 8.0% to 14.4% of in-scope markets, revised five times, flat per contract before it was quadratic in price. That rules out a step dummy and calls for a difference-in-differences between treated and untreated series trading in the same months. The pre-specified estimate is a tight null: −0.0016 (0.0064) on 98 treated series and 119,646 event clusters. An event study around each series' own adoption date, added after that result was known and reported as such, finds pre-treatment coefficients jointly indistinguishable from zero (χ²(5) = 3.24, p = 0.66) — supporting parallel trends in a setting where treatment was visibly selected on market-making activity — and post-treatment coefficients jointly different from zero (χ²(10) = 21.01, p = 0.021). Read as exploratory, that indicates a transitory reduction in the bias three to four months after a series is charged, decaying back within the year; the static average would conceal such a shape by construction. The maker's return advantage at prices at or above 50c survives every fee layer and every plausible fee rate. We publish the fee history, the category mapping and the full pipeline.
+Tests for bias in prediction markets need a price for each contract and a pool of contracts. On a venue that is growing and changing what it lists, those two choices decide the result. We estimate the favorite–longshot slope on 424,646 Kalshi contracts, before and after May 2025, under seven rules for when the price is read. Before May 2025 the slope runs from +0.025 (95% interval 0.013 to 0.037) to −0.030 (−0.044 to −0.016). Two measurement effects explain part of the range. On the closing day most last trades sit within two cents of 0 or 100, on the side that won, which gives a slope of +0.020 with no bias in beliefs. A day after opening, last trades sit at the bid or the ask; with quoted midpoints instead, no bias is distinguishable from zero. The mix matters as much. Sports went from 4% to 57% of prices, and the share of the change due to composition is not identified, because its sign depends on which period's slopes value it. Read literally, the same contracts say that the bias persisted, strengthened, appeared or was never there. We also reconstruct Kalshi's 2025 maker fee, a surcharge on listed series, and find its effect on the slope too imprecisely estimated to sign (+0.015, −0.011 to 0.040). Claims that a bias survived, faded or responded to a policy should state the price, the moment and the mix.
 
 ## Keywords
 
-prediction markets; favorite-longshot bias; composition effects;
-difference-in-differences; transaction fees; market microstructure; Kalshi
+prediction markets; favorite–longshot bias; forecast evaluation; calibration;
+microstructure noise; composition effects
 
 ## SSRN classifications
+
+> **Kept as a record of August 2026.** SSRN does not change classifications after
+> posting, so these stay with the revised version. The reasons in the table describe
+> the first version. Entry 4 was chosen for the difference-in-differences and the
+> event study, which are now one application and not the paper's contribution.
 
 Read off SSRN's live taxonomy on 2026-08-28 (the FEN and ERN eJournal offering
 pages), not reconstructed from memory. Two constraints from SSRN's own
@@ -56,10 +65,12 @@ strategy.
 
 ## JEL classification (separate from the above)
 
-G14 (Information and Market Efficiency; Event Studies) — primary
-G13 (Contingent Pricing; Futures Pricing)
-D47 (Market Design)
 C52 (Model Evaluation, Validation, and Selection)
+C53 (Forecasting and Prediction Methods; Simulation Methods)
+G13 (Contingent Pricing; Futures Pricing)
+G14 (Information and Market Efficiency; Event Studies)
+
+D47 (Market Design) was listed for the first version and is dropped.
 
 ## Licence
 
@@ -72,9 +83,9 @@ nothing forces CC BY.
 
 CC BY-NC-ND is chosen because it is the licence Elsevier itself asks for on the
 accepted manuscript, so the preprint and the eventual journal version do not
-conflict on terms; because ND protects labels that are load-bearing in this
-paper (the event-study result is marked exploratory, and a derivative that
-stripped that label would misrepresent it); and because NC keeps commercial
+conflict on terms; because ND protects statements that must not be separated
+from their conditions (each slope in this paper holds for one clock, one kind of
+price and one mix); and because NC keeps commercial
 reuse under the author's control in a paper that documents an exploitable
 trading margin.
 
@@ -109,8 +120,8 @@ states that no funding was received.
 
 ## Files to upload
 
-- The manuscript as PDF. SSRN accepts PDF; the Elsevier LaTeX build is for the
-  journal submission and is not required here.
+- `paper_a_composition.pdf`, the preprint, as a revision of SSRN 7364100.
+- Not `paper_a_composition_journal.pdf`: that one is anonymous, for the journal.
 - No data files. The repository link below carries the pipeline and artifacts.
 
 ## Repository / data availability statement

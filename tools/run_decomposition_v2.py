@@ -434,6 +434,10 @@ Mapping them leaves A unchanged, since the rows are the same, and barely moves t
 
 ## What this does not touch
 
+**Section numbers here are those of the first version of Paper A** (note of 2026-12-26, Addendum 10). Of the two fits it called a
+difference-in-differences, only the two-way fixed-effects one is; the clean-controls one has no baseline. See
+[`fee_baseline.md`](fee_baseline.md).
+
 The difference-in-differences (§6.1), the event study (§6.3) and the maker margin (§6.6) **do not import
 `decompose`**: loading `r2/did.py`, `r2/maker_margin.py` and `fees/ribbon.py` does not load
 `r2/decomposition.py`. The locked verdicts use the within term only, never the between term or the total.

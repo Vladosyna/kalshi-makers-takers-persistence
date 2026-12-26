@@ -2301,6 +2301,7 @@
   },
   "printed_lists": {
     "filters": "volume and duration only",
+    "series_in_fee_catalog": 12231,
     "markets_without_a_series": 0,
     "first_list_alone": {
       "closed_from": "2025-05-13",

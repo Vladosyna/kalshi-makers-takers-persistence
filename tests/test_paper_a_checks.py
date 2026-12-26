@@ -1,0 +1,40 @@
+"""The checks on Paper A must notice what they claim to notice."""
+
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+
+import paper_a_checks as checks
+
+MD = checks.PAPER.read_text(encoding="utf-8")
+
+
+def errors(old: str, new: str) -> str:
+    assert MD.count(old) >= 1, f"the test's own text is gone from the paper: {old!r}"
+    return "\n".join(checks.compare(MD.replace(old, new, 1))["errors"])
+
+
+def test_the_paper_as_committed_is_clean():
+    assert checks.compare(MD)["errors"] == []
+
+
+@pytest.mark.parametrize(("old", "new", "expected"), [
+    ("+0.029 [−0.007, 0.066]", "+0.028 [−0.007, 0.066]", "Table 8"),
+    ("| 118,099 / 787,700 |", "| 118,099 / 787,701 |", "Table 8"),
+    ("on 424,646 Kalshi contracts", "on 424,647 Kalshi contracts", "not in the paper"),
+    ("## 9. Conclusion\n", "## 9. Conclusion\n\nThe slope was +0.093 in March.\n", "no source for '0.093'"),
+    ("(Section 6.2)", "(Section 6.7)", "Section 6.7 does not exist"),
+    ("### 5.2 The closing day", "### 5.3 The closing day", "out of order"),
+    ("Page and Clemen (2013)", "Page and Clemen (2014)", "no source for '2014'"),
+    ("**Table B2.", "**Table B9.", "a table with no check: B9"),
+])
+def test_a_change_is_noticed(old, new, expected):
+    assert expected in errors(old, new)
+
+
+def test_a_row_deleted_from_a_table_is_noticed():
+    row = next(ln for ln in MD.split("\n") if ln.startswith("| Weather") or ln.startswith("| Climate and Weather"))
+    assert "Table 5" in errors(row + "\n", "")

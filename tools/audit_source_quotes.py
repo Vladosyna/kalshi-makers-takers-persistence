@@ -80,8 +80,13 @@ def load_pinned() -> tuple[list[dict], list[dict]]:
 
 
 def quoted_fragments(path: Path) -> list[str]:
-    t = norm(open(path, encoding="utf-8").read())
-    return re.findall(rf'"([^"]{{{MIN_QUOTE_CHARS},400}})"', t)
+    # Pair the marks first and filter by length second. Filtering inside the
+    # pattern skipped a short quotation and then paired its closing mark with the
+    # next opening one, which reported the text BETWEEN two quotations.
+    # One block at a time, so an unpaired mark cannot shift the rest of the paper.
+    blocks = re.split(r"\n\s*\n|\n(?=\|)", open(path, encoding="utf-8").read())
+    found = [q for b in blocks for q in re.findall(r'"([^"]*)"', norm(b))]
+    return [q for q in found if MIN_QUOTE_CHARS <= len(q) <= 400]
 
 
 def main() -> int:

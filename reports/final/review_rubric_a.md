@@ -1,4 +1,12 @@
-# Self-referee scorecard — Paper A
+# Self-referee scorecard — Paper A, first version
+
+> **Superseded, 2026-12-26.** This scores the August 2026 version, "Composition Shift and
+> the Measurement of Bias in a Growing Prediction Market". That version's main result, that
+> 41% of a rise in the bias was composition, is withdrawn, and its fee estimate was not a
+> difference-in-differences. Section numbers, figures and scores below refer to that text and
+> say nothing about the current one. The rubric gave methodological rigor 9 out of 10 with both
+> errors in place: it reads a paper against itself and does not recompute anything. The answer
+> to BDW's sports check described under "Source audit" rested on the withdrawn result.
 
 **2026-08-27.** Paper A (`paper_a_composition.md`) scored against the final
 quality gate of `lishix520/academic-paper-skills`

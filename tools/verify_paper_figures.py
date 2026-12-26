@@ -1,27 +1,13 @@
-"""Assert every headline figure in the drafts against the artifacts that produced it.
+"""Check the numbers in both papers against the artifacts that produced them.
 
-WHY THIS EXISTS
----------------
-Both papers state that all figures regenerate from four JSON artifacts. That was
-true when each number was written and checked by hand, once. Nothing re-checked
-them afterwards, and the papers have since been edited for prose, citations,
-abstract length and an author block -- every one of those edits touches the same
-file the numbers live in.
+Each check starts from the artifact: it formats the value the way the paper
+should show it and looks for that text in the paper. So it fails when the paper
+was edited, when an artifact moved underneath it, and when a number was written
+that nothing supports.
 
-WHAT IT CHECKS, AND IN WHICH DIRECTION
---------------------------------------
-Not "parse a number out of the paper and see if it looks plausible". Each check
-reads the value from the artifact, formats it exactly the way the paper is
-supposed to render it, and asserts that string is present in the paper. So it
-fails on three different mistakes:
-
-  * the paper was edited and a digit changed;
-  * the analysis was re-run and the artifact moved underneath the paper;
-  * a number was written that no artifact supports at all.
-
-The third is the one hand-checking misses, because a hand-check starts from the
-paper and finds a source for each claim -- it never notices a claim whose source
-was never there.
+  Paper A  every table cell, every statement with a number, and then every number
+           left over, which must be on a list with a reason. See paper_a_checks.py.
+  Paper B  the headline figures, from the list below.
 
 Usage:
     python tools/verify_paper_figures.py            # check, exit 1 on any failure
@@ -35,6 +21,8 @@ import sys
 import unicodedata
 from pathlib import Path
 
+import paper_a_checks
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PAPER_A = PROJECT_ROOT / "reports" / "final" / "paper_a_composition.md"
 PAPER_B = PROJECT_ROOT / "reports" / "final" / "paper_b_replication.md"
@@ -42,7 +30,6 @@ PAPER_B = PROJECT_ROOT / "reports" / "final" / "paper_b_replication.md"
 R1 = PROJECT_ROOT / "reports" / "r1" / "r1_report.json"
 LOCK = PROJECT_ROOT / "reports" / "r2" / "verdict_lock.json"
 ESC = PROJECT_ROOT / "reports" / "r2" / "escalation_run.json"
-EVENT = PROJECT_ROOT / "reports" / "r2" / "event_study.json"
 
 
 def _load(p: Path) -> dict:
@@ -69,7 +56,7 @@ def _norm(s: str) -> str:
 class Check:
     """One assertion: an artifact value, rendered as the paper should render it."""
 
-    def __init__(self, label, value, fmt, paper=PAPER_A, source=""):
+    def __init__(self, label, value, fmt, paper=PAPER_B, source=""):
         self.label = label
         self.value = value
         self.fmt = fmt
@@ -81,131 +68,13 @@ class Check:
 
 
 def build_checks() -> list[Check]:
-    r1, lock, esc, ev = _load(R1), _load(LOCK), _load(ESC), _load(EVENT)
-
+    """Paper B's figures."""
+    r1, lock = _load(R1), _load(LOCK)
     mt = r1["maker_taker_split"]
     wr = r1["win_rate_by_band"]
-    dec = lock["decomposition"]["fee"]
-    twfe = lock["maker_fee_did"]["twfe"]
-    clean = lock["maker_fee_did"]["clean_controls"]
-    mm = esc["maker_margin"]
-
     fills = sum(e["trade_count"] for e in r1["taker_field_population_by_era"].values())
-
     c: list[Check] = []
 
-    def a(*args, **kw):
-        c.append(Check(*args, **kw))
-
-    # -- Section 2, data ------------------------------------------------------
-    a("total fills", fills, "{:,} fills", source="r1_report.taker_field_population_by_era (summed)")
-    a("R1 in-scope contracts", r1["in_scope_markets"], "{:,} contracts",
-      source="r1_report.in_scope_markets")
-    # This one was wrong in the draft -- it read 392,597, a number that appears
-    # in no artifact at all. The filter-pass count from the locked run is the
-    # sample the analysis actually ran on, and it is what the sentence describes.
-    a("R2 in-scope markets", lock["r2_filters"]["passed"],
-      lambda v: f"**{v:,}\nmarkets**",
-      source="verdict_lock.r2_filters.passed")
-
-    # -- Section 3, validation against BDW ------------------------------------
-    a("maker return >=50c", mt["maker_return_50c_plus"], "+{:.2%}",
-      source="r1_report.maker_taker_split.maker_return_50c_plus")
-    a("taker return", mt["taker_return"], "{:.2%}",
-      source="r1_report.maker_taker_split.taker_return")
-    a("maker share 1-10c", mt["maker_share_by_band"]["1-10c"], "{:.1%}",
-      source="r1_report.maker_taker_split.maker_share_by_band['1-10c']")
-    a("maker share 91-99c", mt["maker_share_by_band"]["91-99c"], "{:.1%}",
-      source="r1_report.maker_taker_split.maker_share_by_band['91-99c']")
-    a("psi 2021", r1["by_year_psi"]["2021"]["fit"]["psi"], "{:.4f}",
-      source="r1_report.by_year_psi.2021.fit.psi")
-    a("psi 2025", r1["by_year_psi"]["2025"]["fit"]["psi"], "{:.4f}",
-      source="r1_report.by_year_psi.2025.fit.psi")
-    a("win rate 1-10c", wr["1-10c"]["win_rate"], "{:.2%}",
-      source="r1_report.win_rate_by_band['1-10c'].win_rate")
-    a("mean price 1-10c", wr["1-10c"]["mean_price"], lambda v: f"{v*100:.2f}c",
-      source="r1_report.win_rate_by_band['1-10c'].mean_price")
-    a("win rate 91-99c", wr["91-99c"]["win_rate"], "{:.2%}",
-      source="r1_report.win_rate_by_band['91-99c'].win_rate")
-    a("mean price 91-99c", wr["91-99c"]["mean_price"], lambda v: f"{v*100:.2f}c",
-      source="r1_report.win_rate_by_band['91-99c'].mean_price")
-
-    # -- Section 4, composition ----------------------------------------------
-    a("within term", dec["within"], "+{:.4f}", source="verdict_lock.decomposition.fee.within")
-    a("between term", dec["between"], "+{:.4f}", source="verdict_lock.decomposition.fee.between")
-    a("aggregate", dec["aggregate"], "+{:.4f}", source="verdict_lock.decomposition.fee.aggregate")
-    a("between share", dec["between"] / dec["aggregate"], "{:.0%}",
-      source="verdict_lock.decomposition.fee.between / .aggregate")
-    a("within share", dec["within"] / dec["aggregate"], "{:.0%}",
-      source="verdict_lock.decomposition.fee.within / .aggregate")
-
-    # -- Section 6, the difference-in-differences -----------------------------
-    a("TWFE delta", twfe["delta_did"], "+{:.4f}",
-      source="verdict_lock.maker_fee_did.twfe.delta_did")
-    a("TWFE se", twfe["delta_did_se"], "{:.4f}",
-      source="verdict_lock.maker_fee_did.twfe.delta_did_se")
-    a("clean-controls delta", clean["delta_did"], "{:.4f}",
-      source="verdict_lock.maker_fee_did.clean_controls.delta_did")
-    a("clean-controls se", clean["delta_did_se"], "{:.4f}",
-      source="verdict_lock.maker_fee_did.clean_controls.delta_did_se")
-    a("treated series", twfe["n_treated_series"], "{:,} treated series",
-      source="verdict_lock.maker_fee_did.twfe.n_treated_series")
-    a("treated observations", twfe["n_treated_obs"], "{:,}",
-      source="verdict_lock.maker_fee_did.twfe.n_treated_obs")
-    a("control observations", twfe["n_control_obs"], "{:,}",
-      source="verdict_lock.maker_fee_did.twfe.n_control_obs")
-    a("event clusters", twfe["n_clusters"], "{:,} event clusters",
-      source="verdict_lock.maker_fee_did.twfe.n_clusters")
-    a("months", twfe["months"], "{:,} months",
-      source="verdict_lock.maker_fee_did.twfe.months")
-    a("reference slope psi_bar_R1", lock["psi_bar_r1"], "{:.4f}",
-      source="verdict_lock.psi_bar_r1")
-
-    # -- Section 6.3, the event study ----------------------------------------
-    a("pre-trend chi2", ev["pretrend_chi2"], lambda v: f"({ev['pretrend_df']}) = {v:.2f}",
-      source="event_study.pretrend_chi2 / .pretrend_df")
-    a("pre-trend p", ev["pretrend_p"], "p = {:.2f}", source="event_study.pretrend_p")
-    a("post-trend chi2", ev["posttrend_chi2"], lambda v: f"({ev['posttrend_df']}) = {v:.2f}",
-      source="event_study.posttrend_chi2 / .posttrend_df")
-    a("post-trend p", ev["posttrend_p"], "p = {:.3f}", source="event_study.posttrend_p")
-    a("event-study n", ev["n"], "{:,}", source="event_study.n")
-    for k in ("3", "4"):
-        a(f"event-study delta k=+{k}", ev["coefficients"][k], "{:.4f}",
-          source=f"event_study.coefficients['{k}']")
-
-    # -- Section 6.5 / 6.7, the pre-specified composition-weighted estimands ---
-    a("naive fee delta", lock["delta_bar"]["fee"]["delta_bar"], "+{:.4f}",
-      source="verdict_lock.delta_bar.fee.delta_bar")
-    a("naive fee CI lo", lock["delta_bar"]["fee"]["ci_lo"], "+{:.4f}",
-      source="verdict_lock.delta_bar.fee.ci_lo")
-    a("naive fee CI hi", lock["delta_bar"]["fee"]["ci_hi"], "+{:.4f}",
-      source="verdict_lock.delta_bar.fee.ci_hi")
-    a("publication delta", lock["delta_bar"]["publication"]["delta_bar"], "{:.4f}",
-      source="verdict_lock.delta_bar.publication.delta_bar")
-    a("publication CI lo", lock["delta_bar"]["publication"]["ci_lo"], "{:.4f}",
-      source="verdict_lock.delta_bar.publication.ci_lo")
-    a("publication CI hi", lock["delta_bar"]["publication"]["ci_hi"], "+{:.4f}",
-      source="verdict_lock.delta_bar.publication.ci_hi")
-
-    # -- Section 6.6, the exploitable margin ----------------------------------
-    a("maker margin layer a", mm["layer_a"], "+{:.2%}", source="escalation_run.maker_margin.layer_a")
-    a("maker margin layer b", mm["layer_b"], "+{:.2%}", source="escalation_run.maker_margin.layer_b")
-    a("maker margin layer c", mm["layer_c"], "+{:.2%}", source="escalation_run.maker_margin.layer_c")
-    a("maker sides", mm["n_maker_a"], "{:,}", source="escalation_run.maker_margin.n_maker_a")
-    a("taker sides", mm["n_taker_a"], "{:,}", source="escalation_run.maker_margin.n_taker_a")
-    ribbon = esc["ribbon"]["margins"]
-    a("ribbon max", max(ribbon), "+{:.4f}", source="escalation_run.ribbon.margins (max)")
-    a("ribbon min", min(ribbon), "+{:.4f}", source="escalation_run.ribbon.margins (min)")
-
-    # -- Section 7, horizon robustness ----------------------------------------
-    a("close-only fee delta", lock["horizon_robustness"]["close_only"]["delta_bar_fee"], "+{:.4f}",
-      source="verdict_lock.horizon_robustness.close_only.delta_bar_fee")
-
-    # ======================================================================
-    # Paper B. The replication states more of R1 than Paper A does, so the
-    # by-year table and the count reconciliation are checked here rather than
-    # in the shared block above.
-    # ======================================================================
     def b(*args, **kw):
         c.append(Check(*args, paper=PAPER_B, **kw))
 
@@ -254,18 +123,27 @@ def build_checks() -> list[Check]:
 
 def consistency_checks() -> list[tuple[str, bool, str]]:
     """Cross-artifact invariants that no single figure would reveal."""
-    lock, esc, ev = _load(LOCK), _load(ESC), _load(EVENT)
+    esc, fee = _load(ESC), _load(PROJECT_ROOT / "reports" / "r2" / "fee_baseline.json")
+    study = _load(PROJECT_ROOT / "reports" / "r2" / "second_pass.json")["event_repaired"]
     out = []
 
-    # The event study and the static DiD must be fitted on the same panel, or
-    # section 6.4's "the average hides a hump" argument compares two samples
-    # rather than two estimators.
-    twfe = lock["maker_fee_did"]["twfe"]
+    # Table 8 sets the event-study average beside the difference-in-differences,
+    # so both must be fitted on the same prices.
+    did = fee["difference_in_differences"]["all_prices"]
     out.append((
-        "event study and static DiD share a panel",
-        ev["n"] == twfe["n"] and ev["n_clusters"] == twfe["n_clusters"],
-        f"event study n={ev['n']:,}/{ev['n_clusters']:,} clusters vs "
-        f"TWFE n={twfe['n']:,}/{twfe['n_clusters']:,}",
+        "event study and difference-in-differences share a panel",
+        study["n"] == did["n"] and study["n_clusters"] == did["n_clusters"],
+        f"event study n={study['n']:,}/{study['n_clusters']:,} clusters vs "
+        f"difference-in-differences n={did['n']:,}/{did['n_clusters']:,}",
+    ))
+
+    # Addendum 10: only the full regression is a difference-in-differences, and
+    # an effect may be claimed only if all four clocks exclude zero.
+    out.append((
+        "the fee fits keep their baseline, and the rule of Addendum 10 is not met",
+        not fee["rule"]["effect_may_be_claimed"]
+        and all(not v["clean_controls"] for v in fee["difference_in_differences"].values()),
+        f"rule: {fee['rule']}",
     ))
 
     # Addendum 3 supersedes delta_bar_fee with the series-level DiD. An
@@ -278,14 +156,6 @@ def consistency_checks() -> list[tuple[str, bool, str]]:
         not stale,
         f"triggers={escl.get('triggers')} escalate={escl.get('escalate')} "
         "-- delta_bar_fee was superseded by the series-level DiD",
-    ))
-
-    # The decomposition must actually decompose.
-    d = lock["decomposition"]["fee"]
-    out.append((
-        "within + between = aggregate",
-        abs((d["within"] + d["between"]) - d["aggregate"]) < 1e-9,
-        f"{d['within']:.6f} + {d['between']:.6f} != {d['aggregate']:.6f}",
     ))
 
     # Elsevier requires a Declaration of interest and a separate Generative AI
@@ -318,17 +188,27 @@ def main() -> int:
     checks = build_checks()
 
     if "--list" in sys.argv:
+        for frag, source in paper_a_checks.statements(paper_a_checks.Results()):
+            print(f"  A  {frag}\n       <- {source}")
         for ch in checks:
             print(f"  {ch.label:34} {ch.rendered():>22}   <- {ch.source}")
         return 0
 
-    texts = {PAPER_A: _text(PAPER_A), PAPER_B: _text(PAPER_B)}
-    failed = []
-    for ch in checks:
-        if ch.rendered() not in texts[ch.paper]:
-            failed.append(ch)
+    a = paper_a_checks.compare()
+    listed = dict(a["listed"])
+    others = listed.pop(paper_a_checks.OTHERS, 0)
+    print(f"{PAPER_A.name}")
+    print(f"  {a['tables']} tables rebuilt from the artifacts, {a['cells']} cells compared")
+    print(f"  {a['statements']} statements rebuilt from the artifacts, {a['from_artifacts']} numbers in them")
+    print("  not results, on a list with a reason: " + ", ".join(f"{n} {k}" for k, n in listed.items()))
+    print(f"  from other people's work, NOT checked: {others}")
+    print(f"  {len(a['errors'])} problem(s)")
+    for e in a["errors"]:
+        print(f"    FAIL {e}")
 
-    print(f"figure checks: {len(checks) - len(failed)}/{len(checks)} passed")
+    text = _text(PAPER_B)
+    failed = [ch for ch in checks if ch.rendered() not in text]
+    print(f"\n{PAPER_B.name}\n  figure checks: {len(checks) - len(failed)}/{len(checks)} passed")
     for ch in failed:
         print(f"  MISSING  {ch.label}: artifact says {ch.rendered()!r}, "
               f"not found in {ch.paper.name}")
@@ -342,8 +222,8 @@ def main() -> int:
             print(f"       {detail}")
             bad_inv.append(label)
 
-    if failed or bad_inv:
-        print(f"\n{len(failed)} figure(s) and {len(bad_inv)} invariant(s) failed")
+    if a["errors"] or failed or bad_inv:
+        print(f"\n{len(a['errors']) + len(failed)} figure(s) and {len(bad_inv)} invariant(s) failed")
         return 1
     print("\nall figures and invariants check out")
     return 0

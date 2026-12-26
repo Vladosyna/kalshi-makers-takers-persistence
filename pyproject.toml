@@ -39,6 +39,7 @@ dev = [
     # whichever interpreter happened to have it and failed on the project's own.
     "pypdf>=4.0",
     "ruff>=0.6",
+    "matplotlib>=3.11.2",
 ]
 
 [build-system]

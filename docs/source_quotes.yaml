@@ -32,14 +32,14 @@ quotes:
   - id: section6_invitation
     text: now that they have been publicly documented
     where: Section 6, the invitation this project answers
-    used_in: [paper_a]
+    used_in: []
 
   - id: volume_filter
     text: >-
       We focus only on contracts that have reached a total trading volume upon
       market closure of at least $1,000
     where: Section 3.1, data construction
-    used_in: [paper_a, paper_b]
+    used_in: [paper_b]
     note: >-
       The dollar sign is what makes this read as notional. Kalshi's `volume`
       field counts contracts. Earlier drafts rendered this as "total traded
@@ -50,7 +50,7 @@ quotes:
       the final traded price as the market closed and also, where available,
       previous prices from 24-hour intervals up to 10 days before markets closed
     where: Introduction
-    used_in: [paper_a, paper_b]
+    used_in: [paper_b]
     note: >-
       "where available" is the phrase that reads as skipping empty days, and it
       is the reason the ambiguity is genuine rather than invented. Earlier
@@ -82,11 +82,11 @@ quotes:
       Our results below are not sensitive to cutting the data off in December
       2024 or to excluding the category containing sports bets.
     where: Section 3.1
-    used_in: [paper_a]
+    used_in: []
     note: >-
-      The objection the original itself supplies against Paper A's composition
-      result. Answered in Paper A Section 4.4: sports is 4.3% of observations
-      inside their window against 58.8% after the boundary.
+      Was quoted in the first version of Paper A as the objection the original
+      supplies against its composition result. The December 2026 version
+      withdraws that result and quotes nothing from the original.
 
   - id: spread_filter
     text: we drop contracts where the final bid–ask spread is larger than 20c
@@ -107,3 +107,17 @@ exempt:
     source: the GWU 2026-001 series cover sheet
   - fragment: "Makers *and* Takers"
     source: the paper's own title page
+  # Paper A, December 2026 version: its own earlier title, and statements it
+  # tests against rules. They are this project's words, not the source's.
+  - fragment: "Composition Shift and the Measurement of Bias in a Growing Prediction Market"
+    source: the title of the first version of Paper A
+  - fragment: "no detectable effect"
+    source: Addendum 9, rule 4
+  - fragment: "No detectable effect of the fee"
+    source: Addendum 9, rule 4
+  - fragment: "The bias persisted in the earlier mix"
+    source: Addendum 8, rule 1
+  - fragment: "The negative slope is noise"
+    source: Addendum 9, rule 2
+  - fragment: "The slope in sports fell"
+    source: Addendum 9, rule 3
