@@ -501,3 +501,117 @@ under E.3.
 
 The primary specification is unchanged: it keeps these rows as "(unmapped)".
 There are none in PRE, so in the primary they are a POST-only category.
+
+### Addendum 8 — second pass: the missing series, the price clock, and what may be said (2026-12-26, UTC)
+
+**Status: post hoc.** Everything in `reports/r2/decomposition_v2.json` was known when
+this was written, and so were the locked results it bears on. What is fixed here,
+before any number in parts A to C exists, is the specification and the reading rules.
+Results go to `reports/r2/second_pass.json` and `.md`. `verdict_lock.json`,
+`escalation_run.json`, `event_study.json`, the paper, the README and the SSRN text are
+not changed; new values are written beside the old ones.
+
+**What is already known for part D, so that nobody reads it as a prediction.** The 95%
+intervals for W1 in the six Addendum 7 specifications are in `decomposition_v2.json`:
+
+| Specification | ψ_PRE | W1 |
+|---|---|---|
+| Primary | +0.0254 | +0.0000 [−0.0152, +0.0142] |
+| E1 | +0.0386 | −0.0141 [−0.0320, +0.0038] |
+| E2 | +0.0238 | +0.0016 [−0.0131, +0.0170] |
+| E3 | +0.0254 | −0.0022 [−0.0189, +0.0121] |
+| E4a | +0.0214 | +0.0026 [−0.0159, +0.0237] |
+| E4b | +0.0108 | +0.0186 [+0.0038, +0.0322] |
+
+The request for this pass took E3 as unknown. It is not: it passes the first reading rule
+below. **Only B1 is unknown**, so B1 alone decides that rule.
+
+#### A — repair the missing series
+
+59,369 in-scope contracts have no `series_ticker` and no `category`. Both are recovered by
+the rule already fixed in Addendum 7 (E.3 and its clarification): series = prefix of
+`event_ticker` before the first hyphen, category = Kalshi's catalog entry for that series.
+The result is called the **repaired panel**. Rerun on it, old and new side by side:
+
+- both difference-in-differences fits; the event study with both joint tests;
+- the three maker-margin layers and the ribbon (the ribbon reprices series-scoped rows, so
+  it does read the series);
+- δ̄_fee and δ̄_pub with their intervals and verdicts, and the horizon checks.
+
+**Reproduce first.** Each estimator is first run on the unrepaired data and must return the
+stored value. The maker margin is a per-fill Python loop that took about 1.6 hours per
+pass and 19 for the ribbon; it is replaced by one SQL pass over the tape, which must
+reproduce the three stored layers, the counts and all 11 ribbon points before its repaired
+values are used.
+
+#### B — is the price clock set by the outcome?
+
+Lookback days count back from the last trade before `close_time`, and E4b counts back from
+`close_time`. Kalshi may close a market early when `can_close_early` is true. If it closes
+because the event has happened, "N days before close" is defined by a YES outcome: cheap
+contracts then win too often in the days before close, which pushes the slope negative.
+The negative slopes in E4a and E4b could be produced this way.
+
+**B1, a clock fixed in advance.** One price per contract: the last trade at or before
+`open_time + 24h`, for contracts with `open_time + 24h ≤ close_time`; and separately at
+`open_time + 72h`, for contracts open that long. Contracts with no trade by then are absent.
+Repaired panel, PRE and POST by close date as before, same bootstrap as Addendum 7 (999
+event draws, seed 20261226). Reported: ψ_PRE, ψ_POST, A, C1, W1, C2, W2, midpoints, and the
+Sports slopes. **"B1" in the reading rules means the 24-hour price**; the 72-hour price is
+reported beside it, and a disagreement between them is stated.
+
+The clock is fixed in advance but the sample is not entirely: contracts open less than 24
+hours are outside the study's scope, and those closed before 72 hours leave the 72-hour
+version, in both cases by actual close. How many contracts the 72-hour rule drops and their
+YES rate are reported.
+
+**B2, metadata.** `can_close_early`, `early_close_condition`, `expected_expiration_time`,
+`latest_expiration_time`, `occurrence_datetime` for in-scope contracts, from public
+endpoints at no more than 5 requests a second, in bulk where the endpoint allows. If full
+coverage would take more than three hours: a random sample of 20,000 contracts per period,
+allocated to categories in proportion, seed 20261226. By period, and for Sports:
+
+- the share that can close early, and the share with
+  `close_time < expected_expiration_time − 24h` ("closed early");
+- the YES rate of the contracts that closed early against the rest;
+- ψ with and without day 0 on (i) contracts that could not close early and (ii) those plus
+  contracts that did not close early.
+
+Set (ii) is not a clean sample: dropping contracts that closed early drops them partly
+because of their outcome, so it can bias the slope the other way. Only (i) is free of that.
+If the fields turn out to be overwritten after an early close, that is stated and B1 is
+relied on.
+
+**B3, day 0.** Among contracts with an `occurrence_datetime`, the share whose day-0 price
+was traded after it. What the field records is checked first; if it is a scheduled start
+rather than the moment the outcome was known, the share is described as that.
+
+#### C — does the fee result depend on the clock?
+
+The clean-controls fit on the repaired panel, without lookback day 0, and with the
+24-hours-after-open price.
+
+#### D — intervals for the fixed-mix result
+
+W1 with its 95% event-bootstrap interval, and ψ_PRE on the same sample, for the primary
+specification, E1, E2, E3, E4a, E4b and B1. The first six are quoted from
+`decomposition_v2.json`.
+
+#### Reading rules
+
+1. **"The bias persisted in the mix studied before May 2025"** may be written only if the W1
+   interval contains zero **and** excludes −ψ_PRE (the point estimate on the same sample) in
+   the primary specification, E3 and B1.
+2. **"The bias reversed"** may be written for a period only if ψ in that period is negative
+   with an interval excluding zero under B1. This applies to pooled POST and to each Sports
+   window separately. A reversal that appears only when counting back from the close is
+   reported as a property of the clock.
+3. **The fee result** is the repaired clean-controls estimate. If its interval excludes zero,
+   or if either fit in part C has the opposite sign with an interval excluding zero, the
+   first paragraph of the report says so.
+4. No composition percentage is quoted, as rule D of Addendum 7 decided.
+
+**The reference in Addendum 7, E.4.** It exists: Darsh Shah, "Why the Last Trade Is the Wrong
+Price: Measuring Favorite-Longshot Bias on Kalshi", 14 October 2026, SSRN 7658058, full text at
+Zenodo record 23383771. How it treats early closing, and which prices it recommends, is noted
+in the report.
