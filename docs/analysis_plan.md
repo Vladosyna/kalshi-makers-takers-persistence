@@ -482,3 +482,22 @@ in category slopes.
 **Outputs.** `reports/r2/decomposition_v2.json` and
 `reports/r2/decomposition_v2.md`, from a new module. The paper, the README and the
 SSRN text are not edited by this work.
+
+#### Addendum 7, clarification (2026-12-26, UTC; before any estimate was computed)
+
+E.3's mapping rule assumed the unmapped markets have a known series. They do not:
+all 59,369 of them have a null `series_ticker` as well as a null `category`,
+because Pass 1 never resolved their event metadata. The rule therefore needs one
+step in front of it: the series is the prefix of `event_ticker` before the first
+hyphen, and the category is then read from the catalog as already specified.
+
+Checked on names alone. Among markets closing from 2025-12-01 on whose series is
+known, the prefix equals the series for 284,566 of 284,868. (Over the whole panel
+it is 344,239 of 365,277; the misses are pre-2025 markets listed under names that
+predate Kalshi's `KX` prefix, and the unmapped markets all close in 2025-12 or
+later.) Every unmapped prefix is in the catalog, and the catalog's category equals
+the stored one for all 365,277 markets that have both. So nothing stays unmapped
+under E.3.
+
+The primary specification is unchanged: it keeps these rows as "(unmapped)".
+There are none in PRE, so in the primary they are a POST-only category.
