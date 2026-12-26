@@ -186,6 +186,13 @@ def test_permanent_series_difference_lands_in_ever_not_in_did():
     assert result is not None
     assert abs(result.delta_did) < 1e-6
     assert abs(result.delta_ever - 0.07) < 1e-6
+    assert result.delta_ever_se == result.delta_ever_se  # estimated, not nan
+
+    # The clean-controls fit has no baseline, so it books the same permanent
+    # difference as an effect of a fee that did nothing (Addendum 10).
+    contrast = fit_did(_panel(rows), _schedule(), clean_controls=True, n_wild_bootstrap=99)
+    assert contrast is not None
+    assert abs(contrast.delta_did - 0.07) < 1e-6
 
 
 def test_clean_controls_drops_ever_treated_rows_from_the_control_side():
@@ -197,8 +204,8 @@ def test_clean_controls_drops_ever_treated_rows_from_the_control_side():
     assert both["clean_controls"].n < both["twfe"].n
     assert both["clean_controls"].clean_controls is True
     assert both["twfe"].clean_controls is False
-    # Both must find the same planted effect; disagreement here would be the
-    # staggered-adoption weighting problem showing up.
+    # They agree here only because the panel plants no permanent difference
+    # between the arms; see the test above for what happens when it does.
     assert abs(both["clean_controls"].delta_did - both["twfe"].delta_did) < 1e-6
     # `ever` is not estimated in the clean variant -- nan, never a spurious 0.
     assert both["clean_controls"].delta_ever != both["clean_controls"].delta_ever

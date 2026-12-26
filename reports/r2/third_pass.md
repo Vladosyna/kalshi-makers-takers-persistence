@@ -4,13 +4,17 @@ Specification: [`docs/analysis_plan.md`](../../docs/analysis_plan.md), Addendum 
 computed, and its note (4923b70), pushed before the quotes were analyzed. Post hoc. Full output: [`third_pass.json`](third_pass.json).
 No further specification is added after this one. The locked files, the paper, the README and the SSRN text are unchanged.
 
+**Corrected 2026-12-26 (Addendum 10).** The clean-controls fit is called a difference-in-differences nowhere below any more. It has no
+baseline: it compares charged and never-charged series within the same months. The difference-in-differences is the two-way
+fixed-effects fit, now on four clocks in [`fee_baseline.md`](fee_baseline.md). No number here changed.
+
 ψ is the slope of (Y−P) on P: positive means favorite–longshot bias. PRE is up to April 2025, POST is May 2025 to
 June 2026. Brackets are 95% intervals. S1 and S2 are the last trade 24 hours before `expected_expiration_time`; S1 keeps only
 contracts still open then, S2 keeps all.
 
 ## Result
 
-**1. The fee result does not pass its rule.** On S1 the clean-controls estimate is **+0.0244 [+0.0037, +0.0451]**, which excludes zero. So "no
+**1. The fee result does not pass its rule.** On S1 the within-month contrast is **+0.0244 [+0.0037, +0.0451]**, which excludes zero. So "no
 detectable effect" may not be written as it stands. The other three clocks include zero, and the four estimates run from
 +0.0020 to +0.0244. The fee is no longer the one conclusion that holds on every clock.
 
@@ -165,7 +169,7 @@ The bid–ask midpoint has neither flaw. 5,000 contracts per period, all with a 
 
 ## C. The fee
 
-Clean controls, repaired series, last trades:
+Within-month contrast (clean controls, no baseline), repaired series, last trades:
 
 | Clock | δ | Treated rows | Control rows | Treated series |
 |---|---|---|---|---|

@@ -26,9 +26,12 @@ any estimate existed), which replaces the FEE arm of that OR:
 
 That amendment was written into the plan but never into this module, and the
 gap decided an outcome: on 2026-08-26 the fee arm fired here on delta_bar_fee
-(CI [+0.0071, +0.0726]) while both DiD fits contained zero (TWFE
+(CI [+0.0071, +0.0726]) while both Addendum 3 fits contained zero (TWFE
 [-0.0139, +0.0365], clean controls [-0.0141, +0.0109]), so the code said
-escalate and the committed plan said do not.
+escalate and the committed plan said do not. (Addendum 10, 2026-12-26: only
+the TWFE fit is a difference-in-differences. The clean-controls one is a
+within-month contrast with no baseline. The rule needs both to reject, so
+that correction can only withhold an escalation, never create one.)
 
 Implementing it after the estimates were seen is defensible only because of
 the property Addendum 3 asserts about itself: the amendment is strictly

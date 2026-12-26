@@ -34,8 +34,9 @@ def build_r2_report(
     prints to stdout; factored out here so write_r2_report persists
     exactly what the operator saw, not a re-derived summary.
 
-    `maker_fee_did` carries the series-level difference-in-differences that
-    Addendum 3 makes primary for the FEE question. `delta_bar["fee"]` stays in
+    `maker_fee_did` carries the two series-level fits that Addendum 3 makes
+    primary for the FEE question. Only `twfe` is a difference-in-differences;
+    `clean_controls` has no baseline (Addendum 10). `delta_bar["fee"]` stays in
     the artifact unchanged -- it is what the plan originally committed to, and
     dropping it would hide a specification change rather than record one."""
     return {

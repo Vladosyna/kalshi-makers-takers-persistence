@@ -45,11 +45,24 @@ Known limitation, stated rather than discovered
 Staggered adoption plus two-way fixed effects is the Goodman-Bacon /
 Callaway-Sant'Anna problem: already-treated units serve as controls for
 later-treated ones, and with heterogeneous dynamic effects the estimator can
-put negative weight on some comparisons. `fit_did(..., clean_controls=True)`
-gives the robust variant -- each treated observation is compared only against
-NEVER-treated series, which removes the bad comparisons at the cost of
-precision. Both are reported; they should agree, and if they do not, the
-clean-controls estimate is the one to believe.
+put negative weight on some comparisons.
+
+`clean_controls=True` is NOT a difference-in-differences (Addendum 10)
+---------------------------------------------------------------------
+Addendum 3 specified `fit_did(..., clean_controls=True)` as the robust variant:
+each treated observation compared only against NEVER-treated series, and the
+one to report if the two disagreed. That was wrong, and the first version of
+the paper reported it. Keeping only charged rows and never-charged series drops
+every row a charged series has while it is not charged. Those rows are the
+baseline. Without them `Ever` and `Now` are one column, and what is left is the
+WITHIN-MONTH CONTRAST: the slope of charged series minus the slope of
+never-charged series in the same months. Any permanent difference between the
+two groups is counted as an effect of the fee.
+
+The two fits therefore answer different questions, and their agreement is not
+evidence of anything. The difference-in-differences is `clean_controls=False`.
+The argument, the `clean_controls` key and the "twfe" key keep their names
+because the locked artifacts were written with them.
 """
 
 from __future__ import annotations
@@ -75,7 +88,10 @@ class DidResult:
     """delta_did is the estimand: the differential change in the MZ slope for
     series while they carry a maker fee, net of the common calendar path and
     of any permanent treated/untreated difference. Units are the same as psi
-    (cents of (Y-P) per cent of P)."""
+    (cents of (Y-P) per cent of P).
+
+    With clean_controls=True the permanent difference is NOT netted out:
+    delta_did is then the within-month contrast (module docstring)."""
 
     delta_did: float
     delta_did_se: float
@@ -92,6 +108,8 @@ class DidResult:
     months: int
     used_wild_bootstrap: bool
     clean_controls: bool
+    # Event-clustered, also where delta_did itself uses the wild bootstrap.
+    delta_ever_se: float = float("nan")
 
 
 def treated_flags(
@@ -156,6 +174,9 @@ def fit_did(
 ) -> DidResult | None:
     """Fit the maker-fee DiD on a Yes-only panel (r1/panel.py's PANEL_SCHEMA).
 
+    clean_controls=True fits the within-month contrast instead, which has no
+    baseline and is not an estimate of the fee's effect (module docstring).
+
     Returns None when the design is not identified: no treated rows, no
     control rows, fewer than two months, fewer than two event clusters, or no
     price variation. A None here means "this cannot be estimated on this
@@ -170,8 +191,8 @@ def fit_did(
 
     if clean_controls:
         # Drop control observations drawn from ever-treated series, so every
-        # comparison is treated-vs-never-treated and no already-treated unit
-        # can serve as a control for a later-treated one.
+        # comparison is treated-vs-never-treated. This also drops the treated
+        # series' own baseline -- see the module docstring.
         keep = (now == 1.0) | (ever == 0.0)
         panel = panel.filter(pl.Series(keep))
         now, ever = now[keep], ever[keep]
@@ -206,14 +227,15 @@ def fit_did(
     # The `ever` terms exist to absorb permanent treated-vs-untreated
     # differences while a treated series is still untreated. Under
     # clean_controls those rows are exactly what was dropped, so `ever` and
-    # `now` become the same column and the design goes rank-deficient. Omit
-    # them there rather than letting the rank guard turn a well-posed
-    # comparison into a silent None.
+    # `now` become the same column and the design goes rank-deficient. They
+    # are omitted there, which is what turns the fit into a contrast: the
+    # permanent difference they would have absorbed stays in delta_did.
     base_cols = [np.ones_like(p_cents), p_cents]
     if not clean_controls:
         base_cols += [ever, ever * p_cents]
     delta_idx = len(base_cols) + 1  # now*p_cents sits right after `now`
     x = np.column_stack([*base_cols, now, now * p_cents, *month_cols])
+    del month_cols  # a second copy of nearly all of x: over a gigabyte on the full panel
 
     clusters = _cluster_ids(panel)
     n_clusters = len(np.unique(clusters))
@@ -257,16 +279,17 @@ def fit_did(
         months=len(unique_months),
         used_wild_bootstrap=use_wild,
         clean_controls=clean_controls,
+        delta_ever_se=float("nan") if clean_controls else float(fit.bse[3]),
     )
 
 
 def run_did_pair(
     panel: pl.DataFrame, fee_schedule: dict[str, Any], *, n_wild_bootstrap: int = 999, seed: int = 0,
 ) -> dict[str, DidResult | None]:
-    """Both variants, always reported together: the two-way fixed-effects fit
-    and the clean-controls fit that drops already-treated units as controls.
-    Agreement between them is the evidence that staggered-adoption weighting
-    is not driving the result; disagreement means believing the clean one."""
+    """Both fits of Addendum 3, always reported together: "twfe" is the
+    difference-in-differences, "clean_controls" the within-month contrast.
+    They estimate different things, so agreement between them says nothing
+    about staggered-adoption weighting (Addendum 10, module docstring)."""
     return {
         "twfe": fit_did(panel, fee_schedule, clean_controls=False,
                         n_wild_bootstrap=n_wild_bootstrap, seed=seed),
@@ -359,9 +382,9 @@ def fit_event_study(
 ) -> EventStudyResult | None:
     """Leads-and-lags version of fit_did, for the parallel-trends check.
 
-    Defaults to clean_controls=True: the pre-trend evidence is only worth
-    having on the sample the headline estimate is reported from, and that is
-    the treated-vs-never-treated one.
+    `clean_controls` is only a label on the result here. All rows of treated
+    series are kept, whatever its value: unlike fit_did(clean_controls=True),
+    the event study has a baseline.
 
     Returns None when the design is not identified -- no treated rows, a single
     cohort with no never-treated controls, or a rank-deficient design. As
@@ -376,9 +399,8 @@ def fit_event_study(
         return None
 
     # NO clean-controls FILTER HERE, and the difference from fit_did is the
-    # entire point. fit_did drops not-yet-treated rows of treated series, which
-    # is defensible for a static treated-vs-never-treated contrast. Those rows
-    # ARE the pre-period. Dropping them leaves an event study with no leads at
+    # entire point. fit_did(clean_controls=True) drops not-yet-treated rows of
+    # treated series. Those rows ARE the pre-period. Dropping them leaves an event study with no leads at
     # all -- which is exactly what the first run of this function produced, and
     # what the synthetic test caught: post-treatment effects recovered
     # correctly, every pre-period coefficient missing.

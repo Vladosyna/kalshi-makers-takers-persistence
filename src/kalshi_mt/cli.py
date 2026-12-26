@@ -874,7 +874,8 @@ def _compute_escalation(config: dict) -> dict:
             encoding="utf-8",
         )
 
-    # The fee arm reads off the DiD, in BOTH fits (analysis_plan.md Addendum 3).
+    # The fee arm needs BOTH Addendum 3 fits to reject. Only `twfe` is a
+    # difference-in-differences; `clean_controls` has no baseline (Addendum 10).
     # Both come straight out of the locked artifact, so the escalation
     # determination is reproducible from it without recomputing anything.
     import math as _math

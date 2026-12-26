@@ -172,6 +172,10 @@ pushed before parts A to C were computed. Post hoc: the Addendum 7 results were 
 slope on contracts that did not close early shows (Result, B2), what a price before the scheduled start could do for this
 study (B3, Shah), and the event-study test, which is now in Result as well as in part A.
 
+**Corrected 2026-12-26 (Addendum 10).** The clean-controls fit is called a difference-in-differences nowhere below any more. It has no
+baseline: it compares charged and never-charged series within the same months. The difference-in-differences is the two-way
+fixed-effects fit, now on four clocks in [`fee_baseline.md`](fee_baseline.md). No number here changed.
+
 **Superseded in part by [`third_pass.md`](third_pass.md).** Two statements below no longer hold: that the fee result stands on every
 clock, and that ψ is lower in POST than in PRE on every clock. The negative POST slope at B1 turns out to be noise in last trades.
 
@@ -180,7 +184,7 @@ June 2026. Brackets are 95% intervals.
 
 ## Result
 
-**The fee result stands.** With the lost series repaired, the clean-controls estimate is **{d(clean1)}**, against
+**The within-month fee contrast stays near zero.** It is not an estimate of the fee's effect (see the correction above). With the lost series repaired, the clean-controls value is **{d(clean1)}**, against
 {d(clean0)} before. It is also indistinguishable from zero without day 0 ({d(no0)}) and at 24 hours after
 open ({d(at24)}). The same repair moves the event study's joint post-treatment test the other way, from
 p = {ev0['posttrend_p']:.3f} to p = {ev1['posttrend_p']:.4f}. That test compares every month with month −1 alone; what it means is taken up in
@@ -213,13 +217,15 @@ categories that exist only in POST; on common categories it is {d(b1['A_common']
 |---|---|---|
 | "The bias persisted in the mix studied before May 2025" | **No** | Passes in the primary specification and E3, fails at B1: the W1 interval includes −ψ_PRE |
 | "The bias reversed" (POST; Sports May–Sep 2025; Sports from Sep 2025) | By the letter, yes | ψ < 0 at B1 with intervals excluding zero. But the same is true of PRE, so not as a change over time |
-| "No effect of the maker fee on the slope is detected" | **Yes** | The repaired estimate and both other clocks include zero |
+| "No effect of the maker fee on the slope is detected" | **Withdrawn** | Was "Yes", from the within-month contrast, which has no baseline. See [`fee_baseline.md`](fee_baseline.md) |
 | "The market as a whole is unbiased" | **No** | ψ_POST near zero adds a positive day 0 to negative days 1–10 |
 | Any composition percentage | **No** | Rule D, Addendum 7 |
 
 ## A. The missing series
 
-### Fee: difference-in-differences
+### Fee: the two fits
+
+The first row is the difference-in-differences. The second is the within-month contrast, without a baseline.
 
 | Fit | Stored | Repaired | Treated rows | Control rows | Treated series |
 |---|---|---|---|---|---|

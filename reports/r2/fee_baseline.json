@@ -1,0 +1,2328 @@
+{
+  "specification": "docs/analysis_plan.md Addendum 10",
+  "status": "correction of a mislabeled estimator; specification pushed (125eefb) before the three new fits",
+  "computed_ts": "2026-12-26T12:40:11+00:00",
+  "all_prices_reproduces_second_pass": 2.1882495815361835e-13,
+  "rule": {
+    "effect_may_be_claimed": false,
+    "clocks_excluding_zero": []
+  },
+  "difference_in_differences": {
+    "all_prices": {
+      "delta_did": 0.01453929863341672,
+      "delta_did_se": 0.012823867880060586,
+      "delta_did_ci_lo": -0.010595482411502028,
+      "delta_did_ci_hi": 0.039674079678335465,
+      "alpha_did": 0.7734568735863445,
+      "psi_untreated": -0.06729974401774677,
+      "delta_ever": -0.012687280909856284,
+      "n": 1330445,
+      "n_clusters": 119646,
+      "n_treated_obs": 148646,
+      "n_control_obs": 1181799,
+      "n_treated_series": 98,
+      "months": 60,
+      "used_wild_bootstrap": false,
+      "clean_controls": false,
+      "delta_ever_se": 0.011546313904857834,
+      "baseline": {
+        "charged_series": 98,
+        "series_with_prices_before": 42,
+        "charged_prices": 148646,
+        "charged_prices_from_those_series": 132453,
+        "share_from_those_series": 0.8910633316739098,
+        "baseline_prices": 25748,
+        "baseline_before_first_charge": 25748,
+        "baseline_after_leaving": 0,
+        "series_that_left": 0,
+        "never_charged_prices": 1156051,
+        "by_series": [
+          {
+            "series_ticker": "KXPGATOUR",
+            "before": 4650,
+            "left": 0,
+            "charged": 18723
+          },
+          {
+            "series_ticker": "KXNCAAFGAME",
+            "before": 2050,
+            "left": 0,
+            "charged": 14463
+          },
+          {
+            "series_ticker": "KXNFLSPREAD",
+            "before": 496,
+            "left": 0,
+            "charged": 12646
+          },
+          {
+            "series_ticker": "KXEPLGAME",
+            "before": 712,
+            "left": 0,
+            "charged": 10599
+          },
+          {
+            "series_ticker": "KXNFLTOTAL",
+            "before": 529,
+            "left": 0,
+            "charged": 9226
+          },
+          {
+            "series_ticker": "KXATPMATCH",
+            "before": 629,
+            "left": 0,
+            "charged": 8100
+          },
+          {
+            "series_ticker": "KXNASCARRACE",
+            "before": 283,
+            "left": 0,
+            "charged": 7620
+          },
+          {
+            "series_ticker": "KXNBAGAME",
+            "before": 398,
+            "left": 0,
+            "charged": 7321
+          },
+          {
+            "series_ticker": "KXWTAMATCH",
+            "before": 515,
+            "left": 0,
+            "charged": 7038
+          },
+          {
+            "series_ticker": "KXNFLGAME",
+            "before": 0,
+            "left": 0,
+            "charged": 6280
+          },
+          {
+            "series_ticker": "KXNHLGAME",
+            "before": 353,
+            "left": 0,
+            "charged": 5242
+          },
+          {
+            "series_ticker": "KXUCLGAME",
+            "before": 220,
+            "left": 0,
+            "charged": 5056
+          },
+          {
+            "series_ticker": "KXNFLANYTD",
+            "before": 671,
+            "left": 0,
+            "charged": 4608
+          },
+          {
+            "series_ticker": "KXAAAGASM",
+            "before": 458,
+            "left": 0,
+            "charged": 2339
+          },
+          {
+            "series_ticker": "KXF1RACE",
+            "before": 605,
+            "left": 0,
+            "charged": 1997
+          },
+          {
+            "series_ticker": "KXNFLFIRSTTD",
+            "before": 364,
+            "left": 0,
+            "charged": 1997
+          },
+          {
+            "series_ticker": "KXLLM1",
+            "before": 473,
+            "left": 0,
+            "charged": 1708
+          },
+          {
+            "series_ticker": "KXCPIYOY",
+            "before": 1444,
+            "left": 0,
+            "charged": 1704
+          },
+          {
+            "series_ticker": "KXPAYROLLS",
+            "before": 1480,
+            "left": 0,
+            "charged": 1578
+          },
+          {
+            "series_ticker": "KXF1RACEPODIUM",
+            "before": 481,
+            "left": 0,
+            "charged": 1456
+          },
+          {
+            "series_ticker": "KXNFL2TD",
+            "before": 79,
+            "left": 0,
+            "charged": 1406
+          },
+          {
+            "series_ticker": "KXCPI",
+            "before": 2710,
+            "left": 0,
+            "charged": 1144
+          },
+          {
+            "series_ticker": "KXU3",
+            "before": 1973,
+            "left": 0,
+            "charged": 1067
+          },
+          {
+            "series_ticker": "KXFED",
+            "before": 1240,
+            "left": 0,
+            "charged": 1056
+          },
+          {
+            "series_ticker": "KXNCAAF",
+            "before": 0,
+            "left": 0,
+            "charged": 702
+          },
+          {
+            "series_ticker": "KXTHEOPEN",
+            "before": 0,
+            "left": 0,
+            "charged": 580
+          },
+          {
+            "series_ticker": "KXGDP",
+            "before": 1053,
+            "left": 0,
+            "charged": 517
+          },
+          {
+            "series_ticker": "KXUSOPEN",
+            "before": 0,
+            "left": 0,
+            "charged": 514
+          },
+          {
+            "series_ticker": "KXNFLMVP",
+            "before": 0,
+            "left": 0,
+            "charged": 506
+          },
+          {
+            "series_ticker": "KXFEDDECISION",
+            "before": 638,
+            "left": 0,
+            "charged": 495
+          },
+          {
+            "series_ticker": "KXNASDAQ100Y",
+            "before": 88,
+            "left": 0,
+            "charged": 495
+          },
+          {
+            "series_ticker": "KXHEISMAN",
+            "before": 0,
+            "left": 0,
+            "charged": 451
+          },
+          {
+            "series_ticker": "KXNFLOPOTY",
+            "before": 0,
+            "left": 0,
+            "charged": 430
+          },
+          {
+            "series_ticker": "KXNFLOROTY",
+            "before": 0,
+            "left": 0,
+            "charged": 407
+          },
+          {
+            "series_ticker": "KXPGA",
+            "before": 0,
+            "left": 0,
+            "charged": 398
+          },
+          {
+            "series_ticker": "KXNHL",
+            "before": 0,
+            "left": 0,
+            "charged": 374
+          },
+          {
+            "series_ticker": "KXSUPERBOWLHEADLINE",
+            "before": 0,
+            "left": 0,
+            "charged": 374
+          },
+          {
+            "series_ticker": "KXNFLCOTY",
+            "before": 0,
+            "left": 0,
+            "charged": 363
+          },
+          {
+            "series_ticker": "KXNBA",
+            "before": 0,
+            "left": 0,
+            "charged": 352
+          },
+          {
+            "series_ticker": "KXSB",
+            "before": 22,
+            "left": 0,
+            "charged": 352
+          },
+          {
+            "series_ticker": "KXUCL",
+            "before": 0,
+            "left": 0,
+            "charged": 352
+          },
+          {
+            "series_ticker": "KXNHLSERIES",
+            "before": 143,
+            "left": 0,
+            "charged": 346
+          },
+          {
+            "series_ticker": "KXNBASERIES",
+            "before": 167,
+            "left": 0,
+            "charged": 342
+          },
+          {
+            "series_ticker": "KXNFLDPOTY",
+            "before": 0,
+            "left": 0,
+            "charged": 341
+          },
+          {
+            "series_ticker": "KXINDY500",
+            "before": 0,
+            "left": 0,
+            "charged": 336
+          },
+          {
+            "series_ticker": "KXFOMEN",
+            "before": 207,
+            "left": 0,
+            "charged": 308
+          },
+          {
+            "series_ticker": "KXCONNSMYTHE",
+            "before": 0,
+            "left": 0,
+            "charged": 299
+          },
+          {
+            "series_ticker": "KXIPO",
+            "before": 0,
+            "left": 0,
+            "charged": 297
+          },
+          {
+            "series_ticker": "KXNFLDROTY",
+            "before": 0,
+            "left": 0,
+            "charged": 254
+          },
+          {
+            "series_ticker": "KXNFLCPOTY",
+            "before": 0,
+            "left": 0,
+            "charged": 253
+          },
+          {
+            "series_ticker": "KXFOWOMEN",
+            "before": 199,
+            "left": 0,
+            "charged": 239
+          },
+          {
+            "series_ticker": "KXINXY",
+            "before": 110,
+            "left": 0,
+            "charged": 220
+          },
+          {
+            "series_ticker": "KXNBAEAST",
+            "before": 0,
+            "left": 0,
+            "charged": 187
+          },
+          {
+            "series_ticker": "KXNBAWEST",
+            "before": 0,
+            "left": 0,
+            "charged": 187
+          },
+          {
+            "series_ticker": "KXNHLEAST",
+            "before": 0,
+            "left": 0,
+            "charged": 187
+          },
+          {
+            "series_ticker": "KXBTCMAX125",
+            "before": 11,
+            "left": 0,
+            "charged": 176
+          },
+          {
+            "series_ticker": "KXNASCAR",
+            "before": 0,
+            "left": 0,
+            "charged": 176
+          },
+          {
+            "series_ticker": "KXNFLAFCCHAMP",
+            "before": 0,
+            "left": 0,
+            "charged": 176
+          },
+          {
+            "series_ticker": "KXNFLNFCCHAMP",
+            "before": 0,
+            "left": 0,
+            "charged": 176
+          },
+          {
+            "series_ticker": "KXRATECUTCOUNT",
+            "before": 11,
+            "left": 0,
+            "charged": 165
+          },
+          {
+            "series_ticker": "KXEGGS",
+            "before": 22,
+            "left": 0,
+            "charged": 154
+          },
+          {
+            "series_ticker": "KXNHLWEST",
+            "before": 0,
+            "left": 0,
+            "charged": 154
+          },
+          {
+            "series_ticker": "KXNBAFINALSMVP",
+            "before": 0,
+            "left": 0,
+            "charged": 132
+          },
+          {
+            "series_ticker": "KXEPLTOP4",
+            "before": 0,
+            "left": 0,
+            "charged": 105
+          },
+          {
+            "series_ticker": "KXBTCMAX150",
+            "before": 33,
+            "left": 0,
+            "charged": 99
+          },
+          {
+            "series_ticker": "KXEMMYCSERIES",
+            "before": 44,
+            "left": 0,
+            "charged": 99
+          },
+          {
+            "series_ticker": "KXEMMYDSERIES",
+            "before": 44,
+            "left": 0,
+            "charged": 88
+          },
+          {
+            "series_ticker": "KXBALLONDOR",
+            "before": 0,
+            "left": 0,
+            "charged": 84
+          },
+          {
+            "series_ticker": "KXEMMYCACTO",
+            "before": 22,
+            "left": 0,
+            "charged": 66
+          },
+          {
+            "series_ticker": "KXEMMYCACTR",
+            "before": 44,
+            "left": 0,
+            "charged": 66
+          },
+          {
+            "series_ticker": "KXEMMYDACTO",
+            "before": 44,
+            "left": 0,
+            "charged": 66
+          },
+          {
+            "series_ticker": "KXEMMYDACTR",
+            "before": 33,
+            "left": 0,
+            "charged": 66
+          },
+          {
+            "series_ticker": "KXTOURDEFRANCE",
+            "before": 0,
+            "left": 0,
+            "charged": 55
+          },
+          {
+            "series_ticker": "KXNFLAFCEAST",
+            "before": 0,
+            "left": 0,
+            "charged": 44
+          },
+          {
+            "series_ticker": "KXNFLAFCSOUTH",
+            "before": 0,
+            "left": 0,
+            "charged": 44
+          },
+          {
+            "series_ticker": "KXNFLAFCWEST",
+            "before": 0,
+            "left": 0,
+            "charged": 44
+          },
+          {
+            "series_ticker": "KXNFLNFCEAST",
+            "before": 0,
+            "left": 0,
+            "charged": 44
+          },
+          {
+            "series_ticker": "KXNFLNFCNORTH",
+            "before": 0,
+            "left": 0,
+            "charged": 44
+          },
+          {
+            "series_ticker": "KXNFLNFCSOUTH",
+            "before": 0,
+            "left": 0,
+            "charged": 44
+          },
+          {
+            "series_ticker": "KXNFLNFCWEST",
+            "before": 0,
+            "left": 0,
+            "charged": 44
+          },
+          {
+            "series_ticker": "KXPGARYDER",
+            "before": 0,
+            "left": 0,
+            "charged": 33
+          },
+          {
+            "series_ticker": "KXMLBHRDERBY",
+            "before": 0,
+            "left": 0,
+            "charged": 24
+          },
+          {
+            "series_ticker": "KXCLUBWC",
+            "before": 0,
+            "left": 0,
+            "charged": 22
+          },
+          {
+            "series_ticker": "KXFOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 22
+          },
+          {
+            "series_ticker": "KXFOWOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 22
+          },
+          {
+            "series_ticker": "KXMLB",
+            "before": 0,
+            "left": 0,
+            "charged": 22
+          },
+          {
+            "series_ticker": "KXMLBAL",
+            "before": 0,
+            "left": 0,
+            "charged": 22
+          },
+          {
+            "series_ticker": "KXMLBNL",
+            "before": 0,
+            "left": 0,
+            "charged": 22
+          },
+          {
+            "series_ticker": "KXNCAAFACC",
+            "before": 0,
+            "left": 0,
+            "charged": 22
+          },
+          {
+            "series_ticker": "KXNCAAFB10",
+            "before": 0,
+            "left": 0,
+            "charged": 22
+          },
+          {
+            "series_ticker": "KXNCAAFB12",
+            "before": 0,
+            "left": 0,
+            "charged": 22
+          },
+          {
+            "series_ticker": "KXNCAAFSEC",
+            "before": 0,
+            "left": 0,
+            "charged": 22
+          },
+          {
+            "series_ticker": "KXNFLAFCNORTH",
+            "before": 0,
+            "left": 0,
+            "charged": 22
+          },
+          {
+            "series_ticker": "KXUSOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 22
+          },
+          {
+            "series_ticker": "KXUSOWOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 22
+          },
+          {
+            "series_ticker": "KXWMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 22
+          },
+          {
+            "series_ticker": "KXWWOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 22
+          },
+          {
+            "series_ticker": "KXMLBASGAME",
+            "before": 0,
+            "left": 0,
+            "charged": 16
+          }
+        ]
+      }
+    },
+    "no_day_0": {
+      "delta_did": 0.029320386264709973,
+      "delta_did_se": 0.01847128649761074,
+      "delta_did_ci_lo": -0.006883335270607076,
+      "delta_did_ci_hi": 0.06552410780002701,
+      "alpha_did": 0.5925047002141328,
+      "psi_untreated": -0.13110613352361156,
+      "delta_ever": -0.013788403517812683,
+      "n": 905799,
+      "n_clusters": 83902,
+      "n_treated_obs": 118099,
+      "n_control_obs": 787700,
+      "n_treated_series": 98,
+      "months": 60,
+      "used_wild_bootstrap": false,
+      "clean_controls": false,
+      "delta_ever_se": 0.015710517171314775,
+      "baseline": {
+        "charged_series": 98,
+        "series_with_prices_before": 42,
+        "charged_prices": 118099,
+        "charged_prices_from_those_series": 103586,
+        "share_from_those_series": 0.8771115758812522,
+        "baseline_prices": 21027,
+        "baseline_before_first_charge": 21027,
+        "baseline_after_leaving": 0,
+        "series_that_left": 0,
+        "never_charged_prices": 766673,
+        "by_series": [
+          {
+            "series_ticker": "KXPGATOUR",
+            "before": 3540,
+            "left": 0,
+            "charged": 15461
+          },
+          {
+            "series_ticker": "KXNCAAFGAME",
+            "before": 1862,
+            "left": 0,
+            "charged": 12831
+          },
+          {
+            "series_ticker": "KXNFLSPREAD",
+            "before": 367,
+            "left": 0,
+            "charged": 10060
+          },
+          {
+            "series_ticker": "KXEPLGAME",
+            "before": 605,
+            "left": 0,
+            "charged": 9557
+          },
+          {
+            "series_ticker": "KXNFLTOTAL",
+            "before": 336,
+            "left": 0,
+            "charged": 6987
+          },
+          {
+            "series_ticker": "KXNASCARRACE",
+            "before": 244,
+            "left": 0,
+            "charged": 5988
+          },
+          {
+            "series_ticker": "KXNFLGAME",
+            "before": 0,
+            "left": 0,
+            "charged": 5633
+          },
+          {
+            "series_ticker": "KXNBAGAME",
+            "before": 242,
+            "left": 0,
+            "charged": 4959
+          },
+          {
+            "series_ticker": "KXUCLGAME",
+            "before": 193,
+            "left": 0,
+            "charged": 4520
+          },
+          {
+            "series_ticker": "KXATPMATCH",
+            "before": 338,
+            "left": 0,
+            "charged": 4485
+          },
+          {
+            "series_ticker": "KXNHLGAME",
+            "before": 202,
+            "left": 0,
+            "charged": 3622
+          },
+          {
+            "series_ticker": "KXWTAMATCH",
+            "before": 261,
+            "left": 0,
+            "charged": 3621
+          },
+          {
+            "series_ticker": "KXNFLANYTD",
+            "before": 422,
+            "left": 0,
+            "charged": 2934
+          },
+          {
+            "series_ticker": "KXAAAGASM",
+            "before": 415,
+            "left": 0,
+            "charged": 2099
+          },
+          {
+            "series_ticker": "KXF1RACE",
+            "before": 461,
+            "left": 0,
+            "charged": 1696
+          },
+          {
+            "series_ticker": "KXCPIYOY",
+            "before": 1301,
+            "left": 0,
+            "charged": 1546
+          },
+          {
+            "series_ticker": "KXLLM1",
+            "before": 430,
+            "left": 0,
+            "charged": 1493
+          },
+          {
+            "series_ticker": "KXPAYROLLS",
+            "before": 1342,
+            "left": 0,
+            "charged": 1432
+          },
+          {
+            "series_ticker": "KXF1RACEPODIUM",
+            "before": 377,
+            "left": 0,
+            "charged": 1235
+          },
+          {
+            "series_ticker": "KXNFLFIRSTTD",
+            "before": 205,
+            "left": 0,
+            "charged": 1224
+          },
+          {
+            "series_ticker": "KXCPI",
+            "before": 2461,
+            "left": 0,
+            "charged": 1040
+          },
+          {
+            "series_ticker": "KXU3",
+            "before": 1789,
+            "left": 0,
+            "charged": 970
+          },
+          {
+            "series_ticker": "KXFED",
+            "before": 1127,
+            "left": 0,
+            "charged": 960
+          },
+          {
+            "series_ticker": "KXNFL2TD",
+            "before": 37,
+            "left": 0,
+            "charged": 949
+          },
+          {
+            "series_ticker": "KXNCAAF",
+            "before": 0,
+            "left": 0,
+            "charged": 637
+          },
+          {
+            "series_ticker": "KXGDP",
+            "before": 957,
+            "left": 0,
+            "charged": 470
+          },
+          {
+            "series_ticker": "KXNFLMVP",
+            "before": 0,
+            "left": 0,
+            "charged": 460
+          },
+          {
+            "series_ticker": "KXTHEOPEN",
+            "before": 0,
+            "left": 0,
+            "charged": 458
+          },
+          {
+            "series_ticker": "KXUSOPEN",
+            "before": 0,
+            "left": 0,
+            "charged": 453
+          },
+          {
+            "series_ticker": "KXFEDDECISION",
+            "before": 580,
+            "left": 0,
+            "charged": 450
+          },
+          {
+            "series_ticker": "KXNASDAQ100Y",
+            "before": 80,
+            "left": 0,
+            "charged": 450
+          },
+          {
+            "series_ticker": "KXHEISMAN",
+            "before": 0,
+            "left": 0,
+            "charged": 410
+          },
+          {
+            "series_ticker": "KXNFLOPOTY",
+            "before": 0,
+            "left": 0,
+            "charged": 390
+          },
+          {
+            "series_ticker": "KXNFLOROTY",
+            "before": 0,
+            "left": 0,
+            "charged": 370
+          },
+          {
+            "series_ticker": "KXNHL",
+            "before": 0,
+            "left": 0,
+            "charged": 340
+          },
+          {
+            "series_ticker": "KXSUPERBOWLHEADLINE",
+            "before": 0,
+            "left": 0,
+            "charged": 340
+          },
+          {
+            "series_ticker": "KXPGA",
+            "before": 0,
+            "left": 0,
+            "charged": 332
+          },
+          {
+            "series_ticker": "KXNFLCOTY",
+            "before": 0,
+            "left": 0,
+            "charged": 330
+          },
+          {
+            "series_ticker": "KXNBA",
+            "before": 0,
+            "left": 0,
+            "charged": 320
+          },
+          {
+            "series_ticker": "KXSB",
+            "before": 20,
+            "left": 0,
+            "charged": 320
+          },
+          {
+            "series_ticker": "KXUCL",
+            "before": 0,
+            "left": 0,
+            "charged": 320
+          },
+          {
+            "series_ticker": "KXNHLSERIES",
+            "before": 130,
+            "left": 0,
+            "charged": 314
+          },
+          {
+            "series_ticker": "KXNBASERIES",
+            "before": 151,
+            "left": 0,
+            "charged": 310
+          },
+          {
+            "series_ticker": "KXNFLDPOTY",
+            "before": 0,
+            "left": 0,
+            "charged": 310
+          },
+          {
+            "series_ticker": "KXINDY500",
+            "before": 0,
+            "left": 0,
+            "charged": 302
+          },
+          {
+            "series_ticker": "KXIPO",
+            "before": 0,
+            "left": 0,
+            "charged": 270
+          },
+          {
+            "series_ticker": "KXCONNSMYTHE",
+            "before": 0,
+            "left": 0,
+            "charged": 269
+          },
+          {
+            "series_ticker": "KXFOMEN",
+            "before": 90,
+            "left": 0,
+            "charged": 250
+          },
+          {
+            "series_ticker": "KXNFLCPOTY",
+            "before": 0,
+            "left": 0,
+            "charged": 230
+          },
+          {
+            "series_ticker": "KXNFLDROTY",
+            "before": 0,
+            "left": 0,
+            "charged": 230
+          },
+          {
+            "series_ticker": "KXFOWOMEN",
+            "before": 82,
+            "left": 0,
+            "charged": 203
+          },
+          {
+            "series_ticker": "KXINXY",
+            "before": 100,
+            "left": 0,
+            "charged": 200
+          },
+          {
+            "series_ticker": "KXNBAEAST",
+            "before": 0,
+            "left": 0,
+            "charged": 170
+          },
+          {
+            "series_ticker": "KXNBAWEST",
+            "before": 0,
+            "left": 0,
+            "charged": 170
+          },
+          {
+            "series_ticker": "KXNHLEAST",
+            "before": 0,
+            "left": 0,
+            "charged": 170
+          },
+          {
+            "series_ticker": "KXBTCMAX125",
+            "before": 10,
+            "left": 0,
+            "charged": 160
+          },
+          {
+            "series_ticker": "KXNASCAR",
+            "before": 0,
+            "left": 0,
+            "charged": 160
+          },
+          {
+            "series_ticker": "KXNFLAFCCHAMP",
+            "before": 0,
+            "left": 0,
+            "charged": 160
+          },
+          {
+            "series_ticker": "KXNFLNFCCHAMP",
+            "before": 0,
+            "left": 0,
+            "charged": 160
+          },
+          {
+            "series_ticker": "KXRATECUTCOUNT",
+            "before": 10,
+            "left": 0,
+            "charged": 150
+          },
+          {
+            "series_ticker": "KXEGGS",
+            "before": 20,
+            "left": 0,
+            "charged": 140
+          },
+          {
+            "series_ticker": "KXNHLWEST",
+            "before": 0,
+            "left": 0,
+            "charged": 140
+          },
+          {
+            "series_ticker": "KXNBAFINALSMVP",
+            "before": 0,
+            "left": 0,
+            "charged": 120
+          },
+          {
+            "series_ticker": "KXBTCMAX150",
+            "before": 30,
+            "left": 0,
+            "charged": 90
+          },
+          {
+            "series_ticker": "KXEMMYCSERIES",
+            "before": 40,
+            "left": 0,
+            "charged": 90
+          },
+          {
+            "series_ticker": "KXEPLTOP4",
+            "before": 0,
+            "left": 0,
+            "charged": 89
+          },
+          {
+            "series_ticker": "KXEMMYDSERIES",
+            "before": 40,
+            "left": 0,
+            "charged": 80
+          },
+          {
+            "series_ticker": "KXBALLONDOR",
+            "before": 0,
+            "left": 0,
+            "charged": 76
+          },
+          {
+            "series_ticker": "KXEMMYCACTO",
+            "before": 20,
+            "left": 0,
+            "charged": 60
+          },
+          {
+            "series_ticker": "KXEMMYCACTR",
+            "before": 40,
+            "left": 0,
+            "charged": 60
+          },
+          {
+            "series_ticker": "KXEMMYDACTO",
+            "before": 40,
+            "left": 0,
+            "charged": 60
+          },
+          {
+            "series_ticker": "KXEMMYDACTR",
+            "before": 30,
+            "left": 0,
+            "charged": 60
+          },
+          {
+            "series_ticker": "KXTOURDEFRANCE",
+            "before": 0,
+            "left": 0,
+            "charged": 50
+          },
+          {
+            "series_ticker": "KXNFLAFCEAST",
+            "before": 0,
+            "left": 0,
+            "charged": 40
+          },
+          {
+            "series_ticker": "KXNFLAFCSOUTH",
+            "before": 0,
+            "left": 0,
+            "charged": 40
+          },
+          {
+            "series_ticker": "KXNFLAFCWEST",
+            "before": 0,
+            "left": 0,
+            "charged": 40
+          },
+          {
+            "series_ticker": "KXNFLNFCEAST",
+            "before": 0,
+            "left": 0,
+            "charged": 40
+          },
+          {
+            "series_ticker": "KXNFLNFCNORTH",
+            "before": 0,
+            "left": 0,
+            "charged": 40
+          },
+          {
+            "series_ticker": "KXNFLNFCSOUTH",
+            "before": 0,
+            "left": 0,
+            "charged": 40
+          },
+          {
+            "series_ticker": "KXNFLNFCWEST",
+            "before": 0,
+            "left": 0,
+            "charged": 40
+          },
+          {
+            "series_ticker": "KXPGARYDER",
+            "before": 0,
+            "left": 0,
+            "charged": 30
+          },
+          {
+            "series_ticker": "KXCLUBWC",
+            "before": 0,
+            "left": 0,
+            "charged": 20
+          },
+          {
+            "series_ticker": "KXFOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 20
+          },
+          {
+            "series_ticker": "KXFOWOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 20
+          },
+          {
+            "series_ticker": "KXMLB",
+            "before": 0,
+            "left": 0,
+            "charged": 20
+          },
+          {
+            "series_ticker": "KXMLBAL",
+            "before": 0,
+            "left": 0,
+            "charged": 20
+          },
+          {
+            "series_ticker": "KXMLBHRDERBY",
+            "before": 0,
+            "left": 0,
+            "charged": 20
+          },
+          {
+            "series_ticker": "KXMLBNL",
+            "before": 0,
+            "left": 0,
+            "charged": 20
+          },
+          {
+            "series_ticker": "KXNCAAFACC",
+            "before": 0,
+            "left": 0,
+            "charged": 20
+          },
+          {
+            "series_ticker": "KXNCAAFB10",
+            "before": 0,
+            "left": 0,
+            "charged": 20
+          },
+          {
+            "series_ticker": "KXNCAAFB12",
+            "before": 0,
+            "left": 0,
+            "charged": 20
+          },
+          {
+            "series_ticker": "KXNCAAFSEC",
+            "before": 0,
+            "left": 0,
+            "charged": 20
+          },
+          {
+            "series_ticker": "KXNFLAFCNORTH",
+            "before": 0,
+            "left": 0,
+            "charged": 20
+          },
+          {
+            "series_ticker": "KXUSOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 20
+          },
+          {
+            "series_ticker": "KXUSOWOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 20
+          },
+          {
+            "series_ticker": "KXWMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 20
+          },
+          {
+            "series_ticker": "KXWWOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 20
+          },
+          {
+            "series_ticker": "KXMLBASGAME",
+            "before": 0,
+            "left": 0,
+            "charged": 14
+          }
+        ]
+      }
+    },
+    "open_24h": {
+      "delta_did": 0.013897214469056448,
+      "delta_did_se": 0.030490333101749412,
+      "delta_did_ci_lo": -0.04586383841037239,
+      "delta_did_ci_hi": 0.0736582673484853,
+      "alpha_did": -0.8752847001498579,
+      "psi_untreated": -0.02603316179329724,
+      "delta_ever": -0.005833146881916896,
+      "n": 274067,
+      "n_clusters": 83022,
+      "n_treated_obs": 20016,
+      "n_control_obs": 254051,
+      "n_treated_series": 76,
+      "months": 60,
+      "used_wild_bootstrap": false,
+      "clean_controls": false,
+      "delta_ever_se": 0.028728358123278123,
+      "baseline": {
+        "charged_series": 76,
+        "series_with_prices_before": 35,
+        "charged_prices": 20016,
+        "charged_prices_from_those_series": 19334,
+        "share_from_those_series": 0.9659272581934453,
+        "baseline_prices": 2246,
+        "baseline_before_first_charge": 2246,
+        "baseline_after_leaving": 0,
+        "series_that_left": 0,
+        "never_charged_prices": 251805,
+        "by_series": [
+          {
+            "series_ticker": "KXATPMATCH",
+            "before": 215,
+            "left": 0,
+            "charged": 3471
+          },
+          {
+            "series_ticker": "KXWTAMATCH",
+            "before": 144,
+            "left": 0,
+            "charged": 3197
+          },
+          {
+            "series_ticker": "KXNBAGAME",
+            "before": 156,
+            "left": 0,
+            "charged": 2361
+          },
+          {
+            "series_ticker": "KXPGATOUR",
+            "before": 570,
+            "left": 0,
+            "charged": 2286
+          },
+          {
+            "series_ticker": "KXNHLGAME",
+            "before": 141,
+            "left": 0,
+            "charged": 1546
+          },
+          {
+            "series_ticker": "KXNFLANYTD",
+            "before": 112,
+            "left": 0,
+            "charged": 1187
+          },
+          {
+            "series_ticker": "KXNASCARRACE",
+            "before": 5,
+            "left": 0,
+            "charged": 1134
+          },
+          {
+            "series_ticker": "KXNCAAFGAME",
+            "before": 9,
+            "left": 0,
+            "charged": 674
+          },
+          {
+            "series_ticker": "KXNFLSPREAD",
+            "before": 32,
+            "left": 0,
+            "charged": 549
+          },
+          {
+            "series_ticker": "KXNFLFIRSTTD",
+            "before": 47,
+            "left": 0,
+            "charged": 460
+          },
+          {
+            "series_ticker": "KXNFLTOTAL",
+            "before": 32,
+            "left": 0,
+            "charged": 456
+          },
+          {
+            "series_ticker": "KXNFLGAME",
+            "before": 0,
+            "left": 0,
+            "charged": 455
+          },
+          {
+            "series_ticker": "KXNFL2TD",
+            "before": 11,
+            "left": 0,
+            "charged": 323
+          },
+          {
+            "series_ticker": "KXEPLGAME",
+            "before": 60,
+            "left": 0,
+            "charged": 307
+          },
+          {
+            "series_ticker": "KXUCLGAME",
+            "before": 16,
+            "left": 0,
+            "charged": 284
+          },
+          {
+            "series_ticker": "KXF1RACE",
+            "before": 98,
+            "left": 0,
+            "charged": 203
+          },
+          {
+            "series_ticker": "KXAAAGASM",
+            "before": 15,
+            "left": 0,
+            "charged": 202
+          },
+          {
+            "series_ticker": "KXLLM1",
+            "before": 34,
+            "left": 0,
+            "charged": 170
+          },
+          {
+            "series_ticker": "KXF1RACEPODIUM",
+            "before": 66,
+            "left": 0,
+            "charged": 159
+          },
+          {
+            "series_ticker": "KXTHEOPEN",
+            "before": 0,
+            "left": 0,
+            "charged": 68
+          },
+          {
+            "series_ticker": "KXCPIYOY",
+            "before": 8,
+            "left": 0,
+            "charged": 57
+          },
+          {
+            "series_ticker": "KXU3",
+            "before": 31,
+            "left": 0,
+            "charged": 48
+          },
+          {
+            "series_ticker": "KXNBASERIES",
+            "before": 16,
+            "left": 0,
+            "charged": 32
+          },
+          {
+            "series_ticker": "KXNHLSERIES",
+            "before": 13,
+            "left": 0,
+            "charged": 32
+          },
+          {
+            "series_ticker": "KXSB",
+            "before": 2,
+            "left": 0,
+            "charged": 32
+          },
+          {
+            "series_ticker": "KXPAYROLLS",
+            "before": 29,
+            "left": 0,
+            "charged": 29
+          },
+          {
+            "series_ticker": "KXFOMEN",
+            "before": 115,
+            "left": 0,
+            "charged": 27
+          },
+          {
+            "series_ticker": "KXCPI",
+            "before": 47,
+            "left": 0,
+            "charged": 26
+          },
+          {
+            "series_ticker": "KXHEISMAN",
+            "before": 0,
+            "left": 0,
+            "charged": 22
+          },
+          {
+            "series_ticker": "KXGDP",
+            "before": 26,
+            "left": 0,
+            "charged": 19
+          },
+          {
+            "series_ticker": "KXFEDDECISION",
+            "before": 45,
+            "left": 0,
+            "charged": 18
+          },
+          {
+            "series_ticker": "KXBTCMAX125",
+            "before": 1,
+            "left": 0,
+            "charged": 16
+          },
+          {
+            "series_ticker": "KXNCAAF",
+            "before": 0,
+            "left": 0,
+            "charged": 13
+          },
+          {
+            "series_ticker": "KXPGA",
+            "before": 0,
+            "left": 0,
+            "charged": 12
+          },
+          {
+            "series_ticker": "KXUSOPEN",
+            "before": 0,
+            "left": 0,
+            "charged": 11
+          },
+          {
+            "series_ticker": "KXCONNSMYTHE",
+            "before": 0,
+            "left": 0,
+            "charged": 10
+          },
+          {
+            "series_ticker": "KXFOWOMEN",
+            "before": 116,
+            "left": 0,
+            "charged": 10
+          },
+          {
+            "series_ticker": "KXNHL",
+            "before": 0,
+            "left": 0,
+            "charged": 10
+          },
+          {
+            "series_ticker": "KXNASDAQ100Y",
+            "before": 0,
+            "left": 0,
+            "charged": 8
+          },
+          {
+            "series_ticker": "KXBTCMAX150",
+            "before": 2,
+            "left": 0,
+            "charged": 6
+          },
+          {
+            "series_ticker": "KXEGGS",
+            "before": 2,
+            "left": 0,
+            "charged": 6
+          },
+          {
+            "series_ticker": "KXIPO",
+            "before": 0,
+            "left": 0,
+            "charged": 6
+          },
+          {
+            "series_ticker": "KXNBAFINALSMVP",
+            "before": 0,
+            "left": 0,
+            "charged": 6
+          },
+          {
+            "series_ticker": "KXFED",
+            "before": 27,
+            "left": 0,
+            "charged": 5
+          },
+          {
+            "series_ticker": "KXINDY500",
+            "before": 0,
+            "left": 0,
+            "charged": 5
+          },
+          {
+            "series_ticker": "KXNASCAR",
+            "before": 0,
+            "left": 0,
+            "charged": 5
+          },
+          {
+            "series_ticker": "KXNBA",
+            "before": 0,
+            "left": 0,
+            "charged": 4
+          },
+          {
+            "series_ticker": "KXSUPERBOWLHEADLINE",
+            "before": 0,
+            "left": 0,
+            "charged": 4
+          },
+          {
+            "series_ticker": "KXUCL",
+            "before": 0,
+            "left": 0,
+            "charged": 4
+          },
+          {
+            "series_ticker": "KXMLBHRDERBY",
+            "before": 0,
+            "left": 0,
+            "charged": 3
+          },
+          {
+            "series_ticker": "KXNBAEAST",
+            "before": 0,
+            "left": 0,
+            "charged": 3
+          },
+          {
+            "series_ticker": "KXNHLEAST",
+            "before": 0,
+            "left": 0,
+            "charged": 3
+          },
+          {
+            "series_ticker": "KXBALLONDOR",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXCLUBWC",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXFOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXMLBASGAME",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXMLBNL",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXNBAWEST",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXUSOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXWMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXEMMYCSERIES",
+            "before": 0,
+            "left": 0,
+            "charged": 1
+          },
+          {
+            "series_ticker": "KXEMMYDACTO",
+            "before": 2,
+            "left": 0,
+            "charged": 1
+          },
+          {
+            "series_ticker": "KXEPLTOP4",
+            "before": 0,
+            "left": 0,
+            "charged": 1
+          },
+          {
+            "series_ticker": "KXFOWOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 1
+          },
+          {
+            "series_ticker": "KXMLB",
+            "before": 0,
+            "left": 0,
+            "charged": 1
+          },
+          {
+            "series_ticker": "KXNFLAFCSOUTH",
+            "before": 0,
+            "left": 0,
+            "charged": 1
+          },
+          {
+            "series_ticker": "KXNFLAFCWEST",
+            "before": 0,
+            "left": 0,
+            "charged": 1
+          },
+          {
+            "series_ticker": "KXNFLCPOTY",
+            "before": 0,
+            "left": 0,
+            "charged": 1
+          },
+          {
+            "series_ticker": "KXNFLMVP",
+            "before": 0,
+            "left": 0,
+            "charged": 1
+          },
+          {
+            "series_ticker": "KXNFLOPOTY",
+            "before": 0,
+            "left": 0,
+            "charged": 1
+          },
+          {
+            "series_ticker": "KXNFLOROTY",
+            "before": 0,
+            "left": 0,
+            "charged": 1
+          },
+          {
+            "series_ticker": "KXNHLWEST",
+            "before": 0,
+            "left": 0,
+            "charged": 1
+          },
+          {
+            "series_ticker": "KXPGARYDER",
+            "before": 0,
+            "left": 0,
+            "charged": 1
+          },
+          {
+            "series_ticker": "KXRATECUTCOUNT",
+            "before": 1,
+            "left": 0,
+            "charged": 1
+          },
+          {
+            "series_ticker": "KXTOURDEFRANCE",
+            "before": 0,
+            "left": 0,
+            "charged": 1
+          },
+          {
+            "series_ticker": "KXWWOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 1
+          }
+        ]
+      }
+    },
+    "s1": {
+      "delta_did": 0.0036973670003407873,
+      "delta_did_se": 0.01917939154057362,
+      "delta_did_ci_lo": -0.033894240419183506,
+      "delta_did_ci_hi": 0.041288974419865086,
+      "alpha_did": -0.19448562289238364,
+      "psi_untreated": -0.9999999987673412,
+      "delta_ever": 0.02137470303376305,
+      "n": 247372,
+      "n_clusters": 80031,
+      "n_treated_obs": 24097,
+      "n_control_obs": 223275,
+      "n_treated_series": 82,
+      "months": 57,
+      "used_wild_bootstrap": false,
+      "clean_controls": false,
+      "delta_ever_se": 0.01644546531067366,
+      "baseline": {
+        "charged_series": 82,
+        "series_with_prices_before": 35,
+        "charged_prices": 24097,
+        "charged_prices_from_those_series": 22769,
+        "share_from_those_series": 0.9448894053201643,
+        "baseline_prices": 3795,
+        "baseline_before_first_charge": 3795,
+        "baseline_after_leaving": 0,
+        "series_that_left": 0,
+        "never_charged_prices": 219480,
+        "by_series": [
+          {
+            "series_ticker": "KXPGATOUR",
+            "before": 1104,
+            "left": 0,
+            "charged": 2825
+          },
+          {
+            "series_ticker": "KXNBAGAME",
+            "before": 152,
+            "left": 0,
+            "charged": 2350
+          },
+          {
+            "series_ticker": "KXNFLSPREAD",
+            "before": 93,
+            "left": 0,
+            "charged": 2335
+          },
+          {
+            "series_ticker": "KXNFLTOTAL",
+            "before": 88,
+            "left": 0,
+            "charged": 1850
+          },
+          {
+            "series_ticker": "KXATPMATCH",
+            "before": 121,
+            "left": 0,
+            "charged": 1655
+          },
+          {
+            "series_ticker": "KXNCAAFGAME",
+            "before": 188,
+            "left": 0,
+            "charged": 1629
+          },
+          {
+            "series_ticker": "KXNHLGAME",
+            "before": 144,
+            "left": 0,
+            "charged": 1572
+          },
+          {
+            "series_ticker": "KXNASCARRACE",
+            "before": 39,
+            "left": 0,
+            "charged": 1514
+          },
+          {
+            "series_ticker": "KXWTAMATCH",
+            "before": 97,
+            "left": 0,
+            "charged": 1363
+          },
+          {
+            "series_ticker": "KXNFLANYTD",
+            "before": 192,
+            "left": 0,
+            "charged": 1350
+          },
+          {
+            "series_ticker": "KXEPLGAME",
+            "before": 106,
+            "left": 0,
+            "charged": 1039
+          },
+          {
+            "series_ticker": "KXNFLGAME",
+            "before": 0,
+            "left": 0,
+            "charged": 647
+          },
+          {
+            "series_ticker": "KXNFLFIRSTTD",
+            "before": 119,
+            "left": 0,
+            "charged": 570
+          },
+          {
+            "series_ticker": "KXUCLGAME",
+            "before": 27,
+            "left": 0,
+            "charged": 536
+          },
+          {
+            "series_ticker": "KXNFL2TD",
+            "before": 25,
+            "left": 0,
+            "charged": 379
+          },
+          {
+            "series_ticker": "KXF1RACE",
+            "before": 137,
+            "left": 0,
+            "charged": 300
+          },
+          {
+            "series_ticker": "KXAAAGASM",
+            "before": 35,
+            "left": 0,
+            "charged": 240
+          },
+          {
+            "series_ticker": "KXF1RACEPODIUM",
+            "before": 103,
+            "left": 0,
+            "charged": 220
+          },
+          {
+            "series_ticker": "KXLLM1",
+            "before": 43,
+            "left": 0,
+            "charged": 215
+          },
+          {
+            "series_ticker": "KXCPIYOY",
+            "before": 141,
+            "left": 0,
+            "charged": 157
+          },
+          {
+            "series_ticker": "KXPAYROLLS",
+            "before": 138,
+            "left": 0,
+            "charged": 146
+          },
+          {
+            "series_ticker": "KXTHEOPEN",
+            "before": 0,
+            "left": 0,
+            "charged": 122
+          },
+          {
+            "series_ticker": "KXCPI",
+            "before": 224,
+            "left": 0,
+            "charged": 104
+          },
+          {
+            "series_ticker": "KXU3",
+            "before": 169,
+            "left": 0,
+            "charged": 97
+          },
+          {
+            "series_ticker": "KXFED",
+            "before": 75,
+            "left": 0,
+            "charged": 96
+          },
+          {
+            "series_ticker": "KXPGA",
+            "before": 0,
+            "left": 0,
+            "charged": 66
+          },
+          {
+            "series_ticker": "KXUSOPEN",
+            "before": 0,
+            "left": 0,
+            "charged": 61
+          },
+          {
+            "series_ticker": "KXGDP",
+            "before": 77,
+            "left": 0,
+            "charged": 47
+          },
+          {
+            "series_ticker": "KXNFLMVP",
+            "before": 0,
+            "left": 0,
+            "charged": 46
+          },
+          {
+            "series_ticker": "KXFEDDECISION",
+            "before": 56,
+            "left": 0,
+            "charged": 45
+          },
+          {
+            "series_ticker": "KXNASDAQ100Y",
+            "before": 8,
+            "left": 0,
+            "charged": 45
+          },
+          {
+            "series_ticker": "KXNFLOPOTY",
+            "before": 0,
+            "left": 0,
+            "charged": 40
+          },
+          {
+            "series_ticker": "KXNFLOROTY",
+            "before": 0,
+            "left": 0,
+            "charged": 37
+          },
+          {
+            "series_ticker": "KXINDY500",
+            "before": 0,
+            "left": 0,
+            "charged": 34
+          },
+          {
+            "series_ticker": "KXNFLCOTY",
+            "before": 0,
+            "left": 0,
+            "charged": 33
+          },
+          {
+            "series_ticker": "KXNFLDPOTY",
+            "before": 0,
+            "left": 0,
+            "charged": 31
+          },
+          {
+            "series_ticker": "KXNFLDROTY",
+            "before": 0,
+            "left": 0,
+            "charged": 24
+          },
+          {
+            "series_ticker": "KXIPO",
+            "before": 0,
+            "left": 0,
+            "charged": 23
+          },
+          {
+            "series_ticker": "KXNFLCPOTY",
+            "before": 0,
+            "left": 0,
+            "charged": 23
+          },
+          {
+            "series_ticker": "KXINXY",
+            "before": 10,
+            "left": 0,
+            "charged": 20
+          },
+          {
+            "series_ticker": "KXBTCMAX125",
+            "before": 1,
+            "left": 0,
+            "charged": 16
+          },
+          {
+            "series_ticker": "KXEPLTOP4",
+            "before": 0,
+            "left": 0,
+            "charged": 16
+          },
+          {
+            "series_ticker": "KXNASCAR",
+            "before": 0,
+            "left": 0,
+            "charged": 16
+          },
+          {
+            "series_ticker": "KXEGGS",
+            "before": 2,
+            "left": 0,
+            "charged": 14
+          },
+          {
+            "series_ticker": "KXNBAFINALSMVP",
+            "before": 0,
+            "left": 0,
+            "charged": 12
+          },
+          {
+            "series_ticker": "KXRATECUTCOUNT",
+            "before": 1,
+            "left": 0,
+            "charged": 12
+          },
+          {
+            "series_ticker": "KXNBASERIES",
+            "before": 12,
+            "left": 0,
+            "charged": 10
+          },
+          {
+            "series_ticker": "KXNHLSERIES",
+            "before": 12,
+            "left": 0,
+            "charged": 10
+          },
+          {
+            "series_ticker": "KXEMMYCSERIES",
+            "before": 0,
+            "left": 0,
+            "charged": 9
+          },
+          {
+            "series_ticker": "KXEMMYDSERIES",
+            "before": 0,
+            "left": 0,
+            "charged": 8
+          },
+          {
+            "series_ticker": "KXEMMYCACTO",
+            "before": 0,
+            "left": 0,
+            "charged": 6
+          },
+          {
+            "series_ticker": "KXEMMYCACTR",
+            "before": 0,
+            "left": 0,
+            "charged": 6
+          },
+          {
+            "series_ticker": "KXEMMYDACTO",
+            "before": 0,
+            "left": 0,
+            "charged": 6
+          },
+          {
+            "series_ticker": "KXEMMYDACTR",
+            "before": 0,
+            "left": 0,
+            "charged": 6
+          },
+          {
+            "series_ticker": "KXTOURDEFRANCE",
+            "before": 0,
+            "left": 0,
+            "charged": 5
+          },
+          {
+            "series_ticker": "KXFOMEN",
+            "before": 28,
+            "left": 0,
+            "charged": 4
+          },
+          {
+            "series_ticker": "KXMLBHRDERBY",
+            "before": 0,
+            "left": 0,
+            "charged": 4
+          },
+          {
+            "series_ticker": "KXPGARYDER",
+            "before": 0,
+            "left": 0,
+            "charged": 3
+          },
+          {
+            "series_ticker": "KXCLUBWC",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXFOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXFOWOMEN",
+            "before": 26,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXFOWOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXMLB",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXMLBAL",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXMLBASGAME",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXNBAEAST",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXNCAAF",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXNCAAFACC",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXNCAAFB10",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXNCAAFB12",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXNCAAFSEC",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXNFLAFCCHAMP",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXNFLAFCSOUTH",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXNFLNFCCHAMP",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXNFLNFCSOUTH",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXNFLNFCWEST",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXSB",
+            "before": 2,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXUCL",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXUSOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXUSOWOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXWMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          },
+          {
+            "series_ticker": "KXWWOMENSINGLES",
+            "before": 0,
+            "left": 0,
+            "charged": 2
+          }
+        ]
+      }
+    }
+  },
+  "within_month_contrast": {
+    "all_prices": {
+      "delta_did": 0.002007431118195608,
+      "delta_did_se": 0.006261423713963127,
+      "delta_did_ci_lo": -0.01026495936117212,
+      "delta_did_ci_hi": 0.014279821597563337,
+      "n_treated_obs": 148646,
+      "n_control_obs": 1156051,
+      "n_treated_series": 98
+    },
+    "no_day_0": {
+      "delta_did": 0.015548662565679036,
+      "delta_did_se": 0.010472643418103535,
+      "delta_did_ci_lo": -0.0049777185338038925,
+      "delta_did_ci_hi": 0.03607504366516197,
+      "n_treated_obs": 118099,
+      "n_control_obs": 766673,
+      "n_treated_series": 98
+    },
+    "open_24h": {
+      "delta_did": 0.007539510315427105,
+      "delta_did_se": 0.01088405459301669,
+      "delta_did_ci_lo": -0.013793236686885608,
+      "delta_did_ci_hi": 0.028872257317739815,
+      "n_treated_obs": 20016,
+      "n_control_obs": 251805,
+      "n_treated_series": 76
+    },
+    "s1": {
+      "delta_did": 0.02438613126327841,
+      "delta_did_se": 0.010556632782084248,
+      "delta_did_ci_lo": 0.0036951310103932843,
+      "delta_did_ci_hi": 0.045077131516163535,
+      "n_treated_obs": 24097,
+      "n_control_obs": 219480,
+      "n_treated_series": 82
+    }
+  },
+  "printed_lists": {
+    "filters": "volume and duration only",
+    "markets_without_a_series": 0,
+    "first_list_alone": {
+      "closed_from": "2025-05-13",
+      "closed_before": "2025-06-05",
+      "markets": 2669,
+      "share_of_markets": 0.08130385912326714,
+      "share_of_volume": 0.4046877679722315
+    },
+    "first_two_lists": {
+      "closed_from": "2025-05-13",
+      "closed_before": "2025-07-08",
+      "markets": 7108,
+      "share_of_markets": 0.08019133370849747,
+      "share_of_volume": 0.6098980629299289
+    },
+    "through_17_sep": {
+      "closed_from": "2025-05-13",
+      "closed_before": "2025-09-18",
+      "markets": 18860,
+      "share_of_markets": 0.1441675503711559,
+      "share_of_volume": 0.6615180017862948
+    }
+  },
+  "series_after_last_list": 103
+}
