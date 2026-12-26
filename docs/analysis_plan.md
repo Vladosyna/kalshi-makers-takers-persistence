@@ -819,3 +819,57 @@ quotes that disagree is made checkable: on the sampled contracts that have both 
 two-sided price is compared with ψ from the midpoint, on the same draws. No quote had been analyzed
 when this was written; the download was still running. This adds no new estimate of the bias and no
 new rule.
+
+### Addendum 10 — the clean-controls fit is not a difference-in-differences (2026-12-26, UTC)
+
+**Status: a correction of a mislabeled estimator, not a new pass.** Addendum 9 was the last analysis
+pass, and this does not reopen it. The regression used below was written down in Addendum 3, before
+any later-period estimate, and has been in the code since. What changes is which of its two fits may
+be called an effect of the fee.
+
+**What is wrong.** `fit_did(clean_controls=True)` keeps a row only if its series is charged on the day
+the contract closed or is never charged at all. That drops every price a charged series has outside
+its fee period. With those rows gone, `Ever` and `Now` are the same column, so the code also omits the
+`Ever` terms. What is left is the slope of charged series minus the slope of never-charged series in
+the same months. Any permanent difference between the two groups is counted as an effect of the fee.
+Checked in `r2/did.py`, and in the numbers: on the repaired panel δ_E = −0.0127 and δ = +0.0145 in the
+full regression add up to +0.0019, and the clean-controls fit gives +0.0020. In the locked run they are
+−0.0130 and +0.0113, which add up to −0.0017, against −0.0016.
+
+Addendum 3 said that on disagreement the clean-controls estimate is the one reported. **We depart from
+that**, because the fit does not estimate the effect. It is called the **within-month contrast** from
+here on. The full regression, called TWFE in the code, is the difference-in-differences.
+
+**What this withdraws.** The headline fee estimate of the first version of the paper; reading rule 3 of
+Addendum 8 ("the fee result is the repaired clean-controls estimate") and rule 4 of Addendum 9. Both
+rules were applied as written, and their outcomes stay on record as statements about the contrast.
+
+**What is already known.**
+
+| Estimate, repaired panel | Value |
+|---|---|
+| TWFE, all prices | +0.0145 [−0.0106, +0.0397] |
+| Event study, mean after minus mean before | −0.0002 [−0.0446, +0.0443] |
+| Within-month contrast, all prices | +0.0020 [−0.0103, +0.0143] |
+| Within-month contrast, without lookback day 0 | +0.0155 [−0.0050, +0.0361] |
+| Within-month contrast, 24h after open | +0.0075 [−0.0138, +0.0289] |
+| Within-month contrast, S1 | +0.0244 [+0.0037, +0.0451] |
+
+**What is computed.** `fit_did(clean_controls=False)` on the repaired panel for the three other clocks:
+without lookback day 0, 24h after open, and S1. For each, δ and δ_E with standard errors, the number of
+rows that are charged, never charged, and from charged series while not charged (the baseline), and the
+number of series. The all-prices fit is rerun first and must return the known value.
+
+**How far the charged group is the same before and after.** δ_E is one term for all 98 series, so if the
+series that supply the baseline are not the ones that supply the charged prices, the change of mix among
+them enters δ. Reported for every clock: how many charged series have any price before their first charged
+one, what share of the charged prices comes from those series, and how the baseline rows split into those
+before the first charge and those after a series left the list. Descriptive, no rule attached.
+
+**Rule.** All values are reported. An effect of the fee may be claimed only if the TWFE interval excludes
+zero with the same sign on all four clocks. Otherwise the text is: the design does not show whether the
+fee changed the slope. The all-prices interval includes zero and is already known, so **the condition for a
+claim cannot be met**, and the three new fits can only show how far the estimate moves with the clock.
+
+`verdict_lock.json` keeps both fits under the names it was written with. Results go to
+`reports/r2/fee_baseline.json` and `.md`.
