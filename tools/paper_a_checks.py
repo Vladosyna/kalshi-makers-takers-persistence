@@ -42,8 +42,9 @@ PREPRINT_ONLY = "verdict_lock.decomposition.fee, quoted in the note on the repla
 # What may stand between the first author and the year: more names, nothing else.
 COAUTHORS = r"(?:,? (?:and )?(?:d')?[A-Z][\w'-]+)*(?:'s)?,? ?\(?"
 ID = r"(?:[ABC]?\d+(?:\.\d+)?|[ABC]\b)"
-# "Table 4", "Sections 1 and 5.1", "Tables 4, 6, 7 and C1 to C3"
-CROSSREF = rf"\b(Section|Table|Figure|Appendix)s? ({ID}(?:(?:, | and | to ){ID}(?![\d,]*\d))*)"
+# "Table 4", "Sections 1 and 5.1", "Tables 4, 6, 7 and C1 to C3". Not "their Tables 1
+# and 5", which are in another paper: no link to ours, and no check that ours exist.
+CROSSREF = rf"(?<!\b[Tt]heir )(?<!\b[Hh]is )\b(Section|Table|Figure|Appendix)s? ({ID}(?:(?:, | and | to ){ID}(?![\d,]*\d))*)"
 NUMBER = re.compile(r"\d[\d,]*\d(?:\.\d+)?|\d(?:\.\d+)?")
 
 
@@ -448,6 +449,7 @@ CONSTANTS: list[tuple[str, str]] = [
     (r"he reports 0\.008 \(0\.007\) before and 0\.043 \(0\.006\) after", CHECKED), (r"by the 39,711 contracts in his earlier sample", CHECKED),
     (r"a floor of \$10,000 lowers a related slope on Kalshi from 1\.06 to 0\.72, where 1 means", CHECKED),
     (r"against \+2\.6%", CHECKED), (r"Pooled, the slope is 0\.025 against 0\.034", CHECKED), (r"and -9\.64% in theirs", CHECKED),
+    (r"their Tables 1 and 5 speak against it", CHECKED),
     # cross-references and the like
     (CROSSREF, REF),
     (r"C52, C53, G13, G14", REF), (r"^#+ \d+(?:\.\d+)*\.? ", REF), (r"figure\d\.png", REF), (r"^\d\. ", REF),

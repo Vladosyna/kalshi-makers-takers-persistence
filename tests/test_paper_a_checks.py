@@ -1,5 +1,6 @@
 """The checks on Paper A must notice what they claim to notice."""
 
+import re
 import sys
 from pathlib import Path
 
@@ -50,6 +51,16 @@ def test_the_ssrn_sheet_carries_the_same_abstract():
 
 def test_the_anonymous_version_is_clean_too():
     assert checks.compare(paper_tex.anonymous(MD))["errors"] == []
+
+
+def test_tables_of_another_paper_are_not_linked_to_ours():
+    assert paper_tex.text("but their Tables 1 and 5 speak").count(r"\ref") == 0
+    assert paper_tex.text("but Tables 1 and 5 speak").count(r"\ref") == 2
+    assert "their Tables 1 and 5" in MD, "the sentence this test is about is gone"
+    for version in paper_tex.TEX.values():
+        tex = version.read_text(encoding="utf-8")
+        assert "their Tables 1 and 5" in tex
+        assert not re.findall(r"(?i)\b(?:their|his)\s+(?:section|table|figure|appendix)\w*[\s~]*\\ref", tex)
 
 
 def test_a_row_deleted_from_a_table_is_noticed():
