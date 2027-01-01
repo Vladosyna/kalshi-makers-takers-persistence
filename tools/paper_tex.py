@@ -187,7 +187,9 @@ def anonymous(md: str) -> str:
     cut(r"^\*This version replaces a paper posted.*\n")
     cut(r"^\*\*Vladyslav Yurchyna\*\*\nIndependent Researcher\nvlad\.yurchina@outlook\.com\n")
     cut(re.escape(f"are public at {REPOSITORY}."), "are public. The address is withheld for review. "
-        "An anonymous copy of the code, the results and the prices is supplied with the submission.")
+        "An anonymous copy of the code and the results is supplied with the submission. The prices come from Kalshi's public "
+        "interface. Kalshi's Developer Agreement requires written permission to share them, which we have requested. Until it is "
+        "given, the copy contains the code that collects the prices and not the prices themselves.")
     cut(r"^\*\*Keywords:\*\* .*$", f"**Keywords:** {JOURNAL_KEYWORDS}")
     left = [w for w in IDENTIFYING if w.lower() in md.lower()]
     if left:

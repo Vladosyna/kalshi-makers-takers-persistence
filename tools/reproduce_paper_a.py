@@ -4,8 +4,11 @@
     python tools/reproduce_paper_a.py --part b1    # one part
     python tools/reproduce_paper_a.py --list
 
-Starts from data/*.parquet: one row per contract and moment, already read off the
-trade tape. Nothing is fetched and nothing is written. Each part calls the function
+Starts from the files in PRICES: one row per contract and moment, already read off the
+trade tape. They are Kalshi's data and not handed out. How to collect them is in the
+README of the reviewers' archive (in the repository: tools/review_archive_readme.md).
+Without them this stops and names the missing ones.
+Nothing is fetched and nothing is written. Each part calls the function
 that produced the stored result and prints the largest absolute difference between the
 two, over every number in it. The bootstraps are seeded, so the difference should be
 rounding error.
@@ -38,6 +41,7 @@ import run_third_pass as third
 from kalshi_mt.r1.regression import fit_mz_regression
 from kalshi_mt.util import PROJECT_ROOT
 
+PRICES = [v2.PANEL, v2.PANEL_24H, v2.CATALOG, second.TIMING, second.CONTRACTS, second.PRICES, third.CONTRACTS, third.PRICES, third.QUOTES]
 TOLERANCE = 1e-6  # far below the last digit the paper prints
 
 
@@ -94,6 +98,11 @@ def main() -> int:
     if "--list" in sys.argv:
         print("\n".join(p for stage in STAGES for p in stage))
         return 0
+    missing = [p.relative_to(PROJECT_ROOT).as_posix() for p in PRICES if not p.exists()]
+    if missing:
+        print("This recomputes the results from prices, and these files are not here:\n  " + "\n  ".join(missing)
+              + "\nThe section \"Collect the prices\" of the reviewers' README says how to make them.")
+        return 2
     if "--part" in sys.argv:
         name, t0 = sys.argv[sys.argv.index("--part") + 1], time.time()
         gap = run_part(name)

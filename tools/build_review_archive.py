@@ -1,6 +1,13 @@
 """Build the anonymous archive of code and data for the journal's reviewers.
 
-    python tools/build_review_archive.py     # writes dist/review_archive.zip
+    python tools/build_review_archive.py                  # dist/review_archive.zip, without prices
+    python tools/build_review_archive.py --with-prices    # dist/review_archive_with_prices.zip
+
+**The prices stay out by default.** Kalshi's Developer Agreement (v1.1, section 3.1) lets
+nobody share data from its interface without written permission. It was asked for on
+1 January 2027. --with-prices is for the day it is given. That archive has its own name, so
+that it cannot be sent by mistake, and the journal version then needs another sentence on
+the prices (paper_tex.anonymous), which the script says.
 
 The repository carries the author's name, its address and its history, so reviewers of
 a double-anonymised journal cannot be sent there. This copies what Paper A rests on, and
@@ -37,7 +44,7 @@ import polars as pl
 
 import paper_tex
 
-OUT = ROOT / "dist" / "review_archive.zip"
+OUT = {False: ROOT / "dist" / "review_archive.zip", True: ROOT / "dist" / "review_archive_with_prices.zip"}
 TOP = "review_archive"
 README = ROOT / "tools" / "review_archive_readme.md"
 MANUSCRIPT = "reports/final/paper_a_composition.md"
@@ -55,7 +62,7 @@ TRACKED = [
 ]
 # These test the repository's own documents, which are not in the archive. The last one names the author.
 LEFT_OUT = ["tests/test_doc_links.py", "tests/test_paper_a_checks.py", "tests/test_review_archive.py"]
-# Not in git: read off the trade tape and the public interface, one row per contract and moment.
+# Kalshi's data, not in git and only in the archive built --with-prices: one row per contract and moment.
 DATA = [
     "pooled_panel.parquet", "panel_24h_before_close.parquet", "market_timing.parquet", "series_fee_catalog.json",
     "second_pass/contracts.parquet", "second_pass/clock_prices.parquet", "third_pass/contracts.parquet", "third_pass/prices.parquet",
@@ -141,16 +148,27 @@ def traces(name: str, content: bytes, commits: set[str]) -> list[str]:
     return bad + [f"{name}: commit {m}" for m in re.findall(r"\b[0-9a-f]{7,40}\b", text) if m[:7] in commits]
 
 
-def collect() -> dict[str, bytes]:
-    if git("rev-parse", "--is-shallow-repository") != ["false"]:
-        raise SystemExit("a shallow clone does not know all commit ids, so they could not be removed")
-    commits = {c[:7] for c in git("rev-list", "--all")}
+def readme(with_prices: bool) -> str:
+    """The template without the passages that are for the other archive."""
+    other = "without prices" if with_prices else "with prices"
+    text = re.sub(rf"(?s)<!-- {other} -->\n.*?<!-- end -->\n", "", README.read_text(encoding="utf-8"))
+    return re.sub(r"<!-- (?:with prices|without prices|end) -->\n", "", text)
+
+
+def wanted(with_prices: bool) -> list[str]:
     names = [f for f in git("ls-files") if any(fnmatch(f, p) for p in TRACKED) and f not in LEFT_OUT]
     unused = [p for p in TRACKED if not any(fnmatch(f, p) for f in names)]
     if unused:
         raise SystemExit(f"on the list but not in git: {unused}")
-    files = {"README.md": README.read_text(encoding="utf-8").encode()}
-    for name in [*names, *(f"data/{d}" for d in DATA)]:
+    return [*names, *(f"data/{d}" for d in DATA if with_prices)]
+
+
+def collect(with_prices: bool) -> dict[str, bytes]:
+    if git("rev-parse", "--is-shallow-repository") != ["false"]:
+        raise SystemExit("a shallow clone does not know all commit ids, so they could not be removed")
+    commits = {c[:7] for c in git("rev-list", "--all")}
+    files = {"README.md": readme(with_prices).encode()}
+    for name in wanted(with_prices):
         content = (ROOT / name).read_bytes()
         if Path(name).suffix in TEXT:
             content = anonymised(name, content.decode("utf-8").replace("\r\n", "\n"), commits).encode()
@@ -174,6 +192,10 @@ def write(files: dict[str, bytes], out: Path) -> str:
 
 
 if __name__ == "__main__":
-    found = collect()
-    digest = write(found, OUT)
-    print(f"written {OUT.relative_to(ROOT).as_posix()}: {len(found)} files, {OUT.stat().st_size / 1e6:.1f} MB\nsha256 {digest}")
+    prices = "--with-prices" in sys.argv
+    found, out = collect(prices), OUT[prices]
+    digest = write(found, out)
+    print(f"written {out.relative_to(ROOT).as_posix()}: {len(found)} files, {out.stat().st_size / 1e6:.1f} MB\nsha256 {digest}")
+    if prices and b"not the prices themselves" in found[MANUSCRIPT]:
+        print("NOT READY TO SEND: the manuscript in it still says that the prices are held back. "
+              "Change that sentence in paper_tex.anonymous(), build the PDF, then run this again.")

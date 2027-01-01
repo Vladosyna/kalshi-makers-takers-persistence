@@ -19,6 +19,32 @@ def read(name: str) -> str:
     return (archive.ROOT / name).read_text(encoding="utf-8")
 
 
+def test_prices_are_in_the_archive_only_when_asked_for():
+    """Kalshi's agreement: no data to others without written permission."""
+    without, full = archive.wanted(False), archive.wanted(True)
+    assert without == NAMES and not [n for n in without if n.endswith(".parquet") or "series_fee_catalog.json" in n]
+    assert sorted(set(full) - set(without)) == sorted(f"data/{d}" for d in archive.DATA) and len(archive.DATA) == 10
+    assert archive.OUT[False] != archive.OUT[True]
+
+
+def test_the_tool_that_recomputes_knows_which_prices_it_needs():
+    import reproduce_paper_a as tool
+    needed = {p.relative_to(archive.ROOT / "data").as_posix() for p in tool.PRICES}
+    assert set(archive.DATA) - needed == {"third_pass/quote_sample.parquet"}  # read only when the quotes are fetched
+    assert needed < set(archive.DATA)
+
+
+@pytest.mark.parametrize("with_prices", [False, True])
+def test_the_readme_fits_the_archive(with_prices):
+    text = archive.readme(with_prices)
+    assert "<!--" not in text and "\n\n\n" not in text
+    assert ("**The prices are not in this copy.**" in text) is not with_prices
+    assert ("are included for review" in text) is with_prices
+    assert all(f"`{d}`" in text for d in archive.DATA)
+    assert set(archive.re.findall(r"tools/\w+\.py", text)) <= set(NAMES)
+    assert archive.traces("README.md", text.encode(), COMMITS) == []
+
+
 def test_every_file_on_the_list_comes_out_clean():
     texts = [n for n in NAMES if Path(n).suffix in archive.TEXT]
     assert len(texts) > 100

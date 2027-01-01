@@ -199,7 +199,7 @@ original authors about the maker-return divergence.
 | Trade tape | **376,760,957 fills**, 62 monthly partitions, 12.4 GB |
 | R1 window (2021 → 2025-04) | 33,222 contracts, 10,061 events, 124,732 Yes prices |
 | R2 window (2025-05 → 2026-06) | 391,427 in-scope markets, all taped |
-| Tests | **524 passing**, no network required |
+| Tests | **529 passing**, no network required |
 | Manuscript checks | Paper A: every table cell and every number in the text; Paper B: 35 figures; quotations; LaTeX structure; both PDFs |
 
 All ten phases of the engineering brief are implemented: step-zero access gate,
@@ -217,7 +217,7 @@ Requirements: Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 ```bash
 git clone https://github.com/Vladosyna/kalshi-makers-takers-persistence && cd kalshi-makers-takers-persistence
 uv sync
-uv run pytest                # 524 tests, no network required
+uv run pytest                # 529 tests, no network required
 uv run ruff check .
 uv run kmt --help
 uv run kmt step-zero         # hard gate -- re-verify before any fresh fetch
@@ -305,11 +305,15 @@ for anonymous review. The figures are drawn from the result files by
 
 `tools/reproduce_paper_a.py` recomputes the results of Paper A from the prices read off
 the tape, without the tape or the database, and prints the largest difference to the
-stored files. It needs the cached panels in `data/`, which are not in git.
+stored files. It needs ten cached files in `data/`, which are not in git: they are Kalshi's
+data, and Kalshi's Developer Agreement (v1.1, section 3.1) requires written permission to
+share them. Permission was asked for on 1 January 2027. The commands that collect them are
+in [`review_archive_readme.md`](tools/review_archive_readme.md).
 
-`tools/build_review_archive.py` packs those panels with the code, the plan and the result
+`tools/build_review_archive.py` packs the code, the plan and the result
 files into `dist/review_archive.zip` for the journal's reviewers, who must not see this
-address: the journal reviews double-anonymised and asks for code and data. The archive
+address: the journal reviews double-anonymised and asks for code and data. The ten files
+of prices stay out; `--with-prices` puts them in, for the day Kalshi agrees. The archive
 leaves out the author's name, this repository's address, its commit ids and the number of
 the SSRN version, and is not written if any of them is found in it. What it holds, and what
 was changed for review, is in
@@ -533,7 +537,7 @@ configured to restart unattended overnight.
 ```
 src/kalshi_mt/      the package: fetch, store, r1, r2, r3, fees, control, report
 tools/              one-shot measurements, provenance builders, manuscript checks
-tests/              524 tests, no network
+tests/              529 tests, no network
 docs/
   analysis_plan.md          R2 equations, thresholds, verdict vocabulary, and six
                             dated addenda -- committed before any R2 estimate

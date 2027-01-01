@@ -5,7 +5,8 @@ order it asks. The paper itself is `paper_a_composition.md`; this file is not pa
 of it. The first version was posted as SSRN 7364100 on 29 August 2026 under the
 title "Composition Shift and the Measurement of Bias in a Growing Prediction
 Market". Its main result is withdrawn, and the new PDF says so on its first page.
-The sheet for that version is in the git history (c15e020).
+The sheet for that version is in the git history (c15e020). The revised version was
+posted under the same number on 1 January 2027.
 
 ## Title
 
@@ -105,16 +106,31 @@ that appearing in a working paper series does not disqualify a paper.
 
 ## The journal: International Journal of Forecasting
 
+**To be submitted by 8 January 2027.**
+
+**The prices are not supplied until Kalshi agrees.** Kalshi's [Developer Agreement](https://kalshi.com/developer-agreement) v1.1,
+section 3.1, allows nobody to share data from its interface without written permission (read on 2027-01-01). The author asked for it in a
+letter to research@kalshi.com on 2027-01-01. The letter that was sent is not the earlier draft `dist/letter_to_kalshi.md`. No answer has come yet.
+
+- The archive for the reviewers is built without the ten files of prices. They get the code, the results and the commands that collect
+  the prices. `paper_a_checks.py` and the tests run without prices, `reproduce_paper_a.py` does not.
+- The journal version says so, in a sentence that `paper_tex.anonymous()` puts in. The preprint never said that prices are supplied and is unchanged.
+- If Kalshi agrees: change that sentence, build the PDF, then run `build_review_archive.py --with-prices`. It writes
+  `dist/review_archive_with_prices.zip`, and says when the sentence has not been changed yet. Permission to show the prices to
+  reviewers is not yet permission to publish them: the journal posts the data of accepted papers.
+- Ruled out: sending the prices with a request to keep them private. The agreement speaks of any third party, and reviewers are one.
+
 From the [guide for authors](https://www.sciencedirect.com/journal/international-journal-of-forecasting/publish/guide-for-authors),
 read in full in a browser on 2027-01-01:
 
 - **Review is double-anonymised.** The journal gets `paper_a_composition_journal.pdf`, which has no author, e-mail,
   repository address, note on the replaced version or SSRN number. It speaks of "an earlier draft" and not of a first version.
-  The cover letter to the editor says that a version was posted on SSRN, that its main result is withdrawn, and why.
+  The cover letter to the editor has to say that a version was posted on SSRN, that its main result is withdrawn, and why.
 - **The abstract has 100 to 150 words.** It has 149. The tests fail if it leaves that range.
 - **Data are expected with the submission**, or instructions for getting them. Code is encouraged, not required. After acceptance
-  the data are posted on the journal's website, so the prices read off Kalshi's interface would become public.
-- **No size limit is given for supplementary files.** For video the guide prefers at most 150 MB a file. The archive has 59 MB.
+  the data are posted on the journal's website, so the prices read off Kalshi's interface would become public. Until Kalshi agrees we
+  give the instructions, see above.
+- **No size limit is given for supplementary files.** For video the guide prefers at most 150 MB a file. The archive has 5 MB, with prices 59 MB.
 
 Done on 2027-01-01, from the same guide:
 
@@ -140,7 +156,7 @@ From [the editor's page](https://pierrepinson.com/ijf.html), read on 2027-01-01:
 - **Code and data come with an empirical paper**, to be published as an online supplement. The page does not say at what
   stage, does not mention anonymity of the supplement or a size limit, and says nothing on preprints.
 - The repository carries the author's name, so reviewers get `review_archive.zip` instead. `python tools/build_review_archive.py`
-  builds it into `dist/`, which is not in git. What it holds and what was taken out is in its own README.
+  builds it into `dist/`, which is not in git, without the prices. What it holds and what was taken out is in its own README.
   The journal version says that such a copy is supplied, so it has to be attached. Build it again after any change to the manuscript.
 - Figures are wanted as PDF or EPS. Both exist as PDF in `reports/final/figures/`.
 

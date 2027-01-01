@@ -73,6 +73,14 @@ def test_the_reference_list_keeps_to_the_style_of_the_journal():
         assert ("arXiv:" in e or "SSRN Working Paper" in e) <= ("https://doi.org/10." in e), e
 
 
+def test_the_journal_version_says_that_the_prices_are_held_back():
+    text = paper_tex.anonymous(MD)
+    assert ("An anonymous copy of the code and the results is supplied with the submission. The prices come from Kalshi's public interface. "
+            "Kalshi's Developer Agreement requires written permission to share them, which we have requested. Until it is given, the copy "
+            "contains the code that collects the prices and not the prices themselves. The repository contains no code that places orders.") in text
+    assert "Developer Agreement" not in MD
+
+
 def test_each_version_has_its_own_keywords():
     here = ["prediction markets", "favorite--longshot bias", "forecast evaluation", "calibration", "microstructure noise", "composition effects"]
     there = ["probability forecasting", "evaluating forecasts", "calibration", "decomposition", "financial markets", "market microstructure"]
