@@ -12,7 +12,7 @@ vlad.yurchina@outlook.com
 
 ## Abstract
 
-Tests for bias in prediction markets need a price for each contract and a pool of contracts. On a fast-growing venue those choices can decide the result. We estimate the favorite–longshot slope on 424,646 Kalshi contracts under seven rules for reading the price. For contracts closed before May 2025 it is +0.025 on the usual sample and −0.028 a day after opening, both distinguishable from zero. Final trades give a positive slope mechanically: most come once the outcome is clear, and prices stop at 1 and 99 cents. Early trades give a negative one, partly from bid–ask bounce. Sports went from 4% to 57% of prices, and the contribution of composition is not identified. Read literally, the same data say that the bias persisted, strengthened, appeared or was never there. The effect of Kalshi's 2025 maker fee is too imprecise to sign. Studies should state price, moment and mix.
+Tests for bias in prediction markets need a price for each contract and a pool of contracts. On a fast-growing venue those choices can decide the result. We estimate the favorite–longshot slope on 424,646 Kalshi contracts under seven rules for reading the price. For contracts closed before May 2025 it is +0.025 on the usual sample and −0.028 a day after opening, both distinguishable from zero. Final trades give a positive slope mechanically: most come once the outcome is clear, but prices rarely pass 1 or 99 cents. Early trades give a negative one, partly from bid–ask bounce. Sports went from 4% to 57% of prices, and the contribution of composition is not identified. Read literally, the same data say that the bias persisted, strengthened, appeared or was never there. The effect of Kalshi's 2025 maker fee is too imprecise to sign. Studies should state price, moment and mix.
 
 **Keywords:** prediction markets, favorite–longshot bias, forecast evaluation, calibration, microstructure noise, composition effects
 **JEL:** C52, C53, G13, G14
@@ -31,7 +31,7 @@ We make that comparison on 424,646 contracts under seven rules for when the pric
 
 **The sign of the slope depends on the clock.** For contracts that closed before May 2025, the slope is +0.025 on the sample used in earlier work, which takes the final trade and prices from up to ten days before it. It is −0.028 for the last trade 24 hours after the contract opened. Both intervals exclude zero. The change is not caused by different contracts: on the same 26,444 contracts, the slope is −0.028 a day after opening and +0.030 at the final trade.
 
-**Part of this is measurement.** Final trades are mostly made when the outcome is no longer in doubt, and since a price cannot go beyond 1 or 99 cents, they produce a positive slope mechanically. Prices from early in a contract's life are mostly trades at the bid or the ask, and that noise produces a negative slope. When we replace early last trades with quoted midpoints, on a sample of contracts quoted on both sides, no bias in either direction is distinguishable from zero.
+**Part of this is measurement.** Final trades are mostly made when the outcome is no longer in doubt, and since prices rarely go beyond 1 or 99 cents, such trades produce a positive slope mechanically. Prices from early in a contract's life are mostly trades at the bid or the ask, and that noise produces a negative slope. When we replace early last trades with quoted midpoints, on a sample of contracts quoted on both sides, no bias in either direction is distinguishable from zero.
 
 **The mix cannot be separated out with one number.** Sports had a steep slope when it was 4% of the sample and almost none when it was 57%. Valued at the earlier slopes, the change in the mix raised the overall slope; valued at the later ones, it lowered it. Any statement that a given percentage of the change is composition depends on a choice that the data do not make.
 
@@ -101,7 +101,7 @@ Suppose the outcome is known and the contract still trades. The price will stand
 
 $$ \psi = \frac{0.02}{0.98} = +0.0204 . $$
 
-This is a favorite–longshot bias produced entirely by the minimum price increment. Nobody's beliefs are biased.
+This is a favorite–longshot bias produced entirely by the minimum price increment. Nobody's beliefs are biased. In the earlier period no price lies beyond 1 or 99 cents. Later some markets trade in steps of a tenth of a cent, and 2.9% of final trades lie beyond those limits. For these the mechanical value is smaller.
 
 ### 4.4 What a noisy price does to the slope
 

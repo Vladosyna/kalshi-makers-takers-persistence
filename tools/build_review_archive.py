@@ -12,6 +12,7 @@ Three things are done to the copy, and the archive's README says so to the reade
 2. Text files go through RULES (names, addresses, commit ids, a local path, other
    projects) and EDITS (single passages, each of which must match exactly once).
 3. Addendum 5 of the plan, which is about how and where the work is published, is cut.
+   Nothing in the archive may say that a version of the paper is already public.
 
 Then every file is searched for what must not be there, and the archive is written only
 if nothing is found. Dates inside the zip are fixed, so the same input gives the same file.
@@ -21,6 +22,7 @@ What no search can find is a reader who looks the title up: the preprint is publ
 from __future__ import annotations
 
 import hashlib
+import io
 import re
 import subprocess
 import sys
@@ -30,6 +32,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+
+import polars as pl
 
 import paper_tex
 
@@ -64,14 +68,17 @@ RULES: list[tuple[str, str]] = [
     (r"D:\\\\Papers\\\\Kalshi replication lab\\\\", ""), (r" \(\"[^\"\n]*[\u0400-\u04ff][^\"\n]*\"\)", ""),
     (r"[Tt]he sibling (?:forecast )?lab's", "another project's"), (r"\bsibling lab's", "another project's"), (r"\bthat lab's", "that project's"),
     (r"\bthe lab's live", "another project's live"),
-    (r"the first version of\s+(?:the paper|Paper A)", "an earlier draft"), (r"\b[Pp]aper A\b", "the paper"), (r"\bthe SSRN text\b", "the abstract"),
+    (r"the first version of (?:the paper|Paper A)", "an earlier draft"), (r"\b[Pp]aper A\b", "the paper"), (r"\bthe SSRN text\b", "the abstract"),
 ]
+# A phrase may be broken by a line end, in a comment also by the sign that opens the next line.
+BREAK = r"(?:[ \t]*\n[ \t]*(?:#|--|>)?[ \t]*| )"
+RULES = [(pattern.replace(" ", BREAK), new) for pattern, new in RULES]
 # Passages that only make sense beside the posted version. Each must match once.
 EDITS: dict[str, list[tuple[str, str]]] = {
     "LICENSE": [(r"Copyright \(c\) 2026 .*", "Copyright (c) 2026 The author")],
     "docs/analysis_plan.md": [
         (r"(?s)### Addendum 5 —.*?(?=### Addendum 6 —)",
-         "### Addendum 5 — withheld for review\n\nIt is about how and where the work is published. It changes no specification, threshold or verdict.\n\n"),
+         "### Addendum 5 — withheld for review\n\nIt is about submission. It changes no specification, threshold or verdict.\n\n"),
         (r" — the same append-only discipline the sibling lab's `docs/pre_analysis_plan\.md` follows", ""),
         (r"the composition result is wrong as published, and is recomputed", "the composition result is wrong as drafted, and is recomputed"),
         (r"written knowing the published result is wrong", "written knowing the earlier result is wrong"),
@@ -79,20 +86,26 @@ EDITS: dict[str, list[tuple[str, str]]] = {
         (r"\| \"aggregate\", as published \|", '| "aggregate", as drafted |'), (r"The published total has the wrong sign", "The earlier total has the wrong sign"),
         (r"the published −0\.0033", "the earlier −0.0033"),
     ],
+    "tests/test_r2_decomposition_v2.py": [(r"wrong sign, as in the published result", "wrong sign, as in the earlier result")],
     "src/kalshi_mt/r2/did.py": [(r"the first version of\n", "an earlier draft of\n")],
     "tools/run_decomposition_v2.py": [(r"published result was already known to be wrong", "earlier result was already known to be wrong"),
                                       (r"the published total said it rose", "the earlier total said it rose"), (r'against a published "aggregate"', 'against an earlier "aggregate"'),
                                       (r"the README and the SSRN abstract rest on it", "the README and the abstract rest on it")],
     "tools/paper_a_checks.py": [
-        (r'(?m)^# The source of a number that stands only in the preprint.*\n', ""), (r'(?m)^PREPRINT_ONLY = .*$', 'PREPRINT_ONLY = "verdict_lock.decomposition.fee, not in the anonymous text"'),
+        (r'(?m)^# The source of a number that stands only in the preprint.*\n', ""), (r'(?m)^PREPRINT_ONLY = .*\n', ""), (r"(?m)^ +add\(.*, PREPRINT_ONLY\)\n", ""),
+        (r' and not \(source == PREPRINT_ONLY and "This version replaces" not in md\)', ""),
         (r" The author looked up the\n# SSRN number of the replaced version the same day\.", ""), (r', \(r"SSRN 7364100", CHECKED\)', ""),
         (r"\|\\b29 August 2026\\b", ""), (r"plan committed, first version posted, December passes", "plan committed, December passes"),
     ],
 }
 # What must not be left, in any text file. Commit ids are added from the repository itself.
 FORBIDDEN = [*map(re.escape, paper_tex.IDENTIFYING), r"yurch", r"\bvlad\b", r"gmail", r"forecast.lab", r"sibling lab", r"D:\\+Papers", r"C:\\+Users", r"replication lab",
-             r"Composition Shift and the", r"first version of (?:the|this) paper", r"Paper [AB]\b", r"29 August|August 29|2026-08-29", r"preprint(?!_only)", r"[\u0400-\u04ff]", r"chengdu"]
-RAW = [w.encode(e) for w in ("Yurchyna", "yurchina", "Vladyslav", "Vladosyna", "Kalshi replication lab", "\\Vlad\\", "/Vlad/", "7364100") for e in ("utf-8", "utf-16-le")]
+             r"Composition Shift and the", r"first version of (?:the|this) paper", r"Paper [AB]\b", r"29 August|August 29|2026-08-29", r"preprint", r"this version replaces", r"[\u0400-\u04ff]", r"chengdu",
+             r"SSRN(?!,? (?:Working Paper )?(?:7217640|7658058)\b)",  # other than the two papers cited by number
+             r"as in the published result", r"\b(?:we|was|been|already) posted\b"]
+WORDS = ("Yurchyna", "yurchina", "Vladyslav", "Vladosyna", "Kalshi replication lab", "\\Vlad\\", "/Vlad/", "7364100")
+RAW = [w.encode(e) for w in WORDS for e in ("utf-8", "utf-16-le")]
+NAMES = re.compile("|".join(map(re.escape, WORDS)), re.I)
 
 
 def git(*args: str) -> list[str]:
@@ -117,9 +130,13 @@ def anonymised(name: str, text: str, commits: set[str]) -> str:
 
 def traces(name: str, content: bytes, commits: set[str]) -> list[str]:
     """What is left that could name the author."""
+    if name.endswith(".parquet"):  # compressed, so the bytes show nothing: read the text columns
+        table = pl.read_parquet(io.BytesIO(content))
+        cells = (v for c, t in table.schema.items() if t == pl.String for v in table[c].unique().drop_nulls())
+        return [f"{name}: {v!r}" for v in cells if NAMES.search(v)]
     if Path(name).suffix not in TEXT:
         return [f"{name}: {w!r}" for w in RAW if w in content]
-    text = content.decode("utf-8")
+    text = re.sub(BREAK, " ", content.decode("utf-8"))  # so that a phrase cannot hide in a line end
     bad = [f"{name}: {m.group(0)!r} in {text[max(0, m.start() - 50):m.end() + 50]!r}" for p in FORBIDDEN for m in re.finditer(p, text, re.I)]
     return bad + [f"{name}: commit {m}" for m in re.findall(r"\b[0-9a-f]{7,40}\b", text) if m[:7] in commits]
 

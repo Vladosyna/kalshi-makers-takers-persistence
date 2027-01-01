@@ -295,6 +295,10 @@ def statements(r: Results) -> list[tuple[str, str]]:
     skipped = [g for rule in ("skip_if_no_trade_that_et_day", "skip_if_no_trade_in_24h")
                for g in r.sample["lookback_earlier_period"][rule]["gap_share_by_day"][1:10]]
     assert max(bdw["gap_share_by_day"]) < 0.01
+    early, late = r.sample["grid"]["earlier_period"], r.sample["grid"]["later_period"]
+    assert early["beyond_1_and_99_cents"] == 0 and (early["final_trades"], late["final_trades"]) == (n_pre, n_post)
+    add(f"In the earlier period no price lies beyond 1 or 99 cents. Later some markets trade in steps of a tenth of a cent, and "
+        f"{pct(late['final_trades_beyond'] / late['final_trades'], 1)} of final trades lie beyond", "sample_checks.grid")
     add(f"fewer than 1% have no price on that day. In our data skipping would leave {pct(min(skipped))} to {pct(max(skipped))} without one", "sample_checks")
     # 5.1
     add(f"the standard sample gives {est(std['psi_pre'])}", "decomposition_v2")
@@ -419,7 +423,7 @@ CONSTANTS: list[tuple[str, str]] = [
     (r"prior days 1-10|Prior days 1-10|\| up to 11 \| no, counts|\| up to 10 \| no$", SETTING), (r"95% interval", SETTING), (r"95% intervals", SETTING),
     (r"at most 10 cents", SETTING), (r"between 5 and 95 cents", SETTING), (r"within two cents of 0 (?:or|and) 100", SETTING),
     (r"at or below 2c, or at or above 98c|50 cents or more", SETTING), (r"at least 1% in either period", SETTING),
-    (r"beyond 1 or 99 cents|stop at 1 and 99 cents", SETTING), (r"(?:under|fewer than) 50 events|prices from 5c to 95c", SETTING), (r"\| 1 \| (?:no|partly|yes)$", SETTING),
+    (r"(?:beyond|pass) 1 or 99 cents", SETTING), (r"(?:under|fewer than) 50 events|prices from 5c to 95c", SETTING), (r"\| 1 \| (?:no|partly|yes)$", SETTING),
     (r"equal to 1 if the event happens and 0 if not", ARITH), (r"24 hours after opening for 10,000", SETTING),
     # derivations in Section 4 and Appendix A; recomputed in arithmetic() below
     (r"99 cents if the event happened and 1 cent if it did not", ARITH), (r"is \+1 cent at the high price and -1 cent", ARITH),

@@ -34,9 +34,25 @@ def test_the_files_that_name_the_author_are_not_on_the_list():
 
 @pytest.mark.parametrize("text", [
     "by Vladyslav", "see https://github.com/Vladosyna/x", "SSRN 7364100", "pushed (125eefb) first", r'"D:\\Papers\\x"', "the first version of this paper", "время",
+    "the README and the\nSSRN text", "# the sibling\n# lab", "SSRN 1234567", "PREPRINT_ONLY",
 ])
 def test_a_trace_is_found(text):
     assert archive.traces("a.md", text.encode(), COMMITS)
+
+
+def test_a_phrase_broken_by_a_line_end_is_replaced():
+    assert archive.anonymised("x.md", "the README and the\nSSRN text are", COMMITS) == "the README and the abstract are"
+    assert archive.anonymised("x.py", "# as the sibling\n    # lab's log", COMMITS) == "# as another project's log"
+
+
+def test_a_name_inside_a_compressed_price_file_is_found():
+    buffer = archive.io.BytesIO()
+    archive.pl.DataFrame({"ticker": ["KXA", "D:/x/Vladyslav"], "price": [0.5, 0.5]}).write_parquet(buffer)
+    assert len(archive.traces("a.parquet", buffer.getvalue(), COMMITS)) == 1
+
+
+def test_cited_working_papers_may_keep_their_numbers():
+    assert archive.traces("x.md", b"Shah (2026, SSRN\n7658058), SSRN Working Paper 7217640.", COMMITS) == []
 
 
 def test_a_commit_id_is_withheld_and_another_number_is_kept():

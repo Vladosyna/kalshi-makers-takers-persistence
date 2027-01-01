@@ -3,8 +3,7 @@
 The manuscript of 26 December 2026 was read against the code, the plan and the result files. The numbers matched their sources,
 but 23 sentences around them did not say what the code does. Two more errors, 24 and 25, turned up when the numbers quoted from
 other papers were read at the source. The author corrected the text on 1 January 2027, and each entry was then checked again in the
-new version. **All 25 are fixed.** Entry 20 took two attempts. The new text drew three smaller objections, also fixed, and one that
-is open: part E.
+new version. **All 25 are fixed.** Entry 20 took two attempts. The new text drew four smaller objections, also fixed: part E.
 
 ## A. Had to change
 
@@ -122,4 +121,5 @@ trade count of Becker. What the other cited papers are said to find was not chec
 - **"A price cannot go beyond 1 or 99 cents"** (1; similar in the abstract and 4.3). True of every price before May 2025. In the later period 22,771 of
   1,205,713 prices (1.9%) and 11,236 of 391,424 final trades (2.9%) lie outside, because some markets trade in steps of a tenth of a cent. Most closed
   in May and June 2026. It does not touch a result: the slope of final trades at the edge is +0.020 with these prices and without them.
-  Counts: `grid` in `reports/r1/sample_checks.json`. **Open.** "Almost never goes beyond" would be enough.
+  Counts: `grid` in `reports/r1/sample_checks.json`. **Fixed.** The abstract and Section 1 say "rarely". Section 4.3 gives the 2.9%, says that no earlier
+  price lies outside, and that the mechanical value is smaller for these. `tools/paper_a_checks.py` takes both from `grid`.

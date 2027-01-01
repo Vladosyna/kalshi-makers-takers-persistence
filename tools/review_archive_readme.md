@@ -27,6 +27,7 @@ zero up to rounding. No reported number uses it. `--list` names the parts, `--pa
 | Section 3, slopes by year | `reports/r1/r1_report.json` | `by_year` |
 | Section 3, returns of makers and takers | `reports/r1/r1_report.json` | needs the trade tape |
 | Section 3, filters and number of trades; Section 4.2, gaps | `reports/r1/sample_checks.json` | needs the trade tape |
+| Section 4.3, prices beyond 1 and 99 cents | the same: `grid` | `grid` |
 | Tables 2, 3 | `reports/r2/second_pass.json`: `same_contracts`, `day0` | `same_contracts`, `day0` |
 | Table 4, Figure 1B | `reports/r2/third_pass.json`: `quotes` | `quotes` |
 | Tables 5, 6, C3 | `reports/r2/decomposition_v2.json`: `specs` | `decomposition` |
@@ -77,8 +78,7 @@ All of it comes from Kalshi's public interface and is included for review.
 ## What was changed for review
 
 Names, the repository address, commit ids, one local path and mentions of the author's other projects are removed or replaced by words.
-Passages that refer to an earlier draft as published now say "earlier" or "as drafted". Addendum 5 of the plan, which is about how
-and where the work is published, is withheld. No number, specification, rule or date was changed.
+Some passages about earlier drafts are shortened or reworded. Addendum 5 of the plan, which is about submission, is withheld. No number, specification, rule or date was changed.
 
 The paper says which rules were committed, and which also made public, before the results they govern. That rests on the repository's
 history, which would identify the author. It can be shown to the editor.

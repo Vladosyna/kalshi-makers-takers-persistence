@@ -11,8 +11,8 @@ two, over every number in it. The bootstraps are seeded, so the difference shoul
 rounding error.
 
 What this cannot recompute, because it needs the tape (12 GB) or the market database
-(15 GB): the prices themselves, the returns of makers and takers, the counts in
-reports/r1/sample_checks.json, and the share of markets that the first fee lists
+(15 GB): the prices themselves, the returns of makers and takers, the other counts
+in reports/r1/sample_checks.json, and the share of markets that the first fee lists
 reached. Both can be collected again from Kalshi's public interface (`kmt fetch`).
 """
 
@@ -30,6 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 import polars as pl
 
+import measure_r1_sample as sample
 import run_decomposition_v2 as v2
 import run_fee_baseline as fee
 import run_second_pass as second
@@ -64,7 +65,7 @@ def r1_slopes() -> dict:
 # Parts in one line run side by side. The large regressions hold a design matrix of
 # 1.3 million rows each, several gigabytes with its copies, and run alone.
 STAGES = [
-    ["by_year", "b1", "same_contracts", "day0", "categories", "metadata"],
+    ["by_year", "grid", "b1", "same_contracts", "day0", "categories", "metadata"],
     ["field_check", "coverage", "scheduled", "decomposition"], ["two_sided", "quotes", "sports"],
     ["lock_checks"], ["publication", "did_open_24h"], ["did_repaired"], ["event_repaired"], ["event_contrast"],
     ["did_no_day0"], ["did_s1", "fee_open_24h", "fee_s1"], ["fee_all_prices"], ["fee_no_day_0"],
@@ -76,6 +77,8 @@ TIMES = ("computed_ts", "part_computed_ts")
 def run_part(name: str) -> float:
     if name == "by_year":
         new, old = by_year(), r1_slopes()
+    elif name == "grid":
+        new, old = sample.grid(), json.loads(sample.OUT.read_text(encoding="utf-8"))["grid"]
     elif name == "decomposition":
         new, old = json.loads(json.dumps(v2.run())), r2("decomposition_v2")
     elif name.startswith("fee_"):

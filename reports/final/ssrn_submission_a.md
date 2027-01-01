@@ -18,7 +18,7 @@ Vladyslav Yurchyna — Independent Researcher — vlad.yurchina@outlook.com
 
 ## Abstract (plain text, 149 words, same as the manuscript)
 
-Tests for bias in prediction markets need a price for each contract and a pool of contracts. On a fast-growing venue those choices can decide the result. We estimate the favorite–longshot slope on 424,646 Kalshi contracts under seven rules for reading the price. For contracts closed before May 2025 it is +0.025 on the usual sample and −0.028 a day after opening, both distinguishable from zero. Final trades give a positive slope mechanically: most come once the outcome is clear, and prices stop at 1 and 99 cents. Early trades give a negative one, partly from bid–ask bounce. Sports went from 4% to 57% of prices, and the contribution of composition is not identified. Read literally, the same data say that the bias persisted, strengthened, appeared or was never there. The effect of Kalshi's 2025 maker fee is too imprecise to sign. Studies should state price, moment and mix.
+Tests for bias in prediction markets need a price for each contract and a pool of contracts. On a fast-growing venue those choices can decide the result. We estimate the favorite–longshot slope on 424,646 Kalshi contracts under seven rules for reading the price. For contracts closed before May 2025 it is +0.025 on the usual sample and −0.028 a day after opening, both distinguishable from zero. Final trades give a positive slope mechanically: most come once the outcome is clear, but prices rarely pass 1 or 99 cents. Early trades give a negative one, partly from bid–ask bounce. Sports went from 4% to 57% of prices, and the contribution of composition is not identified. Read literally, the same data say that the bias persisted, strengthened, appeared or was never there. The effect of Kalshi's 2025 maker fee is too imprecise to sign. Studies should state price, moment and mix.
 
 ## Keywords
 
@@ -122,6 +122,7 @@ From [the editor's page](https://pierrepinson.com/ijf.html), read on 2027-01-01:
   stage, does not mention anonymity of the supplement or a size limit, and says nothing on preprints.
 - The repository carries the author's name, so reviewers get `review_archive.zip` instead. `python tools/build_review_archive.py`
   builds it into `dist/`, which is not in git. What it holds and what was taken out is in its own README.
+  The journal version says that such a copy is supplied, so it has to be attached. Build it again after any change to the manuscript.
 - Figures are wanted as PDF or EPS. Both exist as PDF in `reports/final/figures/`.
 
 ## Funder statement

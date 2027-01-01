@@ -172,7 +172,7 @@ def table(number: str, caption: str, rows: list[list[str]], note: str | None, ci
 # -- the document -------------------------------------------------------------
 
 def anonymous(md: str) -> str:
-    """The journal version, made by removing whole lines and one address."""
+    """The journal version, made by removing whole lines and one address, and saying where the code is instead."""
     def cut(pattern: str, new: str = "") -> None:
         nonlocal md
         md, n = re.subn(pattern, new, md, flags=re.M)
@@ -181,7 +181,8 @@ def anonymous(md: str) -> str:
 
     cut(r"^\*This version replaces a paper posted.*\n")
     cut(r"^\*\*Vladyslav Yurchyna\*\*\nIndependent Researcher\nvlad\.yurchina@outlook\.com\n")
-    cut(re.escape(f"are public at {REPOSITORY}."), "are public. The address is withheld for review.")
+    cut(re.escape(f"are public at {REPOSITORY}."), "are public. The address is withheld for review. "
+        "An anonymous copy of the code, the results and the prices is supplied with the submission.")
     left = [w for w in IDENTIFYING if w.lower() in md.lower()]
     if left:
         raise SystemExit(f"the journal version still names the author or the repository: {left}")

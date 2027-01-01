@@ -199,7 +199,7 @@ original authors about the maker-return divergence.
 | Trade tape | **376,760,957 fills**, 62 monthly partitions, 12.4 GB |
 | R1 window (2021 → 2025-04) | 33,222 contracts, 10,061 events, 124,732 Yes prices |
 | R2 window (2025-05 → 2026-06) | 391,427 in-scope markets, all taped |
-| Tests | **513 passing**, no network required |
+| Tests | **520 passing**, no network required |
 | Manuscript checks | Paper A: every table cell and every number in the text; Paper B: 35 figures; quotations; LaTeX structure; both PDFs |
 
 All ten phases of the engineering brief are implemented: step-zero access gate,
@@ -217,7 +217,7 @@ Requirements: Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 ```bash
 git clone https://github.com/Vladosyna/kalshi-makers-takers-persistence && cd kalshi-makers-takers-persistence
 uv sync
-uv run pytest                # 513 tests, no network required
+uv run pytest                # 520 tests, no network required
 uv run ruff check .
 uv run kmt --help
 uv run kmt step-zero         # hard gate -- re-verify before any fresh fetch
@@ -533,7 +533,7 @@ configured to restart unattended overnight.
 ```
 src/kalshi_mt/      the package: fetch, store, r1, r2, r3, fees, control, report
 tools/              one-shot measurements, provenance builders, manuscript checks
-tests/              513 tests, no network
+tests/              520 tests, no network
 docs/
   analysis_plan.md          R2 equations, thresholds, verdict vocabulary, and six
                             dated addenda -- committed before any R2 estimate

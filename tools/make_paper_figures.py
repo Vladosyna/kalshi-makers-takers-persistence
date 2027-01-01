@@ -110,7 +110,7 @@ def figure2(out: Path) -> None:
 
 
 def save(fig, stem: Path) -> None:
-    # Without the date: it carries the time zone, and the journal version must not say where it was made.
+    # Without the date: it carries the time zone, and a paper under anonymous review must not say where it was made.
     fig.savefig(stem.with_suffix(".pdf"), bbox_inches="tight", metadata={"CreationDate": None})
     fig.savefig(stem.with_suffix(".png"), bbox_inches="tight", dpi=200)
     plt.close(fig)
