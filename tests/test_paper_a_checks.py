@@ -8,6 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
 import paper_a_checks as checks
+import paper_tex
 
 MD = checks.PAPER.read_text(encoding="utf-8")
 
@@ -45,6 +46,10 @@ def test_the_abstract_keeps_to_the_length_the_journal_asks_for():
 def test_the_ssrn_sheet_carries_the_same_abstract():
     sheet = (checks.PAPER.parent / "ssrn_submission_a.md").read_text(encoding="utf-8")
     assert MD.split("## Abstract\n")[1].split("**Keywords:**")[0].strip() in sheet
+
+
+def test_the_anonymous_version_is_clean_too():
+    assert checks.compare(paper_tex.anonymous(MD))["errors"] == []
 
 
 def test_a_row_deleted_from_a_table_is_noticed():

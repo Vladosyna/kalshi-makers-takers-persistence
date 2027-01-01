@@ -12,8 +12,8 @@ Three passes over `reports/final/paper_a_composition.md`:
 
 The third pass is the one that finds a number nobody has a source for. Numbers
 from other papers have no file here. They were read at the source on 1 January
-2027 and are counted apart; a number whose sentence does not match our own files
-is counted as DISPUTED until the sentence is changed.
+2027 and are counted apart. A number whose sentence does not match our own files
+can be listed as DISPUTED until the sentence is changed; none is now.
 
 Used by tools/verify_paper_figures.py (the Markdown) and tools/build_paper_pdf.py
 (the rendered PDF).
@@ -34,8 +34,11 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from kalshi_mt.r1.reconcile import BDW_TARGETS
 from kalshi_mt.r1.reproduction import BDW_PSI_BY_YEAR
+from kalshi_mt.r2.regression import WILD_BOOTSTRAP_CLUSTER_THRESHOLD
 
 PAPER = ROOT / "reports" / "final" / "paper_a_composition.md"
+# The source of a number that stands only in the preprint's note on the version it replaces.
+PREPRINT_ONLY = "verdict_lock.decomposition.fee, quoted in the note on the replaced version"
 # What may stand between the first author and the year: more names, nothing else.
 COAUTHORS = r"(?:,? (?:and )?(?:d')?[A-Z][\w'-]+)*(?:'s)?,? ?\(?"
 ID = r"(?:[ABC]?\d+(?:\.\d+)?|[ABC]\b)"
@@ -214,6 +217,7 @@ def statements(r: Results) -> list[tuple[str, str]]:
     before_se = [study["std_errors"][str(k)] for k in range(-6, -1)]
     margin, pub = r.second["margin"]["repaired"], r.third["publication"]
     fin = pub["all_prices"]["categories"]["Financials"]
+    assert WILD_BOOTSTRAP_CLUSTER_THRESHOLD == 50, "the note under Table B1"
     chk = r.second["lock_checks"]
     step = chk["repaired"]["delta_bar"]["fee"]
     pubs = [chk[k]["delta_bar"]["publication"] for k in ("stored", "repaired")]
@@ -231,7 +235,7 @@ def statements(r: Results) -> list[tuple[str, str]]:
     assert all(x["change"]["ci_hi"] < 0 for x in r.sports.values())
     assert all(v["estimates"]["psi_post"]["ci_hi"] < 0 for k, v in r.clocks.items() if k != "Standard sample")
 
-    # Both ends of the range in the abstract; the rule of Addendum 9 for the scheduled clock.
+    # The two slopes in the abstract; the rule of Addendum 9 for the scheduled clock.
     assert std["psi_pre"]["ci_lo"] > 0 > open24["psi_pre"]["ci_hi"]
     assert s1["psi_pre"]["ci_hi"] < 0 < s2["psi_pre"]["ci_hi"] and max(s1["psi_post"]["ci_hi"], s2["psi_post"]["ci_hi"]) < 0
     # Section 3: a quarter of the gap, and most of the rest.
@@ -252,9 +256,10 @@ def statements(r: Results) -> list[tuple[str, str]]:
     add = lambda text, source: f.append((norm(text), source))  # noqa: E731
 
     # Head and abstract
-    add(f"composition accounted for {pct(old['between'] / old['aggregate'])} of a rise", "verdict_lock.decomposition.fee")
+    add(f"composition accounted for {pct(old['between'] / old['aggregate'])} of a rise", PREPRINT_ONLY)
     add(f"slope on {n_pre + n_post:,} Kalshi contracts", "second_pass.day0")
-    add(f"it runs from {num(std['psi_pre']['point'])} to {num(open24['psi_pre']['point'])}, both distinguishable from zero", "decomposition_v2, second_pass.b1")
+    add(f"it is {num(std['psi_pre']['point'])} on the usual sample and {num(open24['psi_pre']['point'])} a day after opening, both distinguishable from zero",
+        "decomposition_v2, second_pass.b1")
     assert min(day0[p]["share_extreme"] for p in day0) > 0.5, "most final trades are near 0 or 100"
     add(f"Sports went from {pct(sp['share_pre'])} to {pct(sp['share_post'])} of prices, and the contribution", "decomposition_v2 (e3)")
     # 1. Introduction
@@ -271,7 +276,8 @@ def statements(r: Results) -> list[tuple[str, str]]:
     # 3. Data
     assert trades == r.sample["tape"]["trades"]
     add(f"within {pct(filters['events_at_volume'] / BDW_TARGETS['events'] - 1, 1)} of the published number of events", "sample_checks.funnel")
-    add(f"This leaves {n_pre + n_post:,} contracts", "second_pass.day0")
+    assert r.sample["tape"]["sample_contracts"] == n_pre + n_post
+    add(f"This leaves {n_pre + n_post:,} contracts with {r.sample['tape']['sample_trades']:,} trades", "second_pass.day0, sample_checks.tape")
     add(f"We call the {n_pre:,} that closed by 30 April 2025", "second_pass.day0")
     add(f"and the {n_post:,} that closed from", "second_pass.day0")
     *first, last = (f"{year[y]['fit']['psi']:.3f}" for y in sorted(year))
@@ -285,7 +291,11 @@ def statements(r: Results) -> list[tuple[str, str]]:
     add(f"For {r.v2['unmapped']['contracts']:,} later contracts", "decomposition_v2.unmapped")
     # 4. Measurement
     add(f"with {r.v2['bootstrap']['draws']} draws", "decomposition_v2.bootstrap")
-    add(f"their count of {bdw['prices_per_contract']:.2f} prices per contract", "sample_checks.original")
+    # Days 1 to 9: on day 10, the last, a contract that reaches it has a price by definition.
+    skipped = [g for rule in ("skip_if_no_trade_that_et_day", "skip_if_no_trade_in_24h")
+               for g in r.sample["lookback_earlier_period"][rule]["gap_share_by_day"][1:10]]
+    assert max(bdw["gap_share_by_day"]) < 0.01
+    add(f"fewer than 1% have no price on that day. In our data skipping would leave {pct(min(skipped))} to {pct(max(skipped))} without one", "sample_checks")
     # 5.1
     add(f"the standard sample gives {est(std['psi_pre'])}", "decomposition_v2")
     add(f"Dropping the final trade leaves {est(prior['psi_pre'])}", "decomposition_v2")
@@ -396,7 +406,8 @@ def statements(r: Results) -> list[tuple[str, str]]:
 SETTING, ARITH, DATE, REF = "setting", "arithmetic", "date", "reference"
 # Read at the source on 1 January 2027: BDW's PDF (Tables 1 and 5 and the maker and
 # taker returns also by tools/measure_r1_sample.py --pdf), daru.finance, the README
-# of pm-calibration, jbecker.dev ("72.1 million trades").
+# of pm-calibration, jbecker.dev ("72.1 million trades"). The author looked up the
+# SSRN number of the replaced version the same day.
 CHECKED = "another source, read there"
 UNCHECKED = "another source, NOT checked"
 DISPUTED = "DISPUTED: the sentence does not match our files"
@@ -408,7 +419,7 @@ CONSTANTS: list[tuple[str, str]] = [
     (r"prior days 1-10|Prior days 1-10|\| up to 11 \| no, counts|\| up to 10 \| no$", SETTING), (r"95% interval", SETTING), (r"95% intervals", SETTING),
     (r"at most 10 cents", SETTING), (r"between 5 and 95 cents", SETTING), (r"within two cents of 0 (?:or|and) 100", SETTING),
     (r"at or below 2c, or at or above 98c|50 cents or more", SETTING), (r"at least 1% in either period", SETTING),
-    (r"beyond 1 or 99 cents|stop at 1 and 99 cents", SETTING), (r"under 50 events|prices from 5c to 95c", SETTING), (r"\| 1 \| (?:no|partly|yes)$", SETTING),
+    (r"beyond 1 or 99 cents|stop at 1 and 99 cents", SETTING), (r"(?:under|fewer than) 50 events|prices from 5c to 95c", SETTING), (r"\| 1 \| (?:no|partly|yes)$", SETTING),
     (r"equal to 1 if the event happens and 0 if not", ARITH), (r"24 hours after opening for 10,000", SETTING),
     # derivations in Section 4 and Appendix A; recomputed in arithmetic() below
     (r"99 cents if the event happened and 1 cent if it did not", ARITH), (r"is \+1 cent at the high price and -1 cent", ARITH),
@@ -427,18 +438,12 @@ CONSTANTS: list[tuple[str, str]] = [
     (r"\b(?:28 )?July 2026\b|\b29 August 2026\b|\bDecember 2026\b", DATE),
     (r"\bIn 2025\b|\bin 2025\b|Kalshi's 2025 maker fee|the 2025 maker fee|survived 2025|before 2025|calendar 2024|the 2024 mix|2024 only|For 2024 the split|2021-2026", DATE),
     (r"\b(?:28 July|27 August|26 December)\b|Date \(2026\)|closed by 30 April|on 8 September|by 17 September", DATE),
-    (r"Addendum \d+", REF), (r"SSRN 7364100", UNCHECKED),
+    (r"Addendum \d+", REF), (r"SSRN 7364100", CHECKED),
     # other papers' results
     (r"72 million Kalshi trades", CHECKED), (r"a slope of 0\.023 with a standard error of 0\.004 after April 2025", CHECKED),
-    (r"he reports 0\.008 \(0\.007\) before and 0\.043 \(0\.006\) after", CHECKED),
+    (r"he reports 0\.008 \(0\.007\) before and 0\.043 \(0\.006\) after", CHECKED), (r"by the 39,711 contracts in his earlier sample", CHECKED),
     (r"a floor of \$10,000 lowers a related slope on Kalshi from 1\.06 to 0\.72, where 1 means", CHECKED),
     (r"against \+2\.6%", CHECKED), (r"Pooled, the slope is 0\.025 against 0\.034", CHECKED), (r"and -9\.64% in theirs", CHECKED),
-    # The tape holds that many trades for 425,825 contracts. The 424,646 of the
-    # sentence have 375,535,880 (sample_checks.tape).
-    (r"contracts with 376,760,957 trades", DISPUTED),
-    # 2.50 was measured on the sample of July 2026. The same rule gives 2.48 on the
-    # final one (sample_checks.lookback_earlier_period.first_rule_of_this_project).
-    (r"in our data skipping gives 2\.50", DISPUTED),
     # cross-references and the like
     (CROSSREF, REF),
     (r"C52, C53, G13, G14", REF), (r"^#+ \d+(?:\.\d+)*\.? ", REF), (r"figure\d\.png", REF), (r"^\d\. ", REF),
@@ -544,7 +549,7 @@ def compare(md: str | None = None) -> dict:
     stated = statements(r)
     for frag, source in stated:
         at = [m.start() for m in re.finditer(re.escape(frag), text)]
-        if not at:
+        if not at and not (source == PREPRINT_ONLY and "This version replaces" not in md):
             errors.append(f"not in the paper: {frag!r}  <- {source}")
         for i in at:
             cover(i, i + len(frag))

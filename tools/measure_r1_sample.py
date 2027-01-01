@@ -1,6 +1,6 @@
-"""Sizes of the sample against the original's: filters, tape, lookback days.
+"""Sizes of the sample against the original's: filters, tape, lookback days, price grid.
 
-Three things the papers state about counts and no result file held:
+Four things the papers state about counts and no result file held:
 
 1. FUNNEL. What each filter removes from the earlier period.
 2. TAPE. How many trades the tape holds, and how many of them belong to the
@@ -12,6 +12,8 @@ Three things the papers state about counts and no result file held:
    settle which rule they used. The gaps do: a contract that reaches back to day
    k but has no price on an earlier one is rare in their tables and common under
    any rule that skips empty days.
+4. GRID. How many prices lie below 1 cent or above 99. None before May 2025; later
+   some markets trade in steps of a tenth of a cent.
 
 Counts only. No slope is estimated here. Reads the database and the tape
 read-only, and only the months up to April 2025. Takes a few seconds.
@@ -97,6 +99,16 @@ def lookback(pre: pl.DataFrame) -> dict:
     return out
 
 
+def grid() -> dict:
+    p = pl.read_parquet(PANEL, columns=["p", "lookback_day", "close_time_epoch"])
+    beyond = (pl.col("p") < 0.01 - 1e-9) | (pl.col("p") > 0.99 + 1e-9)
+    earlier = pl.col("close_time_epoch") < PRE_END
+    return {name: p.filter(cut).select(pl.len().alias("prices"), beyond.sum().alias("beyond_1_and_99_cents"),
+                                       (pl.col("lookback_day") == 0).sum().alias("final_trades"),
+                                       (beyond & (pl.col("lookback_day") == 0)).sum().alias("final_trades_beyond")).to_dicts()[0]
+            for name, cut in (("earlier_period", earlier), ("later_period", ~earlier))}
+
+
 def original() -> dict:
     have = {d: n for d, _, _, n in TABLE_5}
     assert sum(have.values()) == BDW_TARGETS["yes_prices"] and sum(TABLE_1) == have[0] == BDW_TARGETS["yes_contracts"]
@@ -127,6 +139,6 @@ if __name__ == "__main__":
     conn = sqlite3.connect(f"file:{(PROJECT_ROOT / load_config()['storage']['db_path']).as_posix()}?mode=ro", uri=True)
     result = {"computed_by": "tools/measure_r1_sample.py", "funnel_earlier_period": funnel(conn),
               "tape": tape(conn, set(panel["ticker"])), "original": original(),
-              "lookback_earlier_period": lookback(panel.filter(pl.col("close_time_epoch") < PRE_END))}
+              "lookback_earlier_period": lookback(panel.filter(pl.col("close_time_epoch") < PRE_END)), "grid": grid()}
     OUT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"written {OUT.relative_to(PROJECT_ROOT)}")

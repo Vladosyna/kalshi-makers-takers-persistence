@@ -53,3 +53,6 @@ reports/*
 *.synctex.gz
 *.toc
 reports/final/*.log
+
+# The anonymous archive for reviewers, built by tools/build_review_archive.py.
+dist/

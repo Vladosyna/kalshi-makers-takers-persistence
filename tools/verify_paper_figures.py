@@ -80,11 +80,21 @@ def build_checks() -> list[Check]:
 
     b("B: total fills", fills, "{:,} fills",
       source="r1_report.taker_field_population_by_era (summed)")
-    sample = _load(PROJECT_ROOT / "reports" / "r1" / "sample_checks.json")["funnel_earlier_period"]
+    checks = _load(PROJECT_ROOT / "reports" / "r1" / "sample_checks.json")
+    sample, look = checks["funnel_earlier_period"], checks["lookback_earlier_period"]
     for label, value in (("contracts at the volume screen", sample["volume"]), ("events at the volume screen", sample["events_at_volume"]),
                          ("removed by the 24-hour screen", sample["under_24h"]), ("no quotes served", sample["no_quotes_served"]),
                          ("spread over 20c", sample["spread_over_20c"]), ("gap in contracts", 46_282 - r1["in_scope_markets"])):
         b(f"B: {label}", value, "{:,}", source="sample_checks.funnel_earlier_period")
+    for label, x in (("BDW, Tables 1 and 5", checks["original"]), ("Carry the last price forward", look["carry_forward"]),
+                     ("Skip if no trade in the 24 hours", look["skip_if_no_trade_in_24h"]),
+                     ("Skip if no trade on that Eastern-time day", look["skip_if_no_trade_that_et_day"])):
+        gaps, share = x["gap_share_by_day"][1:10], x["share_by_day"]
+        b(f"B: days back, {label[:12]}", f"| {label} | {f'{min(gaps):.1%} to {max(gaps):.1%}' if max(gaps) > 0 else 'none'} | "
+          f"{share[1]:.1%} | {share[10]:.1%} | {x['prices_per_contract']:.2f} |", "{}", source="sample_checks.original, lookback_earlier_period")
+    first = look["first_rule_of_this_project"]
+    b("B: dropped by the first rule", (r1["in_scope_markets"] - first["contracts"], r1["in_scope_markets"], first["share_dropped"]),
+      lambda v: f"{v[0]:,} of our {v[1]:,} contracts\n({v[2]:.1%})", source="sample_checks.lookback_earlier_period")
     b("B: in-scope contracts", r1["in_scope_markets"], "{:,}",
       source="r1_report.in_scope_markets")
     b("B: Yes prices", lock["r1_panel_n"], "{:,}", source="verdict_lock.r1_panel_n")

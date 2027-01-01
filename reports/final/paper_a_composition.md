@@ -12,7 +12,7 @@ vlad.yurchina@outlook.com
 
 ## Abstract
 
-Tests for bias in prediction markets need a price for each contract and a pool of contracts. On a fast-growing venue those choices can decide the result. We estimate the favorite–longshot slope on 424,646 Kalshi contracts under seven rules for reading the price. For contracts closed before May 2025 it runs from +0.025 to −0.028, both distinguishable from zero. Final trades produce a positive slope mechanically, because most are made once the outcome is clear and prices stop at 1 and 99 cents. Trades soon after opening produce a negative one, partly from bid–ask bounce. Sports went from 4% to 57% of prices, and the contribution of composition is not identified. Read literally, the same data say that the bias persisted, strengthened, appeared or was never there. The effect of Kalshi's 2025 maker fee is too imprecise to sign. Studies should state the price, the moment and the mix.
+Tests for bias in prediction markets need a price for each contract and a pool of contracts. On a fast-growing venue those choices can decide the result. We estimate the favorite–longshot slope on 424,646 Kalshi contracts under seven rules for reading the price. For contracts closed before May 2025 it is +0.025 on the usual sample and −0.028 a day after opening, both distinguishable from zero. Final trades give a positive slope mechanically: most come once the outcome is clear, and prices stop at 1 and 99 cents. Early trades give a negative one, partly from bid–ask bounce. Sports went from 4% to 57% of prices, and the contribution of composition is not identified. Read literally, the same data say that the bias persisted, strengthened, appeared or was never there. The effect of Kalshi's 2025 maker fee is too imprecise to sign. Studies should state price, moment and mix.
 
 **Keywords:** prediction markets, favorite–longshot bias, forecast evaluation, calibration, microstructure noise, composition effects
 **JEL:** C52, C53, G13, G14
@@ -45,7 +45,7 @@ Section 2 relates the paper to other work. Section 3 describes the data and Sect
 
 ## 2. Related work
 
-**Bias on Kalshi and other venues.** Bürgi, Deng and Whelan (2026) find a favorite–longshot bias on Kalshi through April 2025 and compare the returns of makers and takers. They also estimate the slope separately for the final price and for each of the ten days before it, and find it positive on all eleven. Our earlier period is their window, rebuilt from public data, and we add clocks that do not count back from the close. Becker (2026) splits returns on 72 million Kalshi trades by market role. Gatto (2026) repeats the Bürgi, Deng and Whelan analysis and extends it to October 2026 for economics, weather and financial series. Counting back from the final trade, he reports a slope of 0.023 with a standard error of 0.004 after April 2025, the value we find for the same kind of price at the earlier mix (Table 7). For the price 24 hours before the final trade he reports 0.008 (0.007) before and 0.043 (0.006) after, a rise of the kind we find 24 hours before the close. On Polymarket, Cardozo and Rivero-Wildemauwe (2026) find that the sign of the longshot return changes when contracts are grouped by event, which is a dependence on pooling of the kind we study here.
+**Bias on Kalshi and other venues.** Bürgi, Deng and Whelan (2026) find a favorite–longshot bias on Kalshi through April 2025 and compare the returns of makers and takers. They also estimate the slope separately for the final price and for each of the ten days before it, and find it positive on all eleven. Our earlier period is their window, rebuilt from public data, and we add clocks that do not count back from the close. Becker (2026) splits returns on 72 million Kalshi trades by market role. Gatto (2026) repeats the Bürgi, Deng and Whelan analysis and extends it to October 2026 for economics, weather and financial series. Counting back from the final trade, he reports a slope of 0.023 with a standard error of 0.004 after April 2025, the value we find for the same kind of price at the earlier mix (Table 7). For the price 24 hours before the final trade he reports 0.008 (0.007) before and 0.043 (0.006) after, a rise of the kind we find 24 hours before the close. The second figure covers those three groups of series only. The first, to judge by the 39,711 contracts in his earlier sample, covers all categories, so part of the rise may be a change of mix. On Polymarket, Cardozo and Rivero-Wildemauwe (2026) find that the sign of the longshot return changes when contracts are grouped by event, which is a dependence on pooling of the kind we study here.
 
 **When the price is read.** Page and Clemen (2013) find that prediction-market prices are well calibrated near expiry and biased far from it. Berg, Nelson and Rietz (2008) study accuracy at long horizons. Le (2026) shows that calibration on Kalshi and Polymarket varies jointly with subject and time to expiry, Kagan and Baiocchi (2026) report Kalshi's accuracy at fixed distances from the close, and Moshrefi (2026) documents a sharp change in the last minutes of sports contracts. These papers treat horizon as an economic variable. We add that the measured slope also moves with horizon because the price itself changes in kind, from a noisy trade early on to a near-certain one at the end.
 
@@ -57,7 +57,7 @@ Section 2 relates the paper to other work. Section 3 describes the data and Sect
 
 ## 3. Data
 
-All data come from Kalshi's public interface, which requires no account. Following Bürgi, Deng and Whelan (2026), we keep contracts that were open for at least 24 hours, closed with a bid–ask spread of at most 20 cents, and passed a volume filter. The original states that filter as $1,000. We apply it as 1,000 units traded, because units are what the interface reports and because this reading comes within 0.1% of the published number of events before the other filters are applied, while a reading in dollars removes about half of the sample. This leaves 424,646 contracts with 376,760,957 trades through June 2026. We call the 33,222 that closed by 30 April 2025 the *earlier period* and the 391,424 that closed from 1 May 2025 to 30 June 2026 the *later period*. Prices and outcomes refer to the YES side.
+All data come from Kalshi's public interface, which requires no account. Following Bürgi, Deng and Whelan (2026), we keep contracts that were open for at least 24 hours, closed with a bid–ask spread of at most 20 cents, and passed a volume filter. The original states that filter as $1,000. We apply it as 1,000 units traded, because units are what the interface reports and because this reading comes within 0.1% of the published number of events before the other filters are applied, while a reading in dollars removes about half of the sample. This leaves 424,646 contracts with 375,535,880 trades through June 2026. We call the 33,222 that closed by 30 April 2025 the *earlier period* and the 391,424 that closed from 1 May 2025 to 30 June 2026 the *later period*. Prices and outcomes refer to the YES side.
 
 The earlier period reproduces the sign of the published slope in every year, at the same or smaller values. Ours are 0.041, 0.020, 0.022, 0.039 and 0.017 for 2021 to 2025, against 0.041, 0.023, 0.036, 0.048 and 0.021. Pooled, the slope is 0.025 against 0.034. The average return to makers at prices of 50 cents or more is +2.09% against +2.6%. One published figure does not reproduce, the average return over all maker contracts, which is −1.33% in our data and −9.64% in theirs.
 
@@ -73,7 +73,7 @@ For a contract with price *P* and outcome *Y*, equal to 1 if the event happens a
 
 $$ Y - P = \alpha + \psi P + \varepsilon $$
 
-following Mincer and Zarnowitz (1969). Prices are unbiased forecasts if both coefficients are zero. A positive ψ is the favorite–longshot bias and a negative ψ the reverse. Standard errors are clustered by event, because contracts on one event share its outcome. Tables 2, 3, 8 and B2 and Figure 2 use these standard errors. Tables 4, 6, 7 and C1 to C3 and Figure 1 use a percentile bootstrap that resamples events, with 999 draws. The same slope can therefore have a slightly different interval in two tables.
+following Mincer and Zarnowitz (1969). Prices are unbiased forecasts if both coefficients are zero. A positive ψ is the favorite–longshot bias and a negative ψ the reverse. Standard errors are clustered by event, because contracts on one event share its outcome. Tables 2, 3, 8, B1 and B2 and Figure 2 use these standard errors. Tables 4, 6, 7 and C1 to C3 and Figure 1 use a percentile bootstrap that resamples events, with 999 draws. The same slope can therefore have a slightly different interval in two tables.
 
 ### 4.2 Seven clocks
 
@@ -91,7 +91,7 @@ Table 1 lists the moments at which we read the price. In every case the price is
 | 72h after open | 72 hours after opening | 1 | yes |
 | 24h after open | 24 hours after opening | 1 | yes |
 
-The standard sample follows Bürgi, Deng and Whelan (2026). The final trade is not always made on the day the market closes. A day without a trade keeps the previous price. Their text can be read as skipping such days, but their count of 3.39 prices per contract cannot be reached that way; in our data skipping gives 2.50.
+The standard sample follows Bürgi, Deng and Whelan (2026). The final trade is not always made on the day the market closes. A day without a trade keeps the previous price. Their text can be read as skipping such days, but their Tables 1 and 5 speak against it. Among contracts whose prices reach back to a given day or further, fewer than 1% have no price on that day. In our data skipping would leave 11% to 34% without one, depending on the day and on how days are counted.
 
 The clocks differ in one respect that is easy to miss. Kalshi may close a market early once its event has happened, so any clock that counts back from the close is set partly by the outcome. A clock that counts from the opening is not.
 
@@ -253,7 +253,7 @@ Bürgi, Deng and Whelan (2026) ask whether the biases they report will persist n
 
 *The last column is what a study using only that clock would report. It is not a finding of this paper. In the second and third rows the 59,369 contracts with a recovered category are treated as a category of their own.*
 
-A study that used the standard sample would report that the bias persisted unchanged, as Gatto (2026) does for three categories. A study that used prices 24 hours before the close would find that it strengthened, and his estimates for that moment show the same; one that counted from the scheduled end, that it appeared; one that counted from the opening, that there was none to begin with. A study that did not hold the mix fixed would find, on the standard sample, that it all but disappeared. We make none of these statements. For the first we had fixed a rule in advance: it would have to hold 24 hours after opening as well. It does not.
+A study that used the standard sample would report that the bias persisted unchanged, as Gatto (2026) does for three categories. A study that used prices 24 hours before the close would find that it strengthened, and his estimates for that moment rise too, although his two samples do not hold the mix fixed; one that counted from the scheduled end, that it appeared; one that counted from the opening, that there was none to begin with. A study that did not hold the mix fixed would find, on the standard sample, that it all but disappeared. We make none of these statements. For the first we had fixed a rule in advance: it would have to hold 24 hours after opening as well. It does not.
 
 ### 6.4 Sports
 
@@ -465,6 +465,8 @@ The analysis plan and its amendments are in the repository with their commit dat
 | Prior days 1–10 | −0.033 [−0.085, 0.020] | +0.021 |
 | 24h after open | −0.246 [−0.318, −0.175] | −0.028 |
 | 24h before scheduled end, still open | −0.029 [−0.064, 0.007] | −0.030 |
+
+*Each category has its own regression with errors clustered by event, or a wild cluster bootstrap where it has fewer than 50 events. The contrast combines them as independent estimates.*
 
 **Table B2. The fee, by month from the first charge**
 

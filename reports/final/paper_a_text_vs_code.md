@@ -3,7 +3,8 @@
 The manuscript of 26 December 2026 was read against the code, the plan and the result files. The numbers matched their sources,
 but 23 sentences around them did not say what the code does. Two more errors, 24 and 25, turned up when the numbers quoted from
 other papers were read at the source. The author corrected the text on 1 January 2027, and each entry was then checked again in the
-new version. **24 of 25 are fixed. Entry 20 was changed and still needs a number.**
+new version. **All 25 are fixed.** Entry 20 took two attempts. The new text drew three smaller objections, also fixed, and one that
+is open: part E.
 
 ## A. Had to change
 
@@ -80,15 +81,16 @@ sports contracts whose category was recovered.
 ## C. Small
 
 **20. "The tape holds 376,760,957 trades"** (3) It did not say of which contracts.
-**Changed, not yet right.** The new sentence gives these trades to the 424,646 contracts of the sample. The tape holds them for 425,825 contracts.
-The sample has 375,535,880 (`reports/r1/sample_checks.json`).
+**Fixed**, at the second attempt. The first gave these trades to the 424,646 contracts of the sample, but the tape holds them for 425,825.
+The sentence now has the sample's own number, 375,535,880 (`reports/r1/sample_checks.json`).
 
 **21. "the majority of listings"** (1) The majority of our sample; listings were not counted.
 **Fixed.**
 
 **22. "The standard sample is the construction of Bürgi, Deng and Whelan"** (4.2) That a day without a trade keeps the previous price is our inference.
-**Fixed.** The text says so and gives the reason. Its figure of 2.50 prices per contract comes from the sample of July 2026; on the final one the same rule
-gives 2.48. Their Tables 1 and 5 support the inference better than the average does: `docs/r1_reproduction_findings.md`, Section 2.2.
+**Fixed.** The text says so and gives the reason. The reason was first their average of 3.39 prices per contract, which does not decide between the rules,
+and is now their Tables 1 and 5: `docs/r1_reproduction_findings.md`, Section 2.2. "Fewer than 1%" holds for each day taken alone, and the sentence says
+that. Over all days together it could reach 1.2% of their contracts.
 
 **23. "five months before", "ten months after"** (7.3) The outer points pool several months.
 **Fixed.**
@@ -107,3 +109,17 @@ all eleven positive.
 
 Read at the source on 1 January 2027: the original's Tables 1 and 5, its slope of 0.034 and its returns of −9.64%, −31.46% and 2.6%; Gatto; pm-calibration; the
 trade count of Becker. What the other cited papers are said to find was not checked.
+
+## E. Objections to the text of 1 January 2027
+
+- **Gatto's two periods are not the same mix** (2, 6.3). His estimates after April 2025 cover economics, weather and financial series. His earlier sample has
+  39,711 contracts, more than our 33,222 for all categories, so it must cover more than those three. His rise from 0.008 to 0.043 is therefore partly a
+  change of mix. The inference is indirect, and the text says so. **Fixed.**
+- **"It runs from +0.025 to −0.028"** (abstract). Table C1 has a lower value, −0.030, which the rule of entry 1 does not let count as different from zero.
+  The abstract now names the two moments instead of a range. **Fixed.**
+- **Which standard errors Table B1 has** (4.1) was not said. They are clustered by event within each category, or come from a wild cluster bootstrap where a
+  category has fewer than 50 events. Section 4.1 lists the table, and a note under it gives the exception. **Fixed.**
+- **"A price cannot go beyond 1 or 99 cents"** (1; similar in the abstract and 4.3). True of every price before May 2025. In the later period 22,771 of
+  1,205,713 prices (1.9%) and 11,236 of 391,424 final trades (2.9%) lie outside, because some markets trade in steps of a tenth of a cent. Most closed
+  in May and June 2026. It does not touch a result: the slope of final trades at the edge is +0.020 with these prices and without them.
+  Counts: `grid` in `reports/r1/sample_checks.json`. **Open.** "Almost never goes beyond" would be enough.

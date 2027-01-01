@@ -133,20 +133,36 @@ cheap strikes is itself a finding in a paper about the favorite–longshot bias.
 
 ### 3.2 No-trade lookback days: carry forward, not skip
 
-The paper describes this construction twice, and neither description settles it.
-The introduction collects "the final traded price as the market closed and also, where available, previous prices from 24-hour intervals up to 10 days before markets closed"; Section 3.1 has "Going from final trades on the day a market closed back in 24-hour intervals to ten days before closing". The phrase
-"where available" reads naturally as skipping days with no trade, and the second
-description is silent on gaps altogether. The paper's counts say otherwise: 156,986 prices
-over 46,282 contracts is 3.39 prices per contract, which skipping cannot reach.
+The paper describes this construction three times, and none of the descriptions
+says what happens on a day without a trade.
+The introduction collects "the final traded price as the market closed and also, where available, previous prices from 24-hour intervals up to 10 days before markets closed"; Section 3.1 has "Going from final trades on the day a market closed back in 24-hour intervals to ten days before closing"; and its footnote 3 has "we also record the last trade before 5.57pm for each of the previous days that trades were available".
+The first and the third read naturally as skipping days with no trade. So does a
+remark on Table 1, which calls the 6,754 contracts with a price on all eleven
+days contracts "that were traded every day back to 10 days before the market closed".
 
-Measured on our tape, with no refetching, skipping gives 2.50 prices per
-contract and carrying the last price forward gives 3.50 — a 3.2% match against
-3.39 versus 26% low. The same rule also decides whole contracts, not merely
-rows: under skipping, 6,925 of 32,728 in-scope contracts (21.2%) contribute no
-panel row at all, because the panel builder is all-or-nothing when the closing
-day has no trade.
+The paper's own tables say otherwise. Table 1 counts contracts by the furthest
+day back that has a price, and Table 5 gives the number of prices on each day.
+Together they show, for each day, how many of the contracts that reach back to it
+or further have no price on it. We computed the same quantity on our earlier
+period under each rule:
 
-We take carrying forward as primary and report skipping as a branch.
+| Rule | No price on the day, days 1–9 | Priced on day 1 | Priced on day 10 | Prices per contract |
+|---|---|---|---|---|
+| BDW, Tables 1 and 5 | 0.3% to 0.7% | 58.0% | 14.6% | 3.39 |
+| Carry the last price forward | none | 76.7% | 15.0% | 3.75 |
+| Skip if no trade in the 24 hours | 10.6% to 26.5% | 67.8% | 8.4% | 3.03 |
+| Skip if no trade on that Eastern-time day | 13.4% to 34.4% | 60.3% | 5.6% | 2.58 |
+
+A rule that skips empty days leaves gaps in large numbers, and their data have
+almost none. We therefore carry the last price forward and report skipping as a
+branch. The average does not decide the question: their 3.39 prices per contract
+lie between our 3.75 and the 2.58 to 3.03 of the two skipping rules. One
+difference stays open. Fewer of their contracts than of ours have a price on day
+1, and no rule we tried gives both their share on day 1 and the absence of gaps.
+
+The rule also decides whole contracts, not merely rows. If a contract whose final
+trade falls before the closing day gives no price, 7,608 of our 33,222 contracts
+(22.9%) drop out.
 
 We flag the reasoning explicitly, because pinning a construction to an
 original's integers can look circular. It is not, provided the direction is
@@ -307,7 +323,8 @@ against +2.6%; and the maker shares at both tails reproduce to within half a
 percentage point.
 
 Three things do not reproduce, and all three are informative rather than
-damaging. Our sample is 28% smaller, for a reason we can name and quantify.
+damaging. Our sample is 28% smaller, and we can explain about a quarter of that
+gap: markets whose quotes Kalshi no longer serves. The rest we cannot explain.
 The overall maker return differs materially while its components do not. And the
 63-contract mismatch filter cannot be reconstructed from public fields at all,
 which we report as an unresolved ambiguity in the original's description rather

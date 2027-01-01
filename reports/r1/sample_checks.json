@@ -220,5 +220,19 @@
       "share_dropped": 0.2290048762867979,
       "prices_per_contract": 2.4822753181853674
     }
+  },
+  "grid": {
+    "earlier_period": {
+      "prices": 124732,
+      "beyond_1_and_99_cents": 0,
+      "final_trades": 33222,
+      "final_trades_beyond": 0
+    },
+    "later_period": {
+      "prices": 1205713,
+      "beyond_1_and_99_cents": 22771,
+      "final_trades": 391424,
+      "final_trades_beyond": 11236
+    }
   }
 }

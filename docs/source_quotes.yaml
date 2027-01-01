@@ -64,9 +64,26 @@ quotes:
     where: Section 3.1
     used_in: [paper_b]
     note: >-
-      The paper describes the same construction twice. This second description
-      is silent on gaps, where the first says "where available". Neither settles
-      the question their own counts settle.
+      This second description is silent on gaps, where the first says "where
+      available". Neither settles the question that Tables 1 and 5 settle.
+
+  - id: lookback_panel_footnote
+    text: >-
+      we also record the last trade before 5.57pm for each of the previous days
+      that trades were available
+    where: Section 3.1, footnote 3
+    used_in: [paper_b]
+    note: >-
+      The third description. Reads as skipping empty days, like the first.
+
+  - id: lookback_table_1_remark
+    text: that were traded every day back to 10 days before the market closed
+    where: Section 3.1, on the 6,754 contracts in the last row of Table 1
+    used_in: [paper_b]
+    note: >-
+      A remark and not a description of the method, but it points to skipping as
+      well. Tables 1 and 5 contradict it: see docs/r1_reproduction_findings.md,
+      Section 2.2.
 
   - id: bias_diminishing
     text: >-

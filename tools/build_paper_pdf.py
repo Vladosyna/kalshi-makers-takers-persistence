@@ -18,11 +18,13 @@ MiKTeX fetches those on first use if AutoInstall is on.
 
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -39,13 +41,14 @@ def build(version: str) -> str:
     if not latex:
         raise SystemExit("pdflatex is not on PATH. Install a TeX distribution (MiKTeX or TeX Live).")
     tex = paper_tex.TEX[version]
+    env = {**os.environ, "SOURCE_DATE_EPOCH": str(int(time.time()))}  # dates in UTC: the local zone says where the author is
     with tempfile.TemporaryDirectory(prefix="paper-pdf-") as tmp:
         work = Path(tmp)
         shutil.copy2(tex, work / tex.name)
         shutil.copytree(paper_tex.FINAL / "figures", work / "figures")
         for _ in range(PASSES):
             proc = subprocess.run([latex, "-interaction=nonstopmode", tex.name], cwd=work, capture_output=True, text=True,
-                                  encoding="utf-8", errors="replace")
+                                  encoding="utf-8", errors="replace", env=env)
         log = (work / tex.with_suffix(".log").name).read_text(encoding="utf-8", errors="replace")
         errors = [ln for ln in log.split("\n") if ln.startswith("!")]
         built = work / PDF[version].name
@@ -70,6 +73,8 @@ def check(version: str) -> list[str]:
 
     if not PDF[version].exists():
         return [f"no PDF at {PDF[version]}"]
+    if version == "journal" and re.search(rb"D:\d{14}[+-]\d\d'", PDF[version].read_bytes()):
+        return ["the journal PDF carries a local time zone"]
     reader = PdfReader(str(PDF[version]))
     text = flat("\n".join(p.extract_text() or "" for p in reader.pages))
     md = paper_tex.MD.read_text(encoding="utf-8")

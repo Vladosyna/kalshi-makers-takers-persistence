@@ -1,6 +1,6 @@
 # SSRN submission sheet — Paper A
 
-**2026-12-26, for the revised version.** Everything SSRN's form asks for, in the
+**2027-01-01, for the revised version.** Everything SSRN's form asks for, in the
 order it asks. The paper itself is `paper_a_composition.md`; this file is not part
 of it. The first version was posted as SSRN 7364100 on 29 August 2026 under the
 title "Composition Shift and the Measurement of Bias in a Growing Prediction
@@ -18,7 +18,7 @@ Vladyslav Yurchyna — Independent Researcher — vlad.yurchina@outlook.com
 
 ## Abstract (plain text, 149 words, same as the manuscript)
 
-Tests for bias in prediction markets need a price for each contract and a pool of contracts. On a fast-growing venue those choices can decide the result. We estimate the favorite–longshot slope on 424,646 Kalshi contracts under seven rules for reading the price. For contracts closed before May 2025 it runs from +0.025 to −0.028, both distinguishable from zero. Final trades produce a positive slope mechanically, because most are made once the outcome is clear and prices stop at 1 and 99 cents. Trades soon after opening produce a negative one, partly from bid–ask bounce. Sports went from 4% to 57% of prices, and the contribution of composition is not identified. Read literally, the same data say that the bias persisted, strengthened, appeared or was never there. The effect of Kalshi's 2025 maker fee is too imprecise to sign. Studies should state the price, the moment and the mix.
+Tests for bias in prediction markets need a price for each contract and a pool of contracts. On a fast-growing venue those choices can decide the result. We estimate the favorite–longshot slope on 424,646 Kalshi contracts under seven rules for reading the price. For contracts closed before May 2025 it is +0.025 on the usual sample and −0.028 a day after opening, both distinguishable from zero. Final trades give a positive slope mechanically: most come once the outcome is clear, and prices stop at 1 and 99 cents. Early trades give a negative one, partly from bid–ask bounce. Sports went from 4% to 57% of prices, and the contribution of composition is not identified. Read literally, the same data say that the bias persisted, strengthened, appeared or was never there. The effect of Kalshi's 2025 maker fee is too imprecise to sign. Studies should state price, moment and mix.
 
 ## Keywords
 
@@ -101,8 +101,10 @@ who remains free to grant a publisher whatever rights the published version
 needs. The preprint stays CC BY-NC-ND; the journal version gets its own terms.
 
 **Still open: the journal's own policy on preprints.** Elsevier's policy notes that
-society-owned titles and double-anonymised journals may differ, and IJF is both. That
-part of its guide has not been read (next section).
+society-owned titles and double-anonymised journals may differ, and IJF is both. No
+prohibition for IJF turned up on 2027-01-01, but the evidence is secondary
+([a list of publishers' policies](https://en.wikipedia.org/wiki/List_of_academic_publishers_by_preprint_policy)).
+The guide itself has to be opened in a browser and read before submission.
 
 ## The journal: International Journal of Forecasting
 
@@ -113,6 +115,14 @@ read in part on 2027-01-01. The page refuses automated access, so the two points
   repository address, note on the replaced version or SSRN number. It speaks of "an earlier draft" and not of a first version.
   The cover letter to the editor says that a version was posted on SSRN, that its main result is withdrawn, and why.
 - **The abstract has 100 to 150 words.** It has 149. The tests fail if it leaves that range.
+
+From [the editor's page](https://pierrepinson.com/ijf.html), read on 2027-01-01:
+
+- **Code and data come with an empirical paper**, to be published as an online supplement. The page does not say at what
+  stage, does not mention anonymity of the supplement or a size limit, and says nothing on preprints.
+- The repository carries the author's name, so reviewers get `review_archive.zip` instead. `python tools/build_review_archive.py`
+  builds it into `dist/`, which is not in git. What it holds and what was taken out is in its own README.
+- Figures are wanted as PDF or EPS. Both exist as PDF in `reports/final/figures/`.
 
 ## Funder statement
 
@@ -128,6 +138,7 @@ states that no funding was received.
 
 - `paper_a_composition.pdf`, the preprint, as a revision of SSRN 7364100.
 - Not `paper_a_composition_journal.pdf`: that one is anonymous, for the journal.
+- Not `dist/review_archive.zip`: that one is for the journal's reviewers.
 - No data files. The repository link below carries the pipeline and artifacts.
 
 ## Repository / data availability statement

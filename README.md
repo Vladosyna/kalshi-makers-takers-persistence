@@ -199,8 +199,8 @@ original authors about the maker-return divergence.
 | Trade tape | **376,760,957 fills**, 62 monthly partitions, 12.4 GB |
 | R1 window (2021 → 2025-04) | 33,222 contracts, 10,061 events, 124,732 Yes prices |
 | R2 window (2025-05 → 2026-06) | 391,427 in-scope markets, all taped |
-| Tests | **500 passing**, no network required |
-| Manuscript checks | Paper A: every table cell and every number in the text; Paper B: 30 figures; quotations; LaTeX structure; both PDFs |
+| Tests | **513 passing**, no network required |
+| Manuscript checks | Paper A: every table cell and every number in the text; Paper B: 35 figures; quotations; LaTeX structure; both PDFs |
 
 All ten phases of the engineering brief are implemented: step-zero access gate,
 two-pass fetch, R1 filters and count reconciliation, the sourced fee schedule,
@@ -217,7 +217,7 @@ Requirements: Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 ```bash
 git clone https://github.com/Vladosyna/kalshi-makers-takers-persistence && cd kalshi-makers-takers-persistence
 uv sync
-uv run pytest                # 500 tests, no network required
+uv run pytest                # 513 tests, no network required
 uv run ruff check .
 uv run kmt --help
 uv run kmt step-zero         # hard gate -- re-verify before any fresh fetch
@@ -282,7 +282,7 @@ careful human read, and each is named for what it caught.
 
 | Check | What it does | What it found |
 |---|---|---|
-| `tools/verify_paper_figures.py` | Paper A: rebuilds every table and every statement with a number from the artifacts, then requires each number left over to be on a list with a reason ([`paper_a_checks.py`](tools/paper_a_checks.py)). Paper B: 30 figures. Numbers taken from other people's work are counted apart, and so is a number whose sentence does not match the artifacts | A headline sample size (392,597) that **no artifact supported**, and an escalation verdict left `escalate: true` under a rule that had been superseded. What it cannot find: an artifact that is itself wrong, which is how the 41% got through |
+| `tools/verify_paper_figures.py` | Paper A: rebuilds every table and every statement with a number from the artifacts, then requires each number left over to be on a list with a reason ([`paper_a_checks.py`](tools/paper_a_checks.py)). Paper B: 35 figures. Numbers taken from other people's work are counted apart, and so is a number whose sentence does not match the artifacts | A headline sample size (392,597) that **no artifact supported**, and an escalation verdict left `escalate: true` under a rule that had been superseded. What it cannot find: an artifact that is itself wrong, which is how the 41% got through |
 | `tools/audit_source_quotes.py` | Every quoted fragment in both drafts must be a recorded quotation from [`docs/source_quotes.yaml`](docs/source_quotes.yaml); `--pdf` re-verifies those against the source | **Three passages presented as quotations that the replicated paper does not say** — paraphrases from this project's own notes that hardened into quotation marks |
 | `tools/lint_tex.py` | Both `.tex` files are what [`paper_tex.py`](tools/paper_tex.py) generates from the Markdown; environments, braces, citations, refs, escaping, table shapes; the journal version names neither author nor repository | Its own first version, which used regexes whose backslash escaping silently matched nothing and reported a section that was sitting in the file |
 | `tools/check_doc_links.py` | Every relative link in every Markdown file, resolved against **git's index** rather than the working directory, case included | A case-only mismatch invisible on Windows: git tracked `Claude.md` while the filesystem showed `CLAUDE.md`. Its own first version could not detect this and had to be fixed by [a test](tests/test_doc_links.py) |
@@ -300,6 +300,20 @@ two versions, the preprint
 [`paper_a_composition_journal.pdf`](reports/final/paper_a_composition_journal.pdf)
 for anonymous review. The figures are drawn from the result files by
 `tools/make_paper_figures.py`.
+
+### Recomputing Paper A, and the archive for its reviewers
+
+`tools/reproduce_paper_a.py` recomputes the results of Paper A from the prices read off
+the tape, without the tape or the database, and prints the largest difference to the
+stored files. It needs the cached panels in `data/`, which are not in git.
+
+`tools/build_review_archive.py` packs those panels with the code, the plan and the result
+files into `dist/review_archive.zip` for the journal's reviewers, who must not see this
+address: the journal reviews double-anonymised and asks for code and data. The archive
+leaves out the author's name, this repository's address, its commit ids and the number of
+the SSRN version, and is not written if any of them is found in it. What it holds, and what
+was changed for review, is in
+[`review_archive_readme.md`](tools/review_archive_readme.md). `dist/` is not in git.
 
 ### Running the long fetches
 
@@ -519,7 +533,7 @@ configured to restart unattended overnight.
 ```
 src/kalshi_mt/      the package: fetch, store, r1, r2, r3, fees, control, report
 tools/              one-shot measurements, provenance builders, manuscript checks
-tests/              500 tests, no network
+tests/              513 tests, no network
 docs/
   analysis_plan.md          R2 equations, thresholds, verdict vocabulary, and six
                             dated addenda -- committed before any R2 estimate

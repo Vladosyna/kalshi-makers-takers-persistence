@@ -234,7 +234,7 @@ give, for each day, the contracts that reach back at least that far and the cont
 |---|---|---|
 | BDW, Tables 1 and 5 | 3.39 | 0.3% to 0.7% |
 | Ours, price carried forward | 3.75 | 0% |
-| Ours, skip if no trade in the 24 hours | 3.03 | 11% to 27% |
+| Ours, skip if no trade in the 24 hours | 3.03 | 11% to 26% |
 | Ours, skip if no trade on that ET day | 2.58 | 13% to 34% |
 
 Almost no contract in their data has an empty day between two priced ones, which a rule that skips empty days would
