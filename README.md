@@ -20,7 +20,7 @@ Three things make this more than a re-run of someone else's regression:
 - **The fee treatment is not what the paper says it is.** Sixteen dated
   captures of Kalshi's own published fee schedule show the maker fee was
   never an exchange-wide regime change but a **per-series surcharge**, revised
-  five times, covering 8.0% → 14.4% of in-scope markets (61% → 66% of
+  four times in four months, covering 8.0% → 14.4% of in-scope markets (61% → 66% of
   *volume*). Charged and never-charged series trade in the same months, which
   allows a series-level difference-in-differences. Its answer is wide:
   **+0.015 [−0.011, 0.040]**, so it does not show whether the fee changed the
@@ -94,7 +94,7 @@ central findings reproduce on independently collected data: all five by-year
 slopes in sign and significance, the maker margin at ≥50c at **+2.09% against
 their +2.6%**, both tail maker shares within half a percentage point. Three
 things do not reproduce and all three are reported rather than smoothed — the
-sample is 28% smaller for a reason that is named and quantified, the overall
+sample is 28% smaller and only part of the gap can be explained, the overall
 maker return differs while its components match, and the 63-contract mismatch
 filter cannot be reconstructed from any public field.
 
@@ -199,8 +199,8 @@ original authors about the maker-return divergence.
 | Trade tape | **376,760,957 fills**, 62 monthly partitions, 12.4 GB |
 | R1 window (2021 → 2025-04) | 33,222 contracts, 10,061 events, 124,732 Yes prices |
 | R2 window (2025-05 → 2026-06) | 391,427 in-scope markets, all taped |
-| Tests | **496 passing**, no network required |
-| Manuscript checks | Paper A: every table cell and every number in the text; Paper B: 24 figures; quotations; LaTeX structure; both PDFs |
+| Tests | **500 passing**, no network required |
+| Manuscript checks | Paper A: every table cell and every number in the text; Paper B: 30 figures; quotations; LaTeX structure; both PDFs |
 
 All ten phases of the engineering brief are implemented: step-zero access gate,
 two-pass fetch, R1 filters and count reconciliation, the sourced fee schedule,
@@ -217,7 +217,7 @@ Requirements: Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 ```bash
 git clone https://github.com/Vladosyna/kalshi-makers-takers-persistence && cd kalshi-makers-takers-persistence
 uv sync
-uv run pytest                # 496 tests, no network required
+uv run pytest                # 500 tests, no network required
 uv run ruff check .
 uv run kmt --help
 uv run kmt step-zero         # hard gate -- re-verify before any fresh fetch
@@ -262,6 +262,7 @@ so it is not hand-written. These regenerate it and the evidence behind it:
 | `tools/measure_maker_fee_treatment.py` | Treated share of the R2 universe by month, and a join check that the fee schedule's series names match collected ones |
 | `tools/measure_mismatch_filter.py` | All four readings of BDW's 63-contract mismatch filter, against their 0.136% rate |
 | `tools/measure_polymarket_categories.py` | Control-venue strata coverage, with per-stratum samples to judge the rules on |
+| `tools/measure_r1_sample.py` | What each filter removes, how many trades the tape and the sample hold, and contracts by lookback day against BDW's Tables 1 and 5. `--pdf` checks the typed tables against the original |
 | `tools/check_panel_determinism.py` | Builds the R1 panel twice and compares rows, prices, order sizes and taker sides |
 | `tools/r2_readiness.py` | Which R2 months are **analysable** (quoted + spread-passing + taped), and whether each boundary is ready |
 | `tools/measure_endpoint_families.py` | Which trade endpoint answers by market age, how many markets need both, and how many are permanently unquotable |
@@ -281,7 +282,7 @@ careful human read, and each is named for what it caught.
 
 | Check | What it does | What it found |
 |---|---|---|
-| `tools/verify_paper_figures.py` | Paper A: rebuilds every table and every statement with a number from the artifacts, then requires each number left over to be on a list with a reason ([`paper_a_checks.py`](tools/paper_a_checks.py)). Paper B: 24 figures. Numbers taken from other people's work are counted as not checked | A headline sample size (392,597) that **no artifact supported**, and an escalation verdict left `escalate: true` under a rule that had been superseded. What it cannot find: an artifact that is itself wrong, which is how the 41% got through |
+| `tools/verify_paper_figures.py` | Paper A: rebuilds every table and every statement with a number from the artifacts, then requires each number left over to be on a list with a reason ([`paper_a_checks.py`](tools/paper_a_checks.py)). Paper B: 30 figures. Numbers taken from other people's work are counted apart, and so is a number whose sentence does not match the artifacts | A headline sample size (392,597) that **no artifact supported**, and an escalation verdict left `escalate: true` under a rule that had been superseded. What it cannot find: an artifact that is itself wrong, which is how the 41% got through |
 | `tools/audit_source_quotes.py` | Every quoted fragment in both drafts must be a recorded quotation from [`docs/source_quotes.yaml`](docs/source_quotes.yaml); `--pdf` re-verifies those against the source | **Three passages presented as quotations that the replicated paper does not say** — paraphrases from this project's own notes that hardened into quotation marks |
 | `tools/lint_tex.py` | Both `.tex` files are what [`paper_tex.py`](tools/paper_tex.py) generates from the Markdown; environments, braces, citations, refs, escaping, table shapes; the journal version names neither author nor repository | Its own first version, which used regexes whose backslash escaping silently matched nothing and reported a section that was sitting in the file |
 | `tools/check_doc_links.py` | Every relative link in every Markdown file, resolved against **git's index** rather than the working directory, case included | A case-only mismatch invisible on Windows: git tracked `Claude.md` while the filesystem showed `CLAUDE.md`. Its own first version could not detect this and had to be fixed by [a test](tests/test_doc_links.py) |
@@ -518,7 +519,7 @@ configured to restart unattended overnight.
 ```
 src/kalshi_mt/      the package: fetch, store, r1, r2, r3, fees, control, report
 tools/              one-shot measurements, provenance builders, manuscript checks
-tests/              496 tests, no network
+tests/              500 tests, no network
 docs/
   analysis_plan.md          R2 equations, thresholds, verdict vocabulary, and six
                             dated addenda -- committed before any R2 estimate

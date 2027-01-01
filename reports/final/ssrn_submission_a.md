@@ -16,9 +16,9 @@ Prediction Market: Evidence from Kalshi, 2021–2026
 
 Vladyslav Yurchyna — Independent Researcher — vlad.yurchina@outlook.com
 
-## Abstract (plain text, 236 words, same as the manuscript)
+## Abstract (plain text, 149 words, same as the manuscript)
 
-Tests for bias in prediction markets need a price for each contract and a pool of contracts. On a venue that is growing and changing what it lists, those two choices decide the result. We estimate the favorite–longshot slope on 424,646 Kalshi contracts, before and after May 2025, under seven rules for when the price is read. Before May 2025 the slope runs from +0.025 (95% interval 0.013 to 0.037) to −0.030 (−0.044 to −0.016). Two measurement effects explain part of the range. On the closing day most last trades sit within two cents of 0 or 100, on the side that won, which gives a slope of +0.020 with no bias in beliefs. A day after opening, last trades sit at the bid or the ask; with quoted midpoints instead, no bias is distinguishable from zero. The mix matters as much. Sports went from 4% to 57% of prices, and the share of the change due to composition is not identified, because its sign depends on which period's slopes value it. Read literally, the same contracts say that the bias persisted, strengthened, appeared or was never there. We also reconstruct Kalshi's 2025 maker fee, a surcharge on listed series, and find its effect on the slope too imprecisely estimated to sign (+0.015, −0.011 to 0.040). Claims that a bias survived, faded or responded to a policy should state the price, the moment and the mix.
+Tests for bias in prediction markets need a price for each contract and a pool of contracts. On a fast-growing venue those choices can decide the result. We estimate the favorite–longshot slope on 424,646 Kalshi contracts under seven rules for reading the price. For contracts closed before May 2025 it runs from +0.025 to −0.028, both distinguishable from zero. Final trades produce a positive slope mechanically, because most are made once the outcome is clear and prices stop at 1 and 99 cents. Trades soon after opening produce a negative one, partly from bid–ask bounce. Sports went from 4% to 57% of prices, and the contribution of composition is not identified. Read literally, the same data say that the bias persisted, strengthened, appeared or was never there. The effect of Kalshi's 2025 maker fee is too imprecise to sign. Studies should state the price, the moment and the mix.
 
 ## Keywords
 
@@ -100,13 +100,19 @@ CC licences are irrevocable, but non-exclusive: copyright stays with the author,
 who remains free to grant a publisher whatever rights the published version
 needs. The preprint stays CC BY-NC-ND; the journal version gets its own terms.
 
-**Unverified, and worth checking by hand.** Elsevier's policy notes that
-society-owned titles and double-anonymised journals may have different preprint
-policies and says to check the journal's Guide for Authors. IJF is published for
-the International Institute of Forecasters, so it falls in that category.
-ScienceDirect blocked both an automated fetch (403) and a browser session
-(Cloudflare), so IJF's own preprint policy was never read. Check it in the same
-pass as the abstract word limit, which is open for the same reason.
+**Still open: the journal's own policy on preprints.** Elsevier's policy notes that
+society-owned titles and double-anonymised journals may differ, and IJF is both. That
+part of its guide has not been read (next section).
+
+## The journal: International Journal of Forecasting
+
+From the [guide for authors](https://www.elsevier.com/journals/international-journal-of-forecasting/0169-2070/guide-for-authors),
+read in part on 2027-01-01. The page refuses automated access, so the two points below were not read a second time from here:
+
+- **Review is double-anonymised.** The journal gets `paper_a_composition_journal.pdf`, which has no author, e-mail,
+  repository address, note on the replaced version or SSRN number. It speaks of "an earlier draft" and not of a first version.
+  The cover letter to the editor says that a version was posted on SSRN, that its main result is withdrawn, and why.
+- **The abstract has 100 to 150 words.** It has 149. The tests fail if it leaves that range.
 
 ## Funder statement
 

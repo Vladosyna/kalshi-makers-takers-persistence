@@ -11,8 +11,9 @@ Three passes over `reports/final/paper_a_composition.md`:
    is on no list fails the check.
 
 The third pass is the one that finds a number nobody has a source for. Numbers
-from other papers cannot be checked against this repository; they are counted
-and printed as such, never as verified.
+from other papers have no file here. They were read at the source on 1 January
+2027 and are counted apart; a number whose sentence does not match our own files
+is counted as DISPUTED until the sentence is changed.
 
 Used by tools/verify_paper_figures.py (the Markdown) and tools/build_paper_pdf.py
 (the rendered PDF).
@@ -37,6 +38,9 @@ from kalshi_mt.r1.reproduction import BDW_PSI_BY_YEAR
 PAPER = ROOT / "reports" / "final" / "paper_a_composition.md"
 # What may stand between the first author and the year: more names, nothing else.
 COAUTHORS = r"(?:,? (?:and )?(?:d')?[A-Z][\w'-]+)*(?:'s)?,? ?\(?"
+ID = r"(?:[ABC]?\d+(?:\.\d+)?|[ABC]\b)"
+# "Table 4", "Sections 1 and 5.1", "Tables 4, 6, 7 and C1 to C3"
+CROSSREF = rf"\b(Section|Table|Figure|Appendix)s? ({ID}(?:(?:, | and | to ){ID}(?![\d,]*\d))*)"
 NUMBER = re.compile(r"\d[\d,]*\d(?:\.\d+)?|\d(?:\.\d+)?")
 
 
@@ -81,7 +85,7 @@ class Results:
         self.r1, self.lock = load("r1/r1_report.json"), load("r2/verdict_lock.json")
         self.v2, self.second = load("r2/decomposition_v2.json"), load("r2/second_pass.json")
         self.third, self.fee = load("r2/third_pass.json"), load("r2/fee_baseline.json")
-        self.ribbon = load("r2/escalation_run.json")["ribbon"]
+        self.ribbon, self.sample = load("r2/escalation_run.json")["ribbon"], load("r1/sample_checks.json")
         self.fees = yaml.safe_load((ROOT / "data" / "fees.yaml").read_text(encoding="utf-8"))
         self.copies = json.loads((ROOT / "docs/sources/fees/version_history.json").read_text(encoding="utf-8"))
         specs, b1, sched = self.v2["specs"], self.second["b1"], self.third["scheduled"]
@@ -105,14 +109,14 @@ def tables(r: Results) -> dict[str, list[list[str]]]:
 
     t["2"] = [[label, est(same[k]["pre"], "psi"), est(same[k]["post"], "psi")] for label, k in (
         ("24h after open", "open_24h"), ("24h before close", "24h_before_close"),
-        ("Prior days 1–10", "days_1_to_10"), ("Closing day, last trade", "day_0"))]
+        ("Prior days 1–10", "days_1_to_10"), ("Final trade", "day_0"))]
 
     a, b = day0["pre"], day0["post"]
-    t["3"] = [["Closing-day prices", f"{a['n']:,}", f"{b['n']:,}"],
+    t["3"] = [["Final trades", f"{a['n']:,}", f"{b['n']:,}"],
               ["At or below 2c, or at or above 98c", pct(a["share_extreme"], 1), pct(b["share_extreme"], 1)],
               ["Of these, on the side that won", pct(a["share_of_extreme_agreeing"], 2), pct(b["share_of_extreme_agreeing"], 2)],
               *([label, est(a[k], "psi"), est(b[k], "psi")] for label, k in (
-                  ("ψ, all closing-day prices", "all"), ("ψ, prices at or beyond 2c and 98c", "extreme"),
+                  ("ψ, all final trades", "all"), ("ψ, prices at or beyond 2c and 98c", "extreme"),
                   ("ψ, prices from 5c to 95c", "middle_5_95")))]
 
     t["4"] = [[label, period, f"{q[k]['last'][p]['n']:,}", est(q[k]["last"][p]), est(q[k]["midpoint"][p]), est(q[k]["difference"][p])]
@@ -190,6 +194,7 @@ def statements(r: Results) -> list[tuple[str, str]]:
     e, day0, same = r.main["estimates"], r.second["day0"], r.second["same_contracts"]
     ck = {k: v["estimates"] for k, v in r.clocks.items()}
     s1, open24 = ck["24h before scheduled end, still open"], ck["24h after open"]
+    bdw, filters, s2 = r.sample["original"], r.sample["funnel_earlier_period"], ck["24h before scheduled end, all"]
     std, prior, close24 = ck["Standard sample"], ck["Prior days 1–10"], ck["24h before close"]
     did, con, ev = r.fee["difference_in_differences"], r.fee["within_month_contrast"], r.third["event_contrast"]
     d0, s0, cs1 = did["all_prices"], con["all_prices"], con["s1"]
@@ -216,7 +221,7 @@ def statements(r: Results) -> list[tuple[str, str]]:
     quad = next(x for x in maker if x["form"] == "quadratic")
     day = lambda iso: f"{int(iso[8:])} {('May', 'June', 'July', 'August', 'September')[int(iso[5:7]) - 5]}"  # noqa: E731
     bounds, shr = r.fees["scope_bounds_post_pdf"], lambda p, k: 1 - both["midpoint"]["var_p"][k] / both["last"]["var_p"][k]
-    words = {5: "five", 6: "six", 7: "seven", 10: "ten", 16: "sixteen", 3: "three"}
+    words = {4: "four", 5: "five", 7: "seven", 10: "ten", 16: "sixteen"}
 
     # Claims without a number of their own, which the numbers below rest on.
     assert r.v2["specs"]["e1_pre_is_2024"]["categories"][0]["clusters_pre"] == 1, "one sports event in 2024"
@@ -226,58 +231,84 @@ def statements(r: Results) -> list[tuple[str, str]]:
     assert all(x["change"]["ci_hi"] < 0 for x in r.sports.values())
     assert all(v["estimates"]["psi_post"]["ci_hi"] < 0 for k, v in r.clocks.items() if k != "Standard sample")
 
+    # Both ends of the range in the abstract; the rule of Addendum 9 for the scheduled clock.
+    assert std["psi_pre"]["ci_lo"] > 0 > open24["psi_pre"]["ci_hi"]
+    assert s1["psi_pre"]["ci_hi"] < 0 < s2["psi_pre"]["ci_hi"] and max(s1["psi_post"]["ci_hi"], s2["psi_post"]["ci_hi"]) < 0
+    # Section 3: a quarter of the gap, and most of the rest.
+    gap = BDW_TARGETS["yes_contracts"] - n_pre
+    assert 0.24 < filters["no_quotes_served"] / gap < 0.26
+    assert (filters["under_24h"] + filters["spread_over_20c"]) / (gap - filters["no_quotes_served"]) > 0.5
+    assert filters["volume"] < BDW_TARGETS["yes_contracts"]
+    assert all(round(year[y]["fit"]["psi"], 3) <= BDW_PSI_BY_YEAR[y] for y in year), "the same or smaller in every year"
+    assert all(x["psi"] > 0 for x in bdw["table_5"]), "positive on all eleven days"
+    # Section 7.3: what the four intervals take in.
+    size = std["psi_pre"]["point"]
+    assert all(did[k]["delta_did_ci_hi"] > size for k in did)
+    assert [k for k in did if did[k]["delta_did_ci_lo"] < -size] == ["open_24h", "s1"]
+    assert [k for k in con if con[k]["delta_did_ci_lo"] > 0] == ["s1"]
+    assert lists["first_two_lists"]["closed_before"] == "2025-07-08" and lists["through_17_sep"]["closed_before"] == "2025-09-18"
+
     f: list[tuple[str, str]] = []
     add = lambda text, source: f.append((norm(text), source))  # noqa: E731
 
     # Head and abstract
     add(f"composition accounted for {pct(old['between'] / old['aggregate'])} of a rise", "verdict_lock.decomposition.fee")
     add(f"slope on {n_pre + n_post:,} Kalshi contracts", "second_pass.day0")
-    add(f"slope runs from {num(std['psi_pre']['point'])} (95% interval {bound(std['psi_pre']['ci_lo'])} to {bound(std['psi_pre']['ci_hi'])}) "
-        f"to {num(s1['psi_pre']['point'])} ({bound(s1['psi_pre']['ci_lo'])} to {bound(s1['psi_pre']['ci_hi'])})", "decomposition_v2, third_pass.scheduled")
-    add(f"gives a slope of {num(day0['pre']['extreme']['psi'])} with no bias in beliefs", "second_pass.day0")
-    add(f"Sports went from {pct(sp['share_pre'])} to {pct(sp['share_post'])} of prices, and the share", "decomposition_v2 (e3)")
-    add(f"to sign ({num(d0['delta_did'])}, {bound(d0['delta_did_ci_lo'])} to {bound(d0['delta_did_ci_hi'])})", "fee_baseline")
+    add(f"it runs from {num(std['psi_pre']['point'])} to {num(open24['psi_pre']['point'])}, both distinguishable from zero", "decomposition_v2, second_pass.b1")
+    assert min(day0[p]["share_extreme"] for p in day0) > 0.5, "most final trades are near 0 or 100"
+    add(f"Sports went from {pct(sp['share_pre'])} to {pct(sp['share_post'])} of prices, and the contribution", "decomposition_v2 (e3)")
     # 1. Introduction
     add(f"comparison on {n_pre + n_post:,} contracts under {words[len(r.clocks)]} rules", "second_pass.day0")
     add(f"the slope is {num(std['psi_pre']['point'])} on the sample used in earlier work", "decomposition_v2")
-    add(f"It is {num(open24['psi_pre']['point'])} for the last trade 24 hours after the contract opened, and "
-        f"{num(s1['psi_pre']['point'])} for the last trade 24 hours before its scheduled end", "second_pass.b1, third_pass.scheduled")
+    add(f"It is {num(open24['psi_pre']['point'])} for the last trade 24 hours after the contract opened. Both intervals", "second_pass.b1")
     add(f"on the same {same['open_24h']['pre']['n']:,} contracts, the slope is {num(same['open_24h']['pre']['psi'])} a day after opening and "
-        f"{num(same['day_0']['pre']['psi'])} on the closing day", "second_pass.same_contracts")
+        f"{num(same['day_0']['pre']['psi'])} at the final trade", "second_pass.same_contracts")
     add(f"when it was {pct(sp['share_pre'])} of the sample and almost none when it was {pct(sp['share_post'])}", "decomposition_v2 (e3)")
-    add(f"revised {('', '', '', '', '', 'five')[len(maker)]} times", "data/fees.yaml: four extensions and the removal on 17 September")
+    add(f"revised {words[len(set(sizes)) - 1]} times in four months", "docs/sources/fees/version_history.json")
     add(f"The estimate is {num(d0['delta_did'])} with an interval from {bound(d0['delta_did_ci_lo'])} to {bound(d0['delta_did_ci_hi'])}", "fee_baseline")
     # 2. Related work: our own number only
-    add(f"at the earlier mix ({num(e['psi_post_premix']['point'])}, Table 7)", "decomposition_v2 (e3)")
+    assert num(e["psi_post_premix"]["point"]) == "+0.023", "Section 2: the value Gatto reports is the value we find at the earlier mix"
     # 3. Data
-    add(f"The tape holds {trades:,} trades", "r1_report.taker_field_population_by_era")
-    add(f"This leaves {n_pre + n_post:,} contracts. We call the {n_pre:,} that closed", "second_pass.day0")
+    assert trades == r.sample["tape"]["trades"]
+    add(f"within {pct(filters['events_at_volume'] / BDW_TARGETS['events'] - 1, 1)} of the published number of events", "sample_checks.funnel")
+    add(f"This leaves {n_pre + n_post:,} contracts", "second_pass.day0")
+    add(f"We call the {n_pre:,} that closed by 30 April 2025", "second_pass.day0")
     add(f"and the {n_post:,} that closed from", "second_pass.day0")
-    add(f"Our slope is {year['2021']['fit']['psi']:.3f} for 2021 and {year['2025']['fit']['psi']:.3f} for January to April 2025, against "
-        f"{BDW_PSI_BY_YEAR['2021']:.3f} and {BDW_PSI_BY_YEAR['2025']:.3f} in", "r1_report.by_year_psi; r1/reproduction.py for theirs")
+    *first, last = (f"{year[y]['fit']['psi']:.3f}" for y in sorted(year))
+    *theirs, their_last = (f"{BDW_PSI_BY_YEAR[y]:.3f}" for y in sorted(year))
+    add(f"Ours are {', '.join(first)} and {last} for 2021 to 2025, against {', '.join(theirs)} and {their_last}", "r1_report.by_year_psi; r1/reproduction.py for theirs")
+    add(f"Pooled, the slope is {bound(std['psi_pre']['point'])} against", "decomposition_v2")
+    add(f"which is {100 * mt['maker_return']:+.2f}% in our data", "r1_report.maker_taker_split")
+    add(f"We hold {filters['volume']:,} contracts before applying them", "sample_checks.funnel")
     add(f"is +{mt['maker_return_50c_plus']:.2%} against", "r1_report.maker_taker_split")
     add(f"{n_pre:,} contracts against {BDW_TARGETS['yes_contracts']:,}", "second_pass.day0; r1/reconcile.py for theirs")
     add(f"For {r.v2['unmapped']['contracts']:,} later contracts", "decomposition_v2.unmapped")
     # 4. Measurement
     add(f"with {r.v2['bootstrap']['draws']} draws", "decomposition_v2.bootstrap")
+    add(f"their count of {bdw['prices_per_contract']:.2f} prices per contract", "sample_checks.original")
     # 5.1
     add(f"the standard sample gives {est(std['psi_pre'])}", "decomposition_v2")
-    add(f"Dropping the closing day leaves {est(prior['psi_pre'])}", "decomposition_v2")
+    add(f"Dropping the final trade leaves {est(prior['psi_pre'])}", "decomposition_v2")
     add(f"before the close the estimate is {num(close24['psi_pre']['point'])} and its interval includes zero", "decomposition_v2")
-    add(f"{est(open24['psi_pre'])} at 24 hours after opening and {est(s1['psi_pre'])} at 24 hours before", "second_pass.b1, third_pass.scheduled")
+    add(f"the original reports {bdw['table_5'][1]['psi']:.3f} with a standard error of {bdw['table_5'][1]['se']:.3f} for", "sample_checks.original (their Table 5)")
+    add(f"the slope is negative, {est(open24['psi_pre'])}", "second_pass.b1")
+    add(f"{est(s1['psi_pre'])} for contracts still open at that moment and {est(s2['psi_pre'])} for all contracts", "third_pass.scheduled")
     add(f"the standard sample gives {est(std['psi_post'])}", "decomposition_v2")
-    add(f"a slope of {num(day0['post']['all']['psi'])} on closing-day prices, which are a third of the sample, and one of "
+    add(f"a slope of {num(day0['post']['all']['psi'])} on final trades, which are a third of the sample, with one of "
         f"{num(prior['psi_post']['point'])} on the ten days before", "second_pass.day0, decomposition_v2")
     add(f"{same['open_24h']['pre']['n']:,} in the earlier period and {same['open_24h']['post']['n']:,} in the later one. The first", "second_pass.same_contracts")
     # 5.2
-    add(f"{pct(day0['pre']['share_extreme'], 1)} of contracts in the earlier period and {pct(day0['post']['share_extreme'], 1)} in the later one "
-        f"were priced within two cents of 0 or 100, and at least {pct(min(day0[p]['share_of_extreme_agreeing'] for p in day0), 2)}", "second_pass.day0")
+    add(f"In the earlier period {pct(day0['pre']['share_extreme'], 1)} of final trades were within two cents of 0 or 100, and in the later one "
+        f"{pct(day0['post']['share_extreme'], 1)}. At least {pct(min(day0[p]['share_of_extreme_agreeing'] for p in day0), 2)}", "second_pass.day0")
+    ses = [x["se"] for x in bdw["table_5"]]
+    add(f"Its slope on final prices is {bdw['table_5'][0]['psi']:.3f} with a standard error of {ses[0]:.3f}, against standard errors of {min(ses[1:]):.3f} to "
+        f"{max(ses[1:]):.3f} on the ten days before", "sample_checks.original (their Table 5)")
     add(f"Their slope is {num(day0['post']['extreme']['psi'])} in both periods", "second_pass.day0")
-    add(f"These prices are {pct(n_pre / r.main['n_pre'])} of the standard sample in the earlier period and {pct(n_post / r.main['n_post'])} in the later one",
+    add(f"Final trades are {pct(n_pre / r.main['n_pre'])} of the standard sample in the earlier period and {pct(n_post / r.main['n_post'])} in the later one",
         "second_pass.day0 over decomposition_v2.n")
     # 5.3
-    add(f"For {q['sample']['pre']['asked']:,} contracts from each period", "third_pass.quotes.sample")
-    add(f"at or above the ask in {pct(book['post']['share_last_at_or_above_ask'])} of contracts and at or below the bid in "
+    add(f"We drew {q['sample']['pre']['asked']:,} contracts from each period", "third_pass.quotes.sample")
+    add(f"at or above the ask in {pct(book['post']['share_last_at_or_above_ask'])} of cases and at or below the bid in "
         f"{pct(book['post']['share_last_at_or_below_bid'])}. In the earlier period the shares are {pct(book['pre']['share_last_at_or_above_ask'])} and "
         f"{pct(book['pre']['share_last_at_or_below_bid'])}", "third_pass.quotes.both_sides.book")
     add(f"The median spread is {book['post']['median_spread_cents']:.0f} to {book['pre']['median_spread_cents']:.0f} cents and the mean "
@@ -303,8 +334,8 @@ def statements(r: Results) -> list[tuple[str, str]]:
     add(f"account for {bound(-e['E_post']['point'])} of the fall", "decomposition_v2 (e3)")
     add(f"split the change of {num(e['A_common']['point'])} in categories", "decomposition_v2 (e3)")
     add(f"whose slope was {num(sp['psi_pre'])} when it was small and {num(sp['psi_post'])} when it was large", "decomposition_v2 (e3)")
-    add(f"a rise of {bound(old['aggregate'])}, of which {pct(old['between'] / old['aggregate'])} was composition. The measured total is a fall of "
-        f"{bound(-e['A']['point'])}", "verdict_lock.decomposition.fee, decomposition_v2 (e3)")
+    add(f"It appeared to be a rise of {bound(old['aggregate'])}, and the measured total is a fall of {bound(-e['A']['point'])}", "verdict_lock.decomposition.fee, decomposition_v2 (e3)")
+    add(f"the {r.v2['unmapped']['contracts']:,} contracts with a recovered category", "decomposition_v2.unmapped")
     add(f"by between {min(changes):.3f} and {max(changes):.3f}", "third_pass.sports")
     add(f"only {min(events)} to {max(events)} sports events", "third_pass.sports")
     add(f"after opening give {est(both['midpoint']['sports']['sports_post'])}", "third_pass.quotes.both_sides.midpoint.sports")
@@ -312,28 +343,40 @@ def statements(r: Results) -> list[tuple[str, str]]:
     add(f"{words[len(r.copies)]} dated copies of Kalshi's fee schedule, from July {r.copies[0]['capture'][:4]} to February {r.copies[-1]['capture'][:4]}, and fee data for "
         f"all {lists['series_in_fee_catalog']:,} series", "docs/sources/fees/version_history.json, fee_baseline.printed_lists")
     sz = sorted(set(sizes))
-    add(f"From {day(maker[0]['effective_from'])} 2025 the fee applied to a printed list of {sz[0]} series, extended to {sz[1]}, {sz[2]}, {sz[3]} and finally "
-        f"{sz[4]} by {day(maker[-1]['effective_from'])} 2025", "docs/sources/fees/version_history.json, data/fees.yaml")
-    add(f"it reached {pct(lists['first_two_lists']['share_of_markets'], 1)} of the markets that pass our volume and duration filters, and "
+    add(f"From {day(maker[0]['effective_from'])} 2025 the fee applied to a printed list of {sz[0]} series. Later versions of the list had {sz[1]}, {sz[2]}, {sz[3]} and, "
+        f"from {day(maker[-1]['effective_from'])} 2025, {sz[4]} series", "docs/sources/fees/version_history.json, data/fees.yaml")
+    add(f"Under the first two lists, up to 7 July, the fee reached {pct(lists['first_two_lists']['share_of_markets'], 1)} of the markets that pass our volume and duration filters, and "
         f"{pct(lists['first_two_lists']['share_of_volume'])} of their volume", "fee_baseline.printed_lists")
-    add(f"the shares are {pct(lists['through_17_sep']['share_of_markets'], 1)} and {pct(lists['through_17_sep']['share_of_volume'])}", "fee_baseline.printed_lists")
-    add(f"a flat {100 * maker[0]['rate']:.2f} cents per contract", "data/fees.yaml")
+    add(f"Up to 17 September the shares are {pct(lists['through_17_sep']['share_of_markets'], 1)} and {pct(lists['through_17_sep']['share_of_volume'])}", "fee_baseline.printed_lists")
+    add(f"At first it was {100 * maker[0]['rate']:.2f} cents per contract", "data/fees.yaml")
+    add(f"we count only the {r.fee['series_after_last_list']} as charged", "fee_baseline.series_after_last_list")
     add(f"on {day(quad['effective_from'])} 2025", "data/fees.yaml")
     add(f"{len(bounds['lower'])} series appear at both ends of the gap and {len(bounds['upper'])} at either end", "data/fees.yaml")
-    add(f"The difference-in-differences estimate is {fee(d0)}", "fee_baseline")
-    wide = max(abs(ev["ci_lo"]), abs(ev["ci_hi"]))
-    add(f"gives an average of {num(ev['point'])} with an interval of ±{wide:.3f}", "third_pass.event_contrast")
+    ds = [did[k]["delta_did"] for k in did]
+    add(f"The estimates run from {num(min(ds))} to {num(max(ds))}", "fee_baseline")
+    half_width = (ev["ci_hi"] - ev["ci_lo"]) / 2
+    add(f"gives an average of {num(ev['point'])} with an interval of ±{half_width:.3f}", "third_pass.event_contrast")
     add(f"On the standard sample it is {fee(s0)}", "fee_baseline")
     add(f"a slope lower by {bound(-d0['delta_ever'])} than the others, and the estimated effect of the fee is {num(d0['delta_did'])}", "fee_baseline")
-    add(f"the contrast ranges up to {fee(cs1)}", "fee_baseline")
+    add(f"There the contrast is {fee(cs1)}, the only one that excludes zero. Most of it is the difference that existed without the fee, "
+        f"{num(did['s1']['delta_ever'])}, and not the estimated effect, {num(did['s1']['delta_did'])}", "fee_baseline")
+    base = d0["baseline"]
     add(f"stands for the baseline of {d0['n_treated_series']} series", "fee_baseline")
-    add(f"The {words[study['pretrend_df']]} months before the fee are jointly indistinguishable from the reference month (p = {study['pretrend_p']:.2f})", "second_pass.event_repaired")
+    add(f"Only {base['series_with_prices_before']} of the {base['charged_series']} have prices from before their first charge. They supply {pct(base['share_from_those_series'])} of the charged", "fee_baseline")
+    eco = [x for x in base["by_series"] if x["series_ticker"] in ("KXCPI", "KXCPIYOY", "KXU3", "KXPAYROLLS")]
+    add(f"four series on economic releases are {pct(sum(x['before'] for x in eco) / base['baseline_prices'])} of the prices before the fee and "
+        f"{pct(sum(x['charged'] for x in eco) / base['charged_prices'])} of those after it", "fee_baseline.baseline.by_series")
+    add(f"The {words[study['pretrend_df']]} estimates before the fee, the first of which pools everything six or more months earlier, are jointly "
+        f"indistinguishable from the reference month (p = {study['pretrend_p']:.2f})", "second_pass.event_repaired")
     add(f"standard errors of {min(before_se):.3f} to {max(before_se):.3f}", "second_pass.event_repaired")
-    add(f"The {words[study['posttrend_df']]} months after the fee are jointly different from the reference month (p = {study['posttrend_p']:.3f})", "second_pass.event_repaired")
+    add(f"The {words[study['posttrend_df']]} estimates from the first month of the fee on, the last of which pools everything from the ninth month, are jointly "
+        f"different from the reference month (p = {study['posttrend_p']:.3f})", "second_pass.event_repaired")
     add(f"the estimates are {num(ev['mean_pre'])} before the fee and {num(ev['mean_post'])} after it", "third_pass.event_contrast")
     # 8
     add(f"24 hours after opening for {q['all_quotes']['contracts']:,} contracts", "third_pass.quotes.all_quotes")
     # Appendices
+    kept = next(x["contracts"] for x in r.v2["unmapped"]["by_category"] if x["category_mapped"] == "Sports")
+    add(f"leave out {kept:,} sports contracts whose category was recovered; with them the change in the first row is {num(sp['psi_post'] - sp['psi_pre'])}", "decomposition_v2.unmapped, e3")
     push = [two["sides"][p]["averaging_push_at_most"] for p in ("pre", "post")]
     add(f"Its slopes, {num(two['two_sided']['pre']['point'])} in the earlier period and {num(two['two_sided']['post']['point'])} in the later one at 24 hours "
         f"after opening, are within what this would produce at most ({num(push[0])} and {num(push[1])})", "third_pass.two_sided.open_24h")
@@ -350,16 +393,22 @@ def statements(r: Results) -> list[tuple[str, str]]:
 
 # -- numbers with no result file behind them ----------------------------------
 
-SETTING, ARITH, DATE, OTHERS, REF = "setting", "arithmetic", "date", "another source, not checked here", "reference"
+SETTING, ARITH, DATE, REF = "setting", "arithmetic", "date", "reference"
+# Read at the source on 1 January 2027: BDW's PDF (Tables 1 and 5 and the maker and
+# taker returns also by tools/measure_r1_sample.py --pdf), daru.finance, the README
+# of pm-calibration, jbecker.dev ("72.1 million trades").
+CHECKED = "another source, read there"
+UNCHECKED = "another source, NOT checked"
+DISPUTED = "DISPUTED: the sentence does not match our files"
 
 CONSTANTS: list[tuple[str, str]] = [
     # filters, clocks, grid: src/kalshi_mt/r1/filters.py, r1/panel.py, tools/run_*_pass.py
-    (r"at least \$1,000 over their life", SETTING), (r"at least 24 hours, and closed", SETTING),
+    (r"states that filter as \$1,000\. We apply it as 1,000 units", SETTING), (r"at least 24 hours, closed with", SETTING), (r"the 24-hour and spread filters", SETTING),
     (r"spread of at most 20 cents", SETTING), (r"\b(24|72) hours\b", SETTING), (r"\b24h\b|\b72h\b|at 72 hours", SETTING),
     (r"prior days 1-10|Prior days 1-10|\| up to 11 \| no, counts|\| up to 10 \| no$", SETTING), (r"95% interval", SETTING), (r"95% intervals", SETTING),
     (r"at most 10 cents", SETTING), (r"between 5 and 95 cents", SETTING), (r"within two cents of 0 (?:or|and) 100", SETTING),
     (r"at or below 2c, or at or above 98c|50 cents or more", SETTING), (r"at least 1% in either period", SETTING),
-    (r"beyond 1 or 99 cents", SETTING), (r"under 50 events|prices from 5c to 95c", SETTING), (r"\| 1 \| (?:no|partly|yes)$", SETTING),
+    (r"beyond 1 or 99 cents|stop at 1 and 99 cents", SETTING), (r"under 50 events|prices from 5c to 95c", SETTING), (r"\| 1 \| (?:no|partly|yes)$", SETTING),
     (r"equal to 1 if the event happens and 0 if not", ARITH), (r"24 hours after opening for 10,000", SETTING),
     # derivations in Section 4 and Appendix A; recomputed in arithmetic() below
     (r"99 cents if the event happened and 1 cent if it did not", ARITH), (r"is \+1 cent at the high price and -1 cent", ARITH),
@@ -378,12 +427,20 @@ CONSTANTS: list[tuple[str, str]] = [
     (r"\b(?:28 )?July 2026\b|\b29 August 2026\b|\bDecember 2026\b", DATE),
     (r"\bIn 2025\b|\bin 2025\b|Kalshi's 2025 maker fee|the 2025 maker fee|survived 2025|before 2025|calendar 2024|the 2024 mix|2024 only|For 2024 the split|2021-2026", DATE),
     (r"\b(?:28 July|27 August|26 December)\b|Date \(2026\)|closed by 30 April|on 8 September|by 17 September", DATE),
-    (r"Addendum \d+", REF), (r"SSRN 7364100", OTHERS),
+    (r"Addendum \d+", REF), (r"SSRN 7364100", UNCHECKED),
     # other papers' results
-    (r"72 million Kalshi trades", OTHERS), (r"a slope of 0\.022 with a standard error of 0\.008", OTHERS),
-    (r"a floor of \$10,000 lowers a related slope on Kalshi from 1\.06 to 0\.72, where 1 means", OTHERS), (r"against \+2\.6%", OTHERS),
+    (r"72 million Kalshi trades", CHECKED), (r"a slope of 0\.023 with a standard error of 0\.004 after April 2025", CHECKED),
+    (r"he reports 0\.008 \(0\.007\) before and 0\.043 \(0\.006\) after", CHECKED),
+    (r"a floor of \$10,000 lowers a related slope on Kalshi from 1\.06 to 0\.72, where 1 means", CHECKED),
+    (r"against \+2\.6%", CHECKED), (r"Pooled, the slope is 0\.025 against 0\.034", CHECKED), (r"and -9\.64% in theirs", CHECKED),
+    # The tape holds that many trades for 425,825 contracts. The 424,646 of the
+    # sentence have 375,535,880 (sample_checks.tape).
+    (r"contracts with 376,760,957 trades", DISPUTED),
+    # 2.50 was measured on the sample of July 2026. The same rule gives 2.48 on the
+    # final one (sample_checks.lookback_earlier_period.first_rule_of_this_project).
+    (r"in our data skipping gives 2\.50", DISPUTED),
     # cross-references and the like
-    (r"(?:Sections?|Tables?|Figures?|Appendix) (?:[ABC]?\d+(?:\.\d+)?|[ABC])(?: and \d+(?:\.\d+)?)?", REF),
+    (CROSSREF, REF),
     (r"C52, C53, G13, G14", REF), (r"^#+ \d+(?:\.\d+)*\.? ", REF), (r"figure\d\.png", REF), (r"^\d\. ", REF),
 ]
 
@@ -414,8 +471,8 @@ def references(md: str) -> list[str]:
     bad = [] if heads == want else [f"section numbers out of order: {heads}"]
     have = {"Section": set(heads), "Appendix": set(re.findall(r"(?m)^## Appendix ([A-Z])\.", md)),
             "Table": set(re.findall(r"(?m)^\*\*Table ([ABC]?\d+)\.", md)), "Figure": set(re.findall(r"\*\*Figure (\d+)\.", md))}
-    for kind, first, second in re.findall(r"\b(Section|Table|Figure|Appendix)s? ([ABC]?\d+(?:\.\d+)?|[ABC]\b)(?: and (\d+(?:\.\d+)?))?", md):
-        bad += [f"{kind} {x} does not exist" for x in (first, second) if x and x not in have[kind]]
+    for kind, ids in re.findall(CROSSREF, md):
+        bad += [f"{kind} {x} does not exist" for x in re.split(r", | and | to ", ids) if x not in have[kind]]
     for kind in ("Table", "Figure"):
         listed = re.findall(rf"\*\*{kind} ([ABC]?\d+)\.", md)
         if len(listed) != len(set(listed)):

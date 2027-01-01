@@ -225,6 +225,24 @@ DuckDB ASOF JOIN — literally "last trade at or before this instant". Carrying
 forward from the stored `price_panel` rows instead would inherit Pass 1's
 same-ET-day restriction and so be an approximation.
 
+**Added 2027-01-01: better evidence than the average.** On the final sample carrying forward gives 3.75 prices per
+contract and skipping 2.58 to 3.03, so 3.39 lies between the two and does not decide between them. (The 2.50 above is
+from the July sample; the same rule gives 2.48 on the final one.) The original's Tables 1 and 5 do decide. Together they
+give, for each day, the contracts that reach back at least that far and the contracts that have a price on it:
+
+| Rule | Prices per contract | Gaps on days 1 to 9 |
+|---|---|---|
+| BDW, Tables 1 and 5 | 3.39 | 0.3% to 0.7% |
+| Ours, price carried forward | 3.75 | 0% |
+| Ours, skip if no trade in the 24 hours | 3.03 | 11% to 27% |
+| Ours, skip if no trade on that ET day | 2.58 | 13% to 34% |
+
+Almost no contract in their data has an empty day between two priced ones, which a rule that skips empty days would
+produce in large numbers. Their footnote 3 still reads as skipping: "the last trade before 5.57pm for each of the previous
+days that trades were available". One difference stays open. Only 58% of their contracts have a price on day 1, against 77%
+of ours under carrying forward; from day 2 on the shares are close (30% against 35%, and 15% against 15% on day 10).
+Source: `tools/measure_r1_sample.py`, `reports/r1/sample_checks.json`; its `--pdf` option checks the tables against the original.
+
 ### 2.3 Entry price: every observation, not just the closing day
 
 BDW's stated ≈ −20% average pre-fee return decides this one:
@@ -313,6 +331,9 @@ After both re-pins: events −19.8%, contracts −29.3%, prices −22.4% (from
 structurally uncomputable) off 44,946 at the volume stage. For BDW to report
 46,282 *after* those same filters, their spread and duration filters must have
 bitten far less than ours — which for the spread half is exactly 4.1.
+
+**Corrected 2027-01-01.** 4.1 explains 3,257 of the 13,060 contracts we are short, a quarter, and not the gap. Paper B said
+the spread filter "dominated" it, and gave 3,451 wide markets where the database has 3,298. Both are corrected there.
 
 ### 4.3 The 63-contract mismatch filter does not reproduce
 

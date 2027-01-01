@@ -32,11 +32,12 @@ against their +2.6%. The maker share of the two extreme price bands, on the
 basis the original states it, is 43.1% and 57.0% against their 43.5% and 56.5%.
 The win-rate curve reproduces directly.
 
-**Our sample is smaller and we can say why.** We recover 33,222 contracts
-against their 46,282. The gap is dominated by the closing-spread filter: 3,257
-markets clearing the volume and duration screens have no bid–ask history that
-Kalshi will serve at all, which is structural rather than a collection
-shortfall.
+**Our sample is smaller, and we can explain only part of the gap.** We recover
+33,222 contracts against their 46,282. A quarter of the gap is 3,257 markets
+that clear the volume and duration screens and have no bid–ask history that
+Kalshi will serve at all, so the spread filter cannot be applied to them. The
+24-hour and spread filters themselves remove another 5,152 and 3,298, more than
+the published counts leave room for. We do not know why.
 
 **Two construction ambiguities in the paper's prose are resolved against its own
 arithmetic**, and both change the sample materially: the volume screen is
@@ -172,14 +173,16 @@ The doubled panel is exactly twice the Yes-only panel, as it must be.
 **Where the shortfall comes from.** Of 39,794 markets clearing the volume and
 duration screens, 3,257 (8.2%) carry a quote row whose spread is null: Kalshi
 serves no bid–ask history for them, so no amount of additional collection
-recovers them. Only 11 markets (0.03%) are merely unfetched. A further 3,451 are
-genuinely wide and correctly excluded.
+recovers them. That is a quarter of the gap of 13,060 contracts. Only 11 markets
+(0.03%) are merely unfetched. A further 3,298 are genuinely wide and correctly
+excluded, and 5,152 were removed before that because they were open for less than
+24 hours.
 
-For the original to report 46,282 contracts *after* the same screens, its spread
-filter must have bitten far less than ours. We cannot determine why from public
-information. The most likely explanation is an asymmetry in bid–ask history
-availability between their extract and what the API now serves, which would be a
-data-vintage effect rather than a methodological difference. We report the gap
+We hold 44,946 contracts before the duration and spread screens, fewer than the
+46,282 the original reports *after* them, so these screens must have removed far
+less there than here. We cannot determine why from public information. An
+asymmetry in bid–ask history between their extract and what the API now serves, a
+data-vintage effect, would account for the 3,257 and no more. We report the gap
 rather than adjusting a filter until it closes.
 
 ## 5. Results

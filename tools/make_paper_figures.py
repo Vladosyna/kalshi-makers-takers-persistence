@@ -41,7 +41,7 @@ def triple(e: dict) -> tuple[float, float, float]:
 def figure1(out: Path) -> None:
     v2, second, third = load("decomposition_v2.json"), load("second_pass.json"), load("third_pass.json")
     main = [
-        ("Standard sample: closing day\nand up to 10 prior days", v2["specs"]["primary"]["estimates"]),
+        ("Standard sample: final trade\nand up to 10 prior days", v2["specs"]["primary"]["estimates"]),
         ("Prior days 1–10 only", v2["specs"]["e4a_no_lookback_day_0"]["estimates"]),
         ("24 hours before close", v2["specs"]["e4b_24h_before_close"]["estimates"]),
         ("24 hours before scheduled end,\ncontracts still open", third["scheduled"]["s1"]["estimates"]),

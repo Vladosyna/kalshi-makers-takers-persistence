@@ -80,6 +80,11 @@ def build_checks() -> list[Check]:
 
     b("B: total fills", fills, "{:,} fills",
       source="r1_report.taker_field_population_by_era (summed)")
+    sample = _load(PROJECT_ROOT / "reports" / "r1" / "sample_checks.json")["funnel_earlier_period"]
+    for label, value in (("contracts at the volume screen", sample["volume"]), ("events at the volume screen", sample["events_at_volume"]),
+                         ("removed by the 24-hour screen", sample["under_24h"]), ("no quotes served", sample["no_quotes_served"]),
+                         ("spread over 20c", sample["spread_over_20c"]), ("gap in contracts", 46_282 - r1["in_scope_markets"])):
+        b(f"B: {label}", value, "{:,}", source="sample_checks.funnel_earlier_period")
     b("B: in-scope contracts", r1["in_scope_markets"], "{:,}",
       source="r1_report.in_scope_markets")
     b("B: Yes prices", lock["r1_panel_n"], "{:,}", source="verdict_lock.r1_panel_n")
@@ -196,12 +201,13 @@ def main() -> int:
 
     a = paper_a_checks.compare()
     listed = dict(a["listed"])
-    others = listed.pop(paper_a_checks.OTHERS, 0)
+    read, unread, disputed = (listed.pop(k, 0) for k in (paper_a_checks.CHECKED, paper_a_checks.UNCHECKED, paper_a_checks.DISPUTED))
     print(f"{PAPER_A.name}")
     print(f"  {a['tables']} tables rebuilt from the artifacts, {a['cells']} cells compared")
     print(f"  {a['statements']} statements rebuilt from the artifacts, {a['from_artifacts']} numbers in them")
     print("  not results, on a list with a reason: " + ", ".join(f"{n} {k}" for k, n in listed.items()))
-    print(f"  from other people's work, NOT checked: {others}")
+    print(f"  from other people's work, read at the source: {read}; not checked: {unread}")
+    print(f"  disputed, the sentence does not match our files: {disputed}")
     print(f"  {len(a['errors'])} problem(s)")
     for e in a["errors"]:
         print(f"    FAIL {e}")
