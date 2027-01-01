@@ -355,7 +355,7 @@ This research did not receive any specific grant from funding agencies in the pu
 
 The collection and analysis code, the archived fee schedules, the category table, the analysis plan with its dated amendments and all result files are public at https://github.com/Vladosyna/kalshi-makers-takers-persistence. The repository contains no code that places orders.
 
-## Declaration of Generative AI and AI-assisted technologies in the writing process
+## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 
 During the preparation of this work the author used Claude (Anthropic) to draft and revise the manuscript, to write the data-collection and analysis code, and to check calculations. The author reviewed and edited the content as needed and takes full responsibility for the content of the publication.
 
@@ -363,57 +363,57 @@ During the preparation of this work the author used Claude (Anthropic) to draft 
 
 ## References
 
-Becker, J., 2026. The Microstructure of Wealth Transfer in Prediction Markets. SSRN Working Paper 7217640.
+Becker, J. (2026). *The Microstructure of Wealth Transfer in Prediction Markets.* SSRN Working Paper 7217640. https://doi.org/10.2139/ssrn.7217640.
 
-Berg, J.E., Nelson, F.D., Rietz, T.A., 2008. Prediction market accuracy in the long run. *International Journal of Forecasting* 24 (2), 285–300.
+Berg, J.E., Nelson, F.D. & Rietz, T.A. (2008). Prediction market accuracy in the long run. *International Journal of Forecasting*, 24(2), 285–300.
 
-Blinder, A.S., 1973. Wage discrimination: reduced form and structural estimates. *Journal of Human Resources* 8 (4), 436–455.
+Blinder, A.S. (1973). Wage discrimination: reduced form and structural estimates. *Journal of Human Resources*, 8(4), 436–455.
 
-Blume, M.E., Stambaugh, R.F., 1983. Biases in computed returns: an application to the size effect. *Journal of Financial Economics* 12 (3), 387–404.
+Blume, M.E. & Stambaugh, R.F. (1983). Biases in computed returns: an application to the size effect. *Journal of Financial Economics*, 12(3), 387–404.
 
-Bürgi, C., Deng, W., Whelan, K., 2026. *Makers and Takers: The Economics of the Kalshi Prediction Market.* Working paper, January 2026 version. CEPR Discussion Paper 20631; CESifo Working Paper 12122; UCD Working Paper WP2025_19; GWU Working Paper 2026-001.
+Bürgi, C., Deng, W. & Whelan, K. (2026). *Makers and Takers: The Economics of the Kalshi Prediction Market.* Working paper, January 2026 version. CEPR Discussion Paper 20631; CESifo Working Paper 12122; UCD Working Paper WP2025_19; GWU Working Paper 2026-001. https://www.karlwhelan.com/Papers/Kalshi.pdf. Accessed on 1 January 2027.
 
-Callaway, B., Sant'Anna, P.H.C., 2021. Difference-in-differences with multiple time periods. *Journal of Econometrics* 225 (2), 200–230.
+Callaway, B. & Sant'Anna, P.H.C. (2021). Difference-in-differences with multiple time periods. *Journal of Econometrics*, 225(2), 200–230.
 
-Cardozo, M., Rivero-Wildemauwe, J.I., 2026. *The Favorite–Longshot Bias in Prediction Markets: Evidence from Polymarket.* arXiv:2609.12878.
+Cardozo, M. & Rivero-Wildemauwe, J.I. (2026). *The Favorite–Longshot Bias in Prediction Markets: Evidence from Polymarket.* Preprint, arXiv:2609.12878. https://doi.org/10.48550/arXiv.2609.12878.
 
-de Chaisemartin, C., d'Haultfœuille, X., 2020. Two-way fixed effects estimators with heterogeneous treatment effects. *American Economic Review* 110 (9), 2964–2996.
+de Chaisemartin, C. & d'Haultfœuille, X. (2020). Two-way fixed effects estimators with heterogeneous treatment effects. *American Economic Review*, 110(9), 2964–2996.
 
-Gatto, D.V., 2026. *Kalshi's favorite-longshot bias, rebuilt from public data: Bürgi, Deng & Whelan (2026) on Kalshi's public API to October 2026.* Daru Finance, December 2026. https://daru.finance/research-review/burgi-deng-whelan-kalshi.
+Gatto, D.V. (2026). *Kalshi's favorite-longshot bias, rebuilt from public data: Bürgi, Deng & Whelan (2026) on Kalshi's public API to October 2026.* Daru Finance, December 2026. https://daru.finance/research-review/burgi-deng-whelan-kalshi. Accessed on 1 January 2027.
 
-Goodman-Bacon, A., 2021. Difference-in-differences with variation in treatment timing. *Journal of Econometrics* 225 (2), 254–277.
+Goodman-Bacon, A. (2021). Difference-in-differences with variation in treatment timing. *Journal of Econometrics*, 225(2), 254–277.
 
-Kagan, N., Baiocchi, R., 2026. *Calibration in Prediction Markets: Theory and Evidence.* Kalshi Research working paper, August 2026, revised October 2026.
+Kagan, N. & Baiocchi, R. (2026). *Calibration in Prediction Markets: Theory and Evidence.* Kalshi Research working paper, August 2026, revised October 2026. https://kalshi.com/research/publications/calibration. Accessed on 1 January 2027.
 
-Kitagawa, E.M., 1955. Components of a difference between two rates. *Journal of the American Statistical Association* 50 (272), 1168–1194.
+Kitagawa, E.M. (1955). Components of a difference between two rates. *Journal of the American Statistical Association*, 50(272), 1168–1194.
 
-Le, N.A., 2026. *Decomposing Crowd Wisdom: Domain-Specific Calibration Dynamics in Prediction Markets.* arXiv:2602.19520.
+Le, N.A. (2026). *Decomposing Crowd Wisdom: Domain-Specific Calibration Dynamics in Prediction Markets.* Preprint, arXiv:2602.19520. https://doi.org/10.48550/arXiv.2602.19520.
 
-Mincer, J., Zarnowitz, V., 1969. The evaluation of economic forecasts. In: Mincer, J. (Ed.), *Economic Forecasts and Expectations.* National Bureau of Economic Research, New York, pp. 3–46.
+Mincer, J. & Zarnowitz, V. (1969). The evaluation of economic forecasts. In: J. Mincer (Ed.) *Economic Forecasts and Expectations.* New York: National Bureau of Economic Research, pp. 3–46.
 
-Moshrefi, N., 2026. *Prices, Probabilities, and Parlays: Systematic Bias in Sports Prediction Markets.* arXiv:2607.14430.
+Moshrefi, N. (2026). *Prices, Probabilities, and Parlays: Systematic Bias in Sports Prediction Markets.* Preprint, arXiv:2607.14430. https://doi.org/10.48550/arXiv.2607.14430.
 
-Oaxaca, R., 1973. Male–female wage differentials in urban labor markets. *International Economic Review* 14 (3), 693–709.
+Oaxaca, R. (1973). Male–female wage differentials in urban labor markets. *International Economic Review*, 14(3), 693–709.
 
-Ottaviani, M., Sørensen, P.N., 2008. The favorite-longshot bias: an overview of the main explanations. In: Hausch, D.B., Ziemba, W.T. (Eds.), *Handbook of Sports and Lottery Markets.* Elsevier, Amsterdam, pp. 83–101.
+Ottaviani, M. & Sørensen, P.N. (2008). The favorite-longshot bias: an overview of the main explanations. In: D.B. Hausch & W.T. Ziemba (Eds.) *Handbook of Sports and Lottery Markets.* Amsterdam: Elsevier, pp. 83–101.
 
-Page, L., Clemen, R.T., 2013. Do prediction markets produce well-calibrated probability forecasts? *Economic Journal* 123 (568), 491–513.
+Page, L. & Clemen, R.T. (2013). Do prediction markets produce well-calibrated probability forecasts? *Economic Journal*, 123(568), 491–513.
 
-PDiTO, 2026. *pm-calibration* [computer software]. https://github.com/PDiTO/pm-calibration.
+PDiTO (2026). *pm-calibration* [computer software]. https://github.com/PDiTO/pm-calibration. Accessed on 1 January 2027.
 
-Roll, R., 1984. A simple implicit measure of the effective bid-ask spread in an efficient market. *Journal of Finance* 39 (4), 1127–1139.
+Roll, R. (1984). A simple implicit measure of the effective bid-ask spread in an efficient market. *Journal of Finance*, 39(4), 1127–1139.
 
-Roth, J., 2022. Pretest with caution: event-study estimates after testing for parallel trends. *American Economic Review: Insights* 4 (3), 305–322.
+Roth, J. (2022). Pretest with caution: event-study estimates after testing for parallel trends. *American Economic Review: Insights*, 4(3), 305–322.
 
-Shah, D., 2026. *Why the Last Trade Is the Wrong Price: Measuring Favorite-Longshot Bias on Kalshi.* SSRN Working Paper 7658058.
+Shah, D. (2026). *Why the Last Trade Is the Wrong Price: Measuring Favorite-Longshot Bias on Kalshi.* SSRN Working Paper 7658058. https://doi.org/10.2139/ssrn.7658058.
 
-Simpson, E.H., 1951. The interpretation of interaction in contingency tables. *Journal of the Royal Statistical Society, Series B* 13 (2), 238–241.
+Simpson, E.H. (1951). The interpretation of interaction in contingency tables. *Journal of the Royal Statistical Society, Series B*, 13(2), 238–241.
 
-Snowberg, E., Wolfers, J., 2010. Explaining the favorite–long shot bias: is it risk-love or misperceptions? *Journal of Political Economy* 118 (4), 723–746.
+Snowberg, E. & Wolfers, J. (2010). Explaining the favorite–long shot bias: is it risk-love or misperceptions? *Journal of Political Economy*, 118(4), 723–746.
 
-Sun, L., Abraham, S., 2021. Estimating dynamic treatment effects in event studies with heterogeneous treatment effects. *Journal of Econometrics* 225 (2), 175–199.
+Sun, L. & Abraham, S. (2021). Estimating dynamic treatment effects in event studies with heterogeneous treatment effects. *Journal of Econometrics*, 225(2), 175–199.
 
-Thaler, R.H., Ziemba, W.T., 1988. Anomalies: parimutuel betting markets: racetracks and lotteries. *Journal of Economic Perspectives* 2 (2), 161–174.
+Thaler, R.H. & Ziemba, W.T. (1988). Anomalies: parimutuel betting markets: racetracks and lotteries. *Journal of Economic Perspectives*, 2(2), 161–174.
 
 ---
 

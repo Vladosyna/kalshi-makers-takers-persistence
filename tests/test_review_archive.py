@@ -53,6 +53,8 @@ def test_a_name_inside_a_compressed_price_file_is_found():
 
 def test_cited_working_papers_may_keep_their_numbers():
     assert archive.traces("x.md", b"Shah (2026, SSRN\n7658058), SSRN Working Paper 7217640.", COMMITS) == []
+    assert archive.traces("x.md", b"Preprint, arXiv:2602.19520. https://doi.org/10.2139/ssrn.7217640.", COMMITS) == []
+    assert archive.traces("x.md", b"the preprint, and https://doi.org/10.2139/ssrn.1234567.", COMMITS) != []
 
 
 def test_a_commit_id_is_withheld_and_another_number_is_kept():

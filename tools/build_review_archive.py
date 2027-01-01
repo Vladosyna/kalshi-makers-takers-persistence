@@ -100,8 +100,8 @@ EDITS: dict[str, list[tuple[str, str]]] = {
 }
 # What must not be left, in any text file. Commit ids are added from the repository itself.
 FORBIDDEN = [*map(re.escape, paper_tex.IDENTIFYING), r"yurch", r"\bvlad\b", r"gmail", r"forecast.lab", r"sibling lab", r"D:\\+Papers", r"C:\\+Users", r"replication lab",
-             r"Composition Shift and the", r"first version of (?:the|this) paper", r"Paper [AB]\b", r"29 August|August 29|2026-08-29", r"preprint", r"this version replaces", r"[\u0400-\u04ff]", r"chengdu",
-             r"SSRN(?!,? (?:Working Paper )?(?:7217640|7658058)\b)",  # other than the two papers cited by number
+             r"Composition Shift and the", r"first version of (?:the|this) paper", r"Paper [AB]\b", r"29 August|August 29|2026-08-29", r"preprint(?!, arXiv:)", r"this version replaces", r"[\u0400-\u04ff]", r"chengdu",
+             r"SSRN(?!(?:,? (?:Working Paper )?|\.)(?:7217640|7658058)\b)",  # other than the two papers cited by number
              r"as in the published result", r"\b(?:we|was|been|already) posted\b"]
 WORDS = ("Yurchyna", "yurchina", "Vladyslav", "Vladosyna", "Kalshi replication lab", "\\Vlad\\", "/Vlad/", "7364100")
 RAW = [w.encode(e) for w in WORDS for e in ("utf-8", "utf-16-le")]

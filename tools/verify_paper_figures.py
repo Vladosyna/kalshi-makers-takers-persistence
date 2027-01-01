@@ -179,16 +179,16 @@ def consistency_checks() -> list[tuple[str, bool, str]]:
     # survives into a submission is worse than no declaration, so it is a check.
     for paper in (PAPER_A, PAPER_B):
         t = _text(paper)
+        ai = t.lower().find("\n## declaration of generative ai")  # the journal of Paper A now writes it in lower case
         out.append((
             f"{paper.name}: both declarations present, no placeholder",
-            ("## Declaration of Generative AI" in t
+            (ai != -1
              and "### Declaration of interest" in t
              and "AWAITING" not in t),
-            f"generative-AI={'## Declaration of Generative AI' in t} "
+            f"generative-AI={ai != -1} "
             f"interest={'### Declaration of interest' in t} "
             f"placeholder-left={'AWAITING' in t}",
         ))
-        ai = t.find("## Declaration of Generative AI")
         refs = t.find("\n## References")
         out.append((
             f"{paper.name}: AI declaration precedes the reference list",

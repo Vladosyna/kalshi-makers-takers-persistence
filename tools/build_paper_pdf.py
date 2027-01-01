@@ -84,7 +84,7 @@ def check(version: str) -> list[str]:
     want = numbers(flat(re.sub(r"\$\$.*?\$\$", "", md, flags=re.S)))
     have = numbers(text)
     bad = [f"{n} stands {k} times in the Markdown, {have[n]} times in the PDF" for n, k in want.items() if have[n] < k]
-    for needle in ("Declaration of interest", "Declaration of Generative AI", "References", "Appendix A"):
+    for needle in ("Declaration of interest", "Declaration of generative AI", "References", "Appendix A"):
         if needle not in text:
             bad.append(f"missing: {needle!r}")
     for needle in ("AWAITING", "??"):

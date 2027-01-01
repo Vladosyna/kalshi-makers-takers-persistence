@@ -63,6 +63,21 @@ def test_tables_of_another_paper_are_not_linked_to_ours():
         assert not re.findall(r"(?i)\b(?:their|his)\s+(?:section|table|figure|appendix)\w*[\s~]*\\ref", tex)
 
 
+def test_the_reference_list_keeps_to_the_style_of_the_journal():
+    entries = [e for e in MD.split("\n## References\n")[1].split("\n---\n")[0].split("\n") if e.strip()]
+    assert len(entries) == 26
+    for e in entries:
+        assert re.search(r"^[^()]+ \((?:19|20)\d\d\)\. ", e), e
+        if "https://" in e:  # a preprint has a DOI, any other page the day it was read
+            assert "https://doi.org/10." in e or re.search(r"Accessed on \d+ [A-Z][a-z]+ \d{4}\.$", e), e
+        assert ("arXiv:" in e or "SSRN Working Paper" in e) <= ("https://doi.org/10." in e), e
+
+
+def test_only_the_journal_version_is_double_spaced():
+    assert "\\doublespacing" in paper_tex.TEX["journal"].read_text(encoding="utf-8")
+    assert "\\doublespacing" not in paper_tex.TEX["preprint"].read_text(encoding="utf-8")
+
+
 def test_a_row_deleted_from_a_table_is_noticed():
     row = next(ln for ln in MD.split("\n") if ln.startswith("| Weather") or ln.startswith("| Climate and Weather"))
     assert "Table 5" in errors(row + "\n", "")

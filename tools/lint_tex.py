@@ -171,13 +171,13 @@ def check_required_sections(src: str) -> list[str]:
     errs = []
     for needle, label in (
         (r"\section*{Declaration of interest}", "Declaration of interest"),
-        ("Declaration of Generative AI", "Generative AI declaration"),
+        ("Declaration of generative AI", "Generative AI declaration"),
     ):
         if needle not in src:
             errs.append(f"missing required section: {label}")
     if "AWAITING" in src:
         errs.append("an AWAITING placeholder is still in the manuscript")
-    ai = src.find("Declaration of Generative AI")
+    ai = src.find("Declaration of generative AI")
     bib = src.find(r"\begin{thebibliography}")
     if ai != -1 and bib != -1 and ai > bib:
         errs.append("the AI declaration must precede the reference list, not follow it")

@@ -100,21 +100,35 @@ CC licences are irrevocable, but non-exclusive: copyright stays with the author,
 who remains free to grant a publisher whatever rights the published version
 needs. The preprint stays CC BY-NC-ND; the journal version gets its own terms.
 
-**Still open: the journal's own policy on preprints.** Elsevier's policy notes that
-society-owned titles and double-anonymised journals may differ, and IJF is both. No
-prohibition for IJF turned up on 2027-01-01, but the evidence is secondary
-([a list of publishers' policies](https://en.wikipedia.org/wiki/List_of_academic_publishers_by_preprint_policy)).
-The guide itself has to be opened in a browser and read before submission.
+**The journal's policy on preprints: a posted version is no obstacle.** The guide for authors, read in full on 2027-01-01, says
+that appearing in a working paper series does not disqualify a paper.
 
 ## The journal: International Journal of Forecasting
 
-From the [guide for authors](https://www.elsevier.com/journals/international-journal-of-forecasting/0169-2070/guide-for-authors),
-read in part on 2027-01-01. The page refuses automated access, so the two points below were not read a second time from here:
+From the [guide for authors](https://www.sciencedirect.com/journal/international-journal-of-forecasting/publish/guide-for-authors),
+read in full in a browser on 2027-01-01:
 
 - **Review is double-anonymised.** The journal gets `paper_a_composition_journal.pdf`, which has no author, e-mail,
   repository address, note on the replaced version or SSRN number. It speaks of "an earlier draft" and not of a first version.
   The cover letter to the editor says that a version was posted on SSRN, that its main result is withdrawn, and why.
 - **The abstract has 100 to 150 words.** It has 149. The tests fail if it leaves that range.
+- **Data are expected with the submission**, or instructions for getting them. Code is encouraged, not required. After acceptance
+  the data are posted on the journal's website, so the prices read off Kalshi's interface would become public.
+- **No size limit is given for supplementary files.** For video the guide prefers at most 150 MB a file. The archive has 59 MB.
+
+Done on 2027-01-01, from the same guide:
+
+- **The journal version is double-spaced**, the preprint is not. The `review` option of elsarticle was tried first and left out:
+  it sets one and a half lines.
+- **References read "Name, A. & Name, B. (Year). Title. Journal, volume(issue), pages".** Preprints have a DOI, web pages the day
+  they were read. Authors, year, volume, issue and pages were compared with Crossref, and with RePEc for Mincer and Zarnowitz (1969),
+  which Crossref does not have. For Blinder and Oaxaca it gives only the first page. Nothing had to be corrected.
+  Citations in the text stay as they were.
+- **The heading of the AI declaration** is the journal's, "... in the manuscript preparation process". The text under it is unchanged.
+
+Kept outside this repository, because they hold personal details: the title page with the postal address, the list of 4 to 6 possible
+referees, and the answers for Elsevier's form on competing interests, which is uploaded as a .docx. The roles in the CRediT terms are
+on the title page.
 
 From [the editor's page](https://pierrepinson.com/ijf.html), read on 2027-01-01:
 
@@ -158,8 +172,8 @@ Two, both already written into the paper:
 - **Declaration of interest** --- none. The author does not trade on Kalshi,
   holds no positions on the venue studied, has no relationship with the exchange
   or with the replicated authors, and received no funding.
-- **Declaration of Generative AI and AI-assisted technologies in the writing
-  process** --- Claude (Anthropic), used to draft and revise prose and to
+- **Declaration of generative AI and AI-assisted technologies in the manuscript
+  preparation process** --- Claude (Anthropic), used to draft and revise prose and to
   generate the collection and analysis code, with the author taking full
   responsibility. Elsevier requires this as its own section immediately before
   the reference list, which is where it sits. SSRN does not require it, but the

@@ -517,7 +517,7 @@ def split(md: str) -> tuple[str, dict[str, list[list[str]]], str]:
 def citations(text: str, refs: str) -> tuple[list[tuple[int, int]], list[str]]:
     """Spans of citation years whose author and year are in the reference list."""
     listed = {(re.split(r"[,(]", ln)[0].strip(), y) for ln in refs.split("\n")
-              for y in re.findall(r", ((?:19|20)\d\d)\. ", ln)[:1]}
+              for y in re.findall(r" \(((?:19|20)\d\d)\)\. ", ln)[:1]}
     spans, used = [], set()
     for m in re.finditer(r"\b(?:19|20)\d\d\b", text):
         before = text[max(0, m.start() - 90): m.start()]
