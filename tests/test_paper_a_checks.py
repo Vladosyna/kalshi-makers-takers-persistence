@@ -73,6 +73,18 @@ def test_the_reference_list_keeps_to_the_style_of_the_journal():
         assert ("arXiv:" in e or "SSRN Working Paper" in e) <= ("https://doi.org/10." in e), e
 
 
+def test_each_version_has_its_own_keywords():
+    here = ["prediction markets", "favorite--longshot bias", "forecast evaluation", "calibration", "microstructure noise", "composition effects"]
+    there = ["probability forecasting", "evaluating forecasts", "calibration", "decomposition", "financial markets", "market microstructure"]
+    for version, words in {"preprint": here, "journal": there}.items():
+        tex = paper_tex.TEX[version].read_text(encoding="utf-8")
+        block = tex.split("\\begin{keyword}")[1].split("\\JEL")[0]
+        assert [w.strip().replace("–", "--") for w in block.split("\\sep")] == words
+        assert "C52 \\sep C53 \\sep G13 \\sep G14" in tex
+    sheet = " ".join((checks.PAPER.parent / "ssrn_submission_a.md").read_text(encoding="utf-8").split())
+    assert "; ".join(here).replace("--", "–") in sheet
+
+
 def test_only_the_journal_version_is_double_spaced():
     assert "\\doublespacing" in paper_tex.TEX["journal"].read_text(encoding="utf-8")
     assert "\\doublespacing" not in paper_tex.TEX["preprint"].read_text(encoding="utf-8")

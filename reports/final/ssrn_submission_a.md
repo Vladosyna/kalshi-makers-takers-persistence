@@ -125,6 +125,11 @@ Done on 2027-01-01, from the same guide:
   which Crossref does not have. For Blinder and Oaxaca it gives only the first page. Nothing had to be corrected.
   Citations in the text stay as they were.
 - **The heading of the AI declaration** is the journal's, "... in the manuscript preparation process". The text under it is unchanged.
+- **The journal version has its own keywords:** probability forecasting, evaluating forecasts, calibration, decomposition, financial
+  markets, market microstructure. The journal asks that keywords do not repeat the title, and ours repeated "prediction markets" and
+  "favorite–longshot bias". Five of the six are on [its list](https://forecasters.org/ijf/keywords/), read on 2027-01-01; "market
+  microstructure" is not, and the list is a recommendation. `paper_tex.anonymous()` puts them in. The Markdown, the preprint and the
+  section Keywords above keep the old ones, because they already stand on SSRN. The JEL codes are the same in both.
 
 Kept outside this repository, because they hold personal details: the title page with the postal address, the list of 4 to 6 possible
 referees, and the answers for Elsevier's form on competing interests, which is uploaded as a .docx. The roles in the CRediT terms are

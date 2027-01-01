@@ -172,8 +172,12 @@ def table(number: str, caption: str, rows: list[list[str]], note: str | None, ci
 
 # -- the document -------------------------------------------------------------
 
+# The journal asks for keywords that do not repeat the title, and recommends a list: https://forecasters.org/ijf/keywords/
+JOURNAL_KEYWORDS = "probability forecasting, evaluating forecasts, calibration, decomposition, financial markets, market microstructure"
+
+
 def anonymous(md: str) -> str:
-    """The journal version, made by removing whole lines and one address, and saying where the code is instead."""
+    """The journal version: whole lines and one address removed, where the code is said instead, and the journal's keywords."""
     def cut(pattern: str, new: str = "") -> None:
         nonlocal md
         md, n = re.subn(pattern, new, md, flags=re.M)
@@ -184,6 +188,7 @@ def anonymous(md: str) -> str:
     cut(r"^\*\*Vladyslav Yurchyna\*\*\nIndependent Researcher\nvlad\.yurchina@outlook\.com\n")
     cut(re.escape(f"are public at {REPOSITORY}."), "are public. The address is withheld for review. "
         "An anonymous copy of the code, the results and the prices is supplied with the submission.")
+    cut(r"^\*\*Keywords:\*\* .*$", f"**Keywords:** {JOURNAL_KEYWORDS}")
     left = [w for w in IDENTIFYING if w.lower() in md.lower()]
     if left:
         raise SystemExit(f"the journal version still names the author or the repository: {left}")
