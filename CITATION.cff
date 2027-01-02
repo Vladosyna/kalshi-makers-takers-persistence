@@ -43,11 +43,12 @@ preferred-citation:
     - family-names: Yurchyna
       given-names: Vladyslav
       affiliation: Independent Researcher
-  year: 2026
+  year: 2027
   notes: >-
-    Working paper, December 2026. It replaces "Composition Shift and the
-    Measurement of Bias in a Growing Prediction Market" (SSRN 7364100, August
-    2026), whose main result is withdrawn. Update this block with the DOI or
+    Working paper, SSRN 7364100, revised version posted on 1 January 2027. It
+    replaces "Composition Shift and the Measurement of Bias in a Growing
+    Prediction Market" (August 2026, same number), whose main result is
+    withdrawn. Update this block with the DOI or
     outlet once it is accepted; the companion replication
     (paper_b_replication.md) is held until the replicated study is published.
 

@@ -18,8 +18,8 @@
 
     HOW COMPLETION IS DETECTED, and why not the obvious way. `quoted ==
     eligible` is NOT the test -- some markets 404 permanently and never get a
-    quotes row, so that equality can stay false forever (README: "Do not treat
-    eligible == quoted as no work left"). The reliable signal is the
+    quotes row, so that equality can stay false forever (docs/operations.md: "Do not
+    treat eligible == quoted as no work left"). The reliable signal is the
     collector's own clean return: it prints a stats JSON to stdout on success
     and nothing on a crash. So:
 

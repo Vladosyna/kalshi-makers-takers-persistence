@@ -8,12 +8,12 @@
     KalshiMT-AutostartFetch -- and that registration was removed within the
     hour because an unelevated task runs in the user's own session, where
     powershell.exe gets a console and flashed a window on the desktop every
-    fifteen minutes. README's "Why it is not scheduled" carries the two ways to
+    fifteen minutes. docs/operations.md, "Why it is not scheduled", carries the two ways to
     schedule it silently (an elevated S4U principal, or a wscript shim) and the
     reason neither was applied unilaterally.
 
 .DESCRIPTION
-    README's "Running the long fetches" section called an unsupervised restart
+    The README's section on long fetches (now docs/operations.md) called an unsupervised restart
     the largest remaining operational gap, and twice paid for it: fourteen hours
     on 2026-08-06/07 (connected standby, then an unattended reboot at 02:33) and
     thirty-five minutes on 2026-08-09 (bugcheck 0x124, a hardware machine-check
@@ -153,7 +153,7 @@ if ($WhatIfOnly) {
 }
 
 try {
-    # Detached, exactly as README requires: a fetch parented to the shell that
+    # Detached, exactly as docs/operations.md requires: a fetch parented to the shell that
     # started it dies with that shell, silently and mid-request.
     $proc = Start-Process -FilePath $KmtExe -ArgumentList $fetchArgs `
         -WorkingDirectory $RepoRoot -WindowStyle Hidden -PassThru `
