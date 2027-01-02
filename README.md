@@ -98,9 +98,9 @@ network connection once the packages are installed.
 git clone https://github.com/Vladosyna/kalshi-makers-takers-persistence
 cd kalshi-makers-takers-persistence
 uv sync
-uv run pytest                                          # 529 tests
-uv run python tools/verify_paper_figures.py            # every number in the papers against the result files
-uv run python tools/make_paper_figures.py out          # both figures of Paper A, drawn from the result files
+uv run pytest                                 # 529 tests
+uv run python tools/verify_paper_figures.py   # the numbers in both papers
+uv run python tools/make_paper_figures.py out # the figures of Paper A, into out/
 ```
 
 Every push runs the tests, the linter and these checks in CI:
@@ -160,12 +160,12 @@ The order matters for how much weight the results can bear, so it is recorded in
 
 | Date | What happened |
 |---|---|
-| 2026-07-16 | Plan committed: equations, thresholds and verdicts, before any estimate |
-| 2026-07-28 | Addenda 1 to 4, before any estimate for the later period. The sourced fee schedule shows a surcharge per series, and the fee question moves to a difference-in-differences |
-| 2026-08-25 | Collection finished, first results computed and locked |
-| 2026-08-29 | First version of Paper A posted |
-| 2026-12-26 | Its main result found to be wrong. Three passes under Addenda 7 to 9, each with its rules written down first. Addendum 10 corrects which fee estimate may be called an effect. **Analysis closed: no further specifications** |
-| 2027-01-01 | Rewritten Paper A posted. Permission to share the prices requested from Kalshi |
+| 16&nbsp;July&nbsp;2026 | Plan committed: equations, thresholds and verdicts, before any estimate |
+| 28&nbsp;July&nbsp;2026 | Addenda 1 to 4, before any estimate for the later period. The sourced fee schedule shows a surcharge per series, and the fee question moves to a difference-in-differences |
+| 25&nbsp;August&nbsp;2026 | Collection finished, first results computed and locked |
+| 29&nbsp;August&nbsp;2026 | First version of Paper A posted |
+| 26&nbsp;December&nbsp;2026 | Its main result found to be wrong. Three passes under Addenda 7 to 9, each with its rules written down first. Addendum 10 corrects which fee estimate may be called an effect. **Analysis closed: no further specifications** |
+| 1&nbsp;January&nbsp;2027 | Rewritten Paper A posted. Permission to share the prices requested from Kalshi |
 
 The data are historical, so this is a commitment to a specification and not a pre-registration
 blind to outcomes. The comparison of clocks was not planned in July. It began when the error
