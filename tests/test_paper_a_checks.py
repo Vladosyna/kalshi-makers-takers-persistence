@@ -65,7 +65,7 @@ def test_tables_of_another_paper_are_not_linked_to_ours():
 
 def test_the_reference_list_keeps_to_the_style_of_the_journal():
     entries = [e for e in MD.split("\n## References\n")[1].split("\n---\n")[0].split("\n") if e.strip()]
-    assert len(entries) == 26
+    assert len(entries) == 27
     for e in entries:
         assert re.search(r"^[^()]+ \((?:19|20)\d\d\)\. ", e), e
         if "https://" in e:  # a preprint has a DOI, any other page the day it was read

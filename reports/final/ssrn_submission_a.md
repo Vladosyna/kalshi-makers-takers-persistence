@@ -8,6 +8,13 @@ Market". Its main result is withdrawn, and the new PDF says so on its first page
 The sheet for that version is in the git history (c15e020). The revised version was
 posted under the same number on 1 January 2027.
 
+**The text here is ahead of SSRN by one citation.** After posting, Kampakis, Sun and Firoozye (2026, arXiv:2612.15568)
+was added to Section 2 and to the references, for the journal. Nothing else changed, and nothing was uploaded to SSRN
+for it. The sentence was compared with Sections 2.4 and 3.2 of the preprint (version 1). Their calibration error falls
+from 1.11 to 0.39 points toward the listed close. On the three clocks tied to events in the price path it goes from 2.40
+to 2.87, from 2.45 to 2.82 and from 3.02 to 5.20. No clock counts from the opening. These numbers hold for markets
+observed at every horizon. In their Figure 4, over all markets, the error falls on the winner-crossing clock too.
+
 ## Title
 
 Which Price, Which Mix? Measuring the Favorite–Longshot Bias in a Growing
