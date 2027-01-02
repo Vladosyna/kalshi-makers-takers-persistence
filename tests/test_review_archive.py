@@ -41,6 +41,8 @@ def test_the_readme_fits_the_archive(with_prices):
     assert ("**The prices are not in this copy.**" in text) is not with_prices
     assert ("are included for review" in text) is with_prices
     assert all(f"`{d}`" in text for d in archive.DATA)
+    assert "`reports/final/`, are not. They are under\n  [CC BY-NC-ND 4.0]" in text  # LICENSE alone would cover the manuscript
+    assert ("Neither license covers them." in text) is with_prices
     assert set(archive.re.findall(r"tools/\w+\.py", text)) <= set(NAMES)
     assert archive.traces("README.md", text.encode(), COMMITS) == []
 

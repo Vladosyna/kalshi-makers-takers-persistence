@@ -143,3 +143,13 @@ Some passages about earlier drafts are shortened or reworded. Addendum 5 of the 
 
 The paper says which rules were committed, and which also made public, before the results they govern. That rests on the repository's
 history, which would identify the author. It can be shown to the editor.
+
+## License
+
+- **The code and the result files** are under the MIT license in `LICENSE`.
+- **The manuscript and its figures**, everything in `reports/final/`, are not. They are under
+  [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+- **The copies of Kalshi's fee schedules** in `docs/sources/fees/` belong to Kalshi and are covered by neither.
+<!-- with prices -->
+- **The prices**, the ten files in `data/` listed above, belong to Kalshi too. Neither license covers them.
+<!-- end -->

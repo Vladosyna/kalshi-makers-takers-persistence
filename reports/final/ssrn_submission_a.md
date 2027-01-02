@@ -104,7 +104,7 @@ needs. The preprint stays CC BY-NC-ND; the journal version gets its own terms.
 **The repository follows since 2 January 2027.** Its MIT license had covered the papers as well. They now have
 [their own](LICENSE.md), CC BY-NC-ND 4.0, and MIT stays for the code and the result files. What was published before
 that day stays available under MIT, since a license once given cannot be taken back. The root `LICENSE` is unchanged:
-GitHub reads it, and it goes into the archive for the reviewers.
+GitHub reads it, and it goes into the archive for the reviewers, whose README makes the same exception for the manuscript.
 
 **The journal's policy on preprints: a posted version is no obstacle.** The guide for authors, read in full on 2027-01-01, says
 that appearing in a working paper series does not disqualify a paper.

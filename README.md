@@ -250,4 +250,4 @@ published.
 
 - **Code and result files:** [MIT](LICENSE).
 - **The papers**, everything in `reports/final/`: [CC BY-NC-ND 4.0](reports/final/LICENSE.md), as on SSRN.
-- **The market data** belong to Kalshi and are covered by neither.
+- **The market data and the archived fee schedules** belong to Kalshi and are covered by neither.
